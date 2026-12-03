@@ -1,0 +1,917 @@
+'use strict';
+
+const STORAGE_KEY = 'prova-aberta-v1';
+
+const STATUS_LABELS = {
+  empty: 'Em branco',
+  correct: 'Certa',
+  wrong: 'Errada',
+  partial: 'Parcial',
+  open: 'Aberta'
+};
+
+const TYPE_LABELS = {
+  mc: 'Múltipla escolha',
+  tf: 'Verdadeiro ou falso',
+  short: 'Resposta curta',
+  disc: 'Discursiva'
+};
+
+const GRADE_LABELS = {
+  correct: 'Acertei',
+  partial: 'Parcial',
+  wrong: 'Errei'
+};
+
+const state = {
+  active: 'os',
+  answers: {}
+};
+
+const QUESTION_MAP = {};
+Object.values(QUIZ_DATA).forEach((subject) => {
+  subject.sections.forEach((section) => {
+    section.questions.forEach((question) => {
+      QUESTION_MAP[question.id] = question;
+    });
+  });
+});
+
+const els = {
+  subjectTabs: document.getElementById('subjectTabs'),
+  railEyebrow: document.getElementById('railEyebrow'),
+  railTitle: document.getElementById('railTitle'),
+  railSubtitle: document.getElementById('railSubtitle'),
+  scoreRing: document.getElementById('scoreRing'),
+  scoreValue: document.getElementById('scoreValue'),
+  scoreLabel: document.getElementById('scoreLabel'),
+  scoreDetail: document.getElementById('scoreDetail'),
+  progressText: document.getElementById('progressText'),
+  progressBar: document.getElementById('progressBar'),
+  sectionNav: document.getElementById('sectionNav'),
+  answerSheet: document.getElementById('answerSheet'),
+  sheetCount: document.getElementById('sheetCount'),
+  coverEyebrow: document.getElementById('coverEyebrow'),
+  coverTitle: document.getElementById('coverTitle'),
+  coverDescription: document.getElementById('coverDescription'),
+  quizSections: document.getElementById('quizSections'),
+  keyContent: document.getElementById('keyContent'),
+  printBtn: document.getElementById('printBtn'),
+  resetBtn: document.getElementById('resetBtn'),
+  resetDialog: document.getElementById('resetDialog'),
+  keyBtn: document.getElementById('keyBtn'),
+  backToTop: document.getElementById('backToTop'),
+  toast: document.getElementById('toast')
+};
+
+let sectionObserver = null;
+let toastTimer = null;
+let saveTimer = null;
+let printDetailsState = [];
+
+/* Storage */
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return;
+
+    if (parsed.active && QUIZ_DATA[parsed.active]) {
+      state.active = parsed.active;
+    }
+
+    if (parsed.answers && typeof parsed.answers === 'object') {
+      Object.entries(parsed.answers).forEach(([id, answer]) => {
+        if (QUESTION_MAP[id] && answer && typeof answer === 'object') {
+          state.answers[id] = answer;
+        }
+      });
+    }
+  } catch (error) {
+    console.warn('Não foi possível carregar o progresso salvo.', error);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.warn('Não foi possível salvar o progresso.', error);
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 300);
+}
+
+/* Formatting */
+
+const HTML_ESCAPES = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+}
+
+function formatInline(value) {
+  let html = escapeHtml(value);
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return html;
+}
+
+function formatScore(value) {
+  if (Number.isInteger(value)) return String(value);
+  return value.toLocaleString('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+}
+
+function padNumber(value) {
+  return String(value).padStart(2, '0');
+}
+
+/* Subject helpers */
+
+function getSubject() {
+  return QUIZ_DATA[state.active];
+}
+
+function getQuestions(subject = getSubject()) {
+  return subject.sections.flatMap((section) => section.questions);
+}
+
+function getStatus(question) {
+  const answer = state.answers[question.id];
+  if (!answer) return 'empty';
+
+  if (question.type === 'mc' || question.type === 'tf') {
+    return answer.correct ? 'correct' : 'wrong';
+  }
+
+  if (answer.grade) {
+    if (answer.grade === 'correct') return 'correct';
+    if (answer.grade === 'partial') return 'partial';
+    return 'wrong';
+  }
+
+  if ((answer.text && answer.text.trim()) || answer.revealed) {
+    return 'open';
+  }
+
+  return 'empty';
+}
+
+function isAnswered(question) {
+  const answer = state.answers[question.id];
+  if (!answer) return false;
+
+  if (question.type === 'mc' || question.type === 'tf') return true;
+
+  return Boolean((answer.text && answer.text.trim()) || answer.revealed || answer.grade);
+}
+
+function getSectionAnsweredCount(section) {
+  return section.questions.filter(isAnswered).length;
+}
+
+/* Rendering */
+
+function renderSubjectTabs() {
+  els.subjectTabs.innerHTML = Object.values(QUIZ_DATA)
+    .map((subject, index) => {
+      const active = subject.id === state.active;
+      return `
+        <button class="subject-tab${active ? ' is-active' : ''}" type="button" data-subject="${subject.id}" aria-pressed="${active}">
+          <span class="subject-index">${padNumber(index + 1)}</span>
+          <span class="subject-name">${escapeHtml(subject.label)}</span>
+        </button>
+      `;
+    })
+    .join('');
+}
+
+function renderSubject() {
+  const subject = getSubject();
+  const subjectIndex = Object.keys(QUIZ_DATA).indexOf(subject.id) + 1;
+
+  document.title = `${subject.label} — Prova Aberta`;
+
+  els.railEyebrow.textContent = `Caderno ${padNumber(subjectIndex)}`;
+  els.railTitle.textContent = subject.label;
+  els.railSubtitle.textContent = subject.subtitle;
+
+  els.coverEyebrow.textContent = `Caderno ${padNumber(subjectIndex)} · ${subject.label}`;
+  els.coverTitle.textContent = subject.title;
+  els.coverDescription.textContent = `${subject.description} Responda, receba o carimbo e confira os critérios.`;
+
+  renderSubjectTabs();
+  renderSections(subject);
+  renderSectionNav(subject);
+  renderAnswerSheet(subject);
+  renderKey(subject);
+  updateProgress();
+  setupSectionObserver(subject);
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.written-input').forEach(autoGrow);
+  });
+}
+
+function renderSections(subject) {
+  els.quizSections.innerHTML = subject.sections
+    .map((section, index) => {
+      return `
+        <section class="section-block" id="section-${section.id}" data-section="${section.id}" aria-labelledby="section-title-${section.id}">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Parte ${padNumber(index + 1)} · ${section.questions.length} questões</p>
+              <h2 id="section-title-${section.id}">${escapeHtml(section.title)}</h2>
+            </div>
+            <span class="section-count" id="count-${section.id}">0/${section.questions.length}</span>
+          </div>
+          <div class="question-list">
+            ${section.questions.map(renderQuestion).join('')}
+          </div>
+        </section>
+      `;
+    })
+    .join('');
+}
+
+function renderQuestion(question) {
+  const status = getStatus(question);
+  let body = '';
+
+  if (question.type === 'mc') {
+    body = renderMultipleChoice(question);
+  } else if (question.type === 'tf') {
+    body = renderTrueFalse(question);
+  } else {
+    body = renderWritten(question);
+  }
+
+  return `
+    <article class="question-card" id="q-${question.id}" data-status="${status}" aria-labelledby="prompt-${question.id}">
+      <header class="question-head">
+        <span class="question-number" aria-hidden="true">${padNumber(question.number)}</span>
+        <span class="question-type">${TYPE_LABELS[question.type]}</span>
+        <span class="status-pill is-${status}">${STATUS_LABELS[status]}</span>
+      </header>
+      <div class="question-body">
+        <p class="question-prompt" id="prompt-${question.id}">${formatInline(question.prompt)}</p>
+        ${body}
+      </div>
+    </article>
+  `;
+}
+
+function renderMultipleChoice(question) {
+  const answer = state.answers[question.id];
+
+  const options = question.options
+    .map((option) => {
+      const isCorrect = Boolean(answer && option.key === question.answer);
+      const isWrong = Boolean(answer && option.key === answer.value && !answer.correct);
+      const classes = [isCorrect ? 'is-correct' : '', isWrong ? 'is-wrong' : ''].filter(Boolean).join(' ');
+
+      return `
+        <button class="option ${classes}" type="button" data-answer="${question.id}" data-value="${option.key}" ${answer ? 'disabled' : ''} aria-pressed="${answer ? String(answer.value === option.key) : 'false'}">
+          <span class="option-key" aria-hidden="true">${option.key}</span>
+          <span class="option-text">${formatInline(option.text)}</span>
+          <span class="option-mark" aria-hidden="true"></span>
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="options" role="group" aria-labelledby="prompt-${question.id}">
+      ${options}
+    </div>
+    ${answer ? renderFeedback(question, answer) : ''}
+  `;
+}
+
+function renderTrueFalse(question) {
+  const answer = state.answers[question.id];
+  const choices = [
+    { value: 'true', key: 'V', label: 'Verdadeiro' },
+    { value: 'false', key: 'F', label: 'Falso' }
+  ];
+
+  const options = choices
+    .map((choice) => {
+      const isCorrect = Boolean(answer && (choice.value === 'true') === question.answer);
+      const isWrong = Boolean(answer && String(answer.value) === choice.value && !answer.correct);
+      const classes = [isCorrect ? 'is-correct' : '', isWrong ? 'is-wrong' : ''].filter(Boolean).join(' ');
+
+      return `
+        <button class="option ${classes}" type="button" data-answer="${question.id}" data-value="${choice.value}" ${answer ? 'disabled' : ''} aria-pressed="${answer ? String(String(answer.value) === choice.value) : 'false'}">
+          <span class="option-key" aria-hidden="true">${choice.key}</span>
+          <span class="option-text">${choice.label}</span>
+          <span class="option-mark" aria-hidden="true"></span>
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="tf-grid" role="group" aria-labelledby="prompt-${question.id}">
+      ${options}
+    </div>
+    ${answer ? renderFeedback(question, answer) : ''}
+  `;
+}
+
+function renderWritten(question) {
+  const answer = state.answers[question.id];
+  const text = answer && typeof answer.text === 'string' ? answer.text : '';
+  const revealed = Boolean(answer && answer.revealed);
+
+  return `
+    <div class="written-answer">
+      <label class="written-label" for="answer-${question.id}">Sua resposta</label>
+      <textarea class="written-input" id="answer-${question.id}" data-answer-text="${question.id}" rows="4" placeholder="Escreva com suas próprias palavras...">${escapeHtml(text)}</textarea>
+      <div class="written-actions">
+        <button class="button button-small button-ghost" type="button" data-reveal="${question.id}">${revealed ? 'Ocultar critérios' : 'Conferir critérios'}</button>
+        <span class="written-hint">${text.trim() ? 'Salvo automaticamente' : 'A correção é uma autoavaliação'}</span>
+      </div>
+      <div class="criteria-container">${revealed ? renderCriteria(question, answer) : ''}</div>
+    </div>
+  `;
+}
+
+function renderFeedback(question, answer) {
+  const correctAnswer = question.type === 'tf'
+    ? (question.answer ? 'Verdadeiro' : 'Falso')
+    : question.answer;
+
+  const title = answer.correct ? 'Resposta correta.' : `A correta é ${correctAnswer}.`;
+
+  return `
+    <div class="feedback ${answer.correct ? 'feedback-correct' : 'feedback-wrong'}" role="status" tabindex="-1">
+      <span class="stamp" aria-hidden="true">${answer.correct ? 'Certo' : 'Errado'}</span>
+      <div class="feedback-copy">
+        <strong>${title}</strong>
+        <p>${formatInline(question.explanation)}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderCriteria(question, answer) {
+  const grade = answer && answer.grade ? answer.grade : null;
+
+  return `
+    <div class="criteria" tabindex="-1">
+      <p class="criteria-label">Critérios de correção</p>
+      <p class="criteria-text">${formatInline(question.answer)}</p>
+      <div class="self-grade" role="group" aria-label="Autoavaliação da questão ${question.number}">
+        ${Object.entries(GRADE_LABELS)
+          .map(([value, label]) => `
+            <button class="grade-button${grade === value ? ' is-active' : ''}" type="button" data-grade="${question.id}" data-value="${value}" aria-pressed="${grade === value}">
+              ${label}
+            </button>
+          `)
+          .join('')}
+      </div>
+      <p class="criteria-note">Compare sua resposta com os pontos acima e marque como você se saiu.</p>
+    </div>
+  `;
+}
+
+function renderSectionNav(subject) {
+  els.sectionNav.innerHTML = subject.sections
+    .map((section, index) => {
+      return `
+        <a href="#section-${section.id}" data-section-link="${section.id}">
+          <span class="section-index">${padNumber(index + 1)}</span>
+          <span class="section-name">${escapeHtml(section.title)}</span>
+          <span class="section-fraction" id="nav-count-${section.id}">0/${section.questions.length}</span>
+        </a>
+      `;
+    })
+    .join('');
+}
+
+function renderAnswerSheet(subject) {
+  els.answerSheet.innerHTML = getQuestions(subject)
+    .map((question) => {
+      const status = getStatus(question);
+      return `
+        <button class="sheet-cell is-${status}" type="button" data-goto="${question.id}" aria-label="Questão ${question.number} — ${STATUS_LABELS[status]}" title="Questão ${question.number} — ${STATUS_LABELS[status]}">
+          ${question.number}
+        </button>
+      `;
+    })
+    .join('');
+}
+
+function renderKey(subject) {
+  const objectiveQuestions = [
+    ...subject.sections[0].questions,
+    ...subject.sections[1].questions
+  ];
+
+  const writtenQuestions = [
+    ...subject.sections[2].questions,
+    ...subject.sections[3].questions
+  ];
+
+  const objectiveRows = objectiveQuestions
+    .map((question) => {
+      const answer = question.type === 'tf'
+        ? (question.answer ? 'V' : 'F')
+        : question.answer;
+
+      return `
+        <tr>
+          <td>${question.number}</td>
+          <td>${answer}</td>
+          <td>${formatInline(question.explanation)}</td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  const writtenItems = writtenQuestions
+    .map((question) => {
+      return `
+        <article class="key-item">
+          <div class="key-item-head">
+            <span class="key-item-num">${padNumber(question.number)}</span>
+            <p class="key-item-prompt">${formatInline(question.prompt)}</p>
+          </div>
+          <p class="key-item-answer">${formatInline(question.answer)}</p>
+        </article>
+      `;
+    })
+    .join('');
+
+  els.keyContent.innerHTML = `
+    <div class="key-overview">
+      <div><span>Objetivas</span><strong>30</strong></div>
+      <div><span>Escritas</span><strong>20</strong></div>
+      <div><span>Total</span><strong>50</strong></div>
+    </div>
+    <div class="key-toolbar">
+      <button class="text-button" type="button" data-toggle-key="open">Abrir tudo</button>
+      <button class="text-button" type="button" data-toggle-key="close">Fechar tudo</button>
+    </div>
+    <details class="key-details" id="key-objective">
+      <summary>
+        <span>Respostas objetivas</span>
+        <span class="summary-meta">20 múltipla escolha + 10 V/F</span>
+      </summary>
+      <div class="key-table-wrap">
+        <table class="key-table">
+          <thead>
+            <tr><th>Questão</th><th>Resposta</th><th>Comentário</th></tr>
+          </thead>
+          <tbody>${objectiveRows}</tbody>
+        </table>
+      </div>
+    </details>
+    <details class="key-details" id="key-written">
+      <summary>
+        <span>Critérios das escritas</span>
+        <span class="summary-meta">10 curtas + 10 discursivas</span>
+      </summary>
+      <div class="key-written">${writtenItems}</div>
+    </details>
+  `;
+}
+
+/* Progress and score */
+
+function updateProgress() {
+  const subject = getSubject();
+  const questions = getQuestions(subject);
+
+  let objectiveAnswered = 0;
+  let objectiveCorrect = 0;
+  let writtenAnswered = 0;
+  let writtenGraded = 0;
+  let writtenScore = 0;
+
+  questions.forEach((question) => {
+    const answer = state.answers[question.id];
+
+    if (question.type === 'mc' || question.type === 'tf') {
+      if (answer) {
+        objectiveAnswered += 1;
+        if (answer.correct) objectiveCorrect += 1;
+      }
+      return;
+    }
+
+    if (answer && ((answer.text && answer.text.trim()) || answer.revealed || answer.grade)) {
+      writtenAnswered += 1;
+    }
+
+    if (answer && answer.grade) {
+      writtenGraded += 1;
+      if (answer.grade === 'correct') writtenScore += 1;
+      if (answer.grade === 'partial') writtenScore += 0.5;
+    }
+  });
+
+  const answered = objectiveAnswered + writtenAnswered;
+  const totalScore = objectiveCorrect + writtenScore;
+  const percentage = Math.min(100, (totalScore / 50) * 100);
+
+  els.scoreValue.textContent = formatScore(totalScore);
+  els.scoreRing.style.setProperty('--pct', percentage);
+  els.scoreRing.setAttribute('aria-label', `Nota ${formatScore(totalScore)} de 50`);
+
+  els.progressText.textContent = `${answered}/50`;
+  els.progressBar.style.width = `${(answered / 50) * 100}%`;
+  els.sheetCount.textContent = `${answered}/50`;
+
+  if (objectiveAnswered === 30 && writtenGraded === 20) {
+    els.scoreLabel.textContent = 'Resultado final';
+  } else if (totalScore > 0) {
+    els.scoreLabel.textContent = 'Nota parcial';
+  } else {
+    els.scoreLabel.textContent = 'Comece por aqui';
+  }
+
+  els.scoreDetail.textContent = writtenGraded > 0
+    ? `Objetivas ${objectiveCorrect}/30 · Escritas ${formatScore(writtenScore)}/20`
+    : `Objetivas ${objectiveCorrect}/30 · Escritas aguardando autoavaliação`;
+
+  subject.sections.forEach((section) => {
+    const count = getSectionAnsweredCount(section);
+    const sectionCount = document.getElementById(`count-${section.id}`);
+    const navCount = document.getElementById(`nav-count-${section.id}`);
+    if (sectionCount) sectionCount.textContent = `${count}/${section.questions.length}`;
+    if (navCount) navCount.textContent = `${count}/${section.questions.length}`;
+  });
+
+  els.answerSheet.querySelectorAll('.sheet-cell').forEach((cell) => {
+    const question = QUESTION_MAP[cell.dataset.goto];
+    if (!question) return;
+    const status = getStatus(question);
+    cell.className = `sheet-cell is-${status}`;
+    cell.setAttribute('aria-label', `Questão ${question.number} — ${STATUS_LABELS[status]}`);
+    cell.title = `Questão ${question.number} — ${STATUS_LABELS[status]}`;
+  });
+}
+
+/* Interactions */
+
+function updateCardStatus(card, question) {
+  const status = getStatus(question);
+  card.dataset.status = status;
+  const pill = card.querySelector('.status-pill');
+  if (pill) {
+    pill.className = `status-pill is-${status}`;
+    pill.textContent = STATUS_LABELS[status];
+  }
+}
+
+function handleChoice(question, value) {
+  if (state.answers[question.id]) return;
+
+  let storedValue;
+  let correct;
+
+  if (question.type === 'tf') {
+    storedValue = value === 'true';
+    correct = storedValue === question.answer;
+  } else {
+    storedValue = value;
+    correct = value === question.answer;
+  }
+
+  state.answers[question.id] = { value: storedValue, correct };
+  saveState();
+
+  const card = document.getElementById(`q-${question.id}`);
+  if (card) {
+    card.querySelectorAll('.option').forEach((button) => {
+      button.disabled = true;
+      const buttonValue = button.dataset.value;
+      const isCorrect = question.type === 'tf'
+        ? (buttonValue === 'true') === question.answer
+        : buttonValue === question.answer;
+      const isSelected = buttonValue === value;
+
+      button.classList.toggle('is-correct', isCorrect);
+      button.classList.toggle('is-wrong', isSelected && !correct);
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    updateCardStatus(card, question);
+
+    const body = card.querySelector('.question-body');
+    const existingFeedback = body.querySelector('.feedback');
+    if (existingFeedback) existingFeedback.remove();
+    body.insertAdjacentHTML('beforeend', renderFeedback(question, state.answers[question.id]));
+
+    const feedback = body.querySelector('.feedback');
+    if (feedback) feedback.focus({ preventScroll: true });
+  }
+
+  updateProgress();
+  showToast(correct ? 'Resposta certa. Carimbo aplicado.' : 'Resposta errada. Veja a correção.');
+}
+
+function handleReveal(questionId) {
+  const question = QUESTION_MAP[questionId];
+  if (!question) return;
+
+  const answer = state.answers[questionId] || (state.answers[questionId] = {
+    text: '',
+    revealed: false,
+    grade: null
+  });
+
+  answer.revealed = !answer.revealed;
+  saveState();
+
+  const card = document.getElementById(`q-${questionId}`);
+  if (!card) return;
+
+  const button = card.querySelector(`[data-reveal="${questionId}"]`);
+  if (button) {
+    button.textContent = answer.revealed ? 'Ocultar critérios' : 'Conferir critérios';
+  }
+
+  const container = card.querySelector('.criteria-container');
+  if (container) {
+    container.innerHTML = answer.revealed ? renderCriteria(question, answer) : '';
+  }
+
+  updateCardStatus(card, question);
+  updateProgress();
+
+  if (answer.revealed) {
+    const criteria = card.querySelector('.criteria');
+    if (criteria) criteria.focus({ preventScroll: true });
+  }
+}
+
+function handleGrade(button) {
+  const questionId = button.dataset.grade;
+  const value = button.dataset.value;
+  const question = QUESTION_MAP[questionId];
+  const answer = state.answers[questionId];
+
+  if (!question || !answer) return;
+
+  answer.grade = answer.grade === value ? null : value;
+  saveState();
+
+  const card = document.getElementById(`q-${questionId}`);
+  if (card) {
+    card.querySelectorAll(`[data-grade="${questionId}"]`).forEach((gradeButton) => {
+      const active = gradeButton.dataset.value === answer.grade;
+      gradeButton.classList.toggle('is-active', active);
+      gradeButton.setAttribute('aria-pressed', String(active));
+    });
+    updateCardStatus(card, question);
+  }
+
+  updateProgress();
+  if (answer.grade) {
+    showToast(`Autoavaliação: ${GRADE_LABELS[answer.grade]}.`);
+  }
+}
+
+function handleTextInput(textarea) {
+  const questionId = textarea.dataset.answerText;
+  const question = QUESTION_MAP[questionId];
+  if (!question) return;
+
+  const answer = state.answers[questionId] || (state.answers[questionId] = {
+    text: '',
+    revealed: false,
+    grade: null
+  });
+
+  answer.text = textarea.value;
+  scheduleSave();
+  autoGrow(textarea);
+
+  const card = document.getElementById(`q-${questionId}`);
+  if (card) {
+    updateCardStatus(card, question);
+    const hint = card.querySelector('.written-hint');
+    if (hint) {
+      hint.textContent = textarea.value.trim()
+        ? 'Salvo automaticamente'
+        : 'A correção é uma autoavaliação';
+    }
+  }
+
+  updateProgress();
+}
+
+function autoGrow(textarea) {
+  textarea.style.height = 'auto';
+  textarea.style.height = `${Math.max(112, textarea.scrollHeight)}px`;
+}
+
+function gotoQuestion(questionId) {
+  const card = document.getElementById(`q-${questionId}`);
+  if (!card) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  card.classList.add('is-flash');
+  window.setTimeout(() => card.classList.remove('is-flash'), 1200);
+}
+
+function switchSubject(subjectId) {
+  if (!QUIZ_DATA[subjectId] || subjectId === state.active) return;
+
+  state.active = subjectId;
+  saveState();
+  renderSubject();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  showToast(`Matéria: ${QUIZ_DATA[subjectId].label}.`);
+}
+
+function resetCurrentSubject() {
+  const subject = getSubject();
+  subject.sections.forEach((section) => {
+    section.questions.forEach((question) => {
+      delete state.answers[question.id];
+    });
+  });
+
+  saveState();
+  renderSubject();
+  showToast('Respostas apagadas. Comece de novo.');
+}
+
+function setupSectionObserver(subject) {
+  if (sectionObserver) sectionObserver.disconnect();
+
+  const links = els.sectionNav.querySelectorAll('a');
+
+  const setActive = (sectionId) => {
+    links.forEach((link) => {
+      const active = link.dataset.sectionLink === sectionId;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  setActive(subject.sections[0].id);
+
+  if (!('IntersectionObserver' in window)) return;
+
+  sectionObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+    if (visible) setActive(visible.target.dataset.section);
+  }, {
+    rootMargin: '-10% 0px -70% 0px',
+    threshold: 0
+  });
+
+  subject.sections.forEach((section) => {
+    const element = document.getElementById(`section-${section.id}`);
+    if (element) sectionObserver.observe(element);
+  });
+}
+
+/* Toast, dialog and print */
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.classList.remove('is-visible');
+  }, 2200);
+}
+
+function openResetDialog() {
+  els.resetDialog.returnValue = '';
+  if (typeof els.resetDialog.showModal === 'function') {
+    els.resetDialog.showModal();
+    return;
+  }
+
+  if (window.confirm('Apagar as respostas desta matéria?')) {
+    resetCurrentSubject();
+  }
+}
+
+function openAllKeyDetails() {
+  document.querySelectorAll('#keyContent details').forEach((details) => {
+    details.open = true;
+  });
+}
+
+/* Events */
+
+els.subjectTabs.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-subject]');
+  if (button) switchSubject(button.dataset.subject);
+});
+
+els.printBtn.addEventListener('click', () => {
+  window.print();
+});
+
+els.resetBtn.addEventListener('click', openResetDialog);
+
+els.resetDialog.addEventListener('close', () => {
+  if (els.resetDialog.returnValue === 'confirm') {
+    resetCurrentSubject();
+  }
+});
+
+els.keyBtn.addEventListener('click', () => {
+  window.setTimeout(openAllKeyDetails, 350);
+});
+
+els.backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.addEventListener('click', (event) => {
+  const option = event.target.closest('.option[data-answer]');
+  if (option) {
+    const question = QUESTION_MAP[option.dataset.answer];
+    if (question) handleChoice(question, option.dataset.value);
+    return;
+  }
+
+  const reveal = event.target.closest('[data-reveal]');
+  if (reveal) {
+    handleReveal(reveal.dataset.reveal);
+    return;
+  }
+
+  const grade = event.target.closest('[data-grade]');
+  if (grade) {
+    handleGrade(grade);
+    return;
+  }
+
+  const goto = event.target.closest('[data-goto]');
+  if (goto) {
+    gotoQuestion(goto.dataset.goto);
+    return;
+  }
+
+  const toggleKey = event.target.closest('[data-toggle-key]');
+  if (toggleKey) {
+    const open = toggleKey.dataset.toggleKey === 'open';
+    document.querySelectorAll('#keyContent details').forEach((details) => {
+      details.open = open;
+    });
+  }
+});
+
+document.addEventListener('input', (event) => {
+  if (event.target.matches('.written-input')) {
+    handleTextInput(event.target);
+  }
+});
+
+window.addEventListener('beforeunload', saveState);
+
+window.addEventListener('beforeprint', () => {
+  printDetailsState = Array.from(document.querySelectorAll('details')).map((details) => details.open);
+  document.querySelectorAll('details').forEach((details) => {
+    details.open = true;
+  });
+});
+
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('details').forEach((details, index) => {
+    if (typeof printDetailsState[index] === 'boolean') {
+      details.open = printDetailsState[index];
+    }
+  });
+});
+
+/* Init */
+
+loadState();
+if (!QUIZ_DATA[state.active]) state.active = 'os';
+renderSubject();
