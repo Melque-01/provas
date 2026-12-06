@@ -25,6 +25,8 @@ const GRADE_LABELS = {
 
 const state = {
   active: 'os',
+  mode: 'quiz',
+  theme: 'light',
   answers: {}
 };
 
@@ -46,20 +48,31 @@ const els = {
   scoreValue: document.getElementById('scoreValue'),
   scoreLabel: document.getElementById('scoreLabel'),
   scoreDetail: document.getElementById('scoreDetail'),
+  scorePanel: document.getElementById('scorePanel'),
+  progressPanel: document.getElementById('progressPanel'),
   progressText: document.getElementById('progressText'),
   progressBar: document.getElementById('progressBar'),
+  answerSheetPanel: document.getElementById('answerSheetPanel'),
+  railNote: document.getElementById('railNote'),
   sectionNav: document.getElementById('sectionNav'),
+  studyToc: document.getElementById('studyToc'),
   answerSheet: document.getElementById('answerSheet'),
   sheetCount: document.getElementById('sheetCount'),
   coverEyebrow: document.getElementById('coverEyebrow'),
   coverTitle: document.getElementById('coverTitle'),
   coverDescription: document.getElementById('coverDescription'),
+  coverLeadLabel: document.getElementById('coverLeadLabel'),
   quizSections: document.getElementById('quizSections'),
+  gabarito: document.getElementById('gabarito'),
   keyContent: document.getElementById('keyContent'),
+  themeBtn: document.getElementById('themeBtn'),
   printBtn: document.getElementById('printBtn'),
   resetBtn: document.getElementById('resetBtn'),
   resetDialog: document.getElementById('resetDialog'),
+  modeQuiz: document.getElementById('modeQuiz'),
+  modeStudy: document.getElementById('modeStudy'),
   keyBtn: document.getElementById('keyBtn'),
+  startBtn: document.getElementById('startBtn'),
   backToTop: document.getElementById('backToTop'),
   toast: document.getElementById('toast')
 };
@@ -68,19 +81,35 @@ let sectionObserver = null;
 let toastTimer = null;
 let saveTimer = null;
 let printDetailsState = [];
+let printSavedTheme = null;
 
 /* Storage */
 
 function loadState() {
+  let themeFromStorage = false;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
+    if (!raw) {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.theme = 'dark';
+      }
+      return;
+    }
 
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return;
 
     if (parsed.active && QUIZ_DATA[parsed.active]) {
       state.active = parsed.active;
+    }
+
+    if (parsed.mode === 'study' || parsed.mode === 'quiz') {
+      state.mode = parsed.mode;
+    }
+
+    if (parsed.theme === 'light' || parsed.theme === 'dark') {
+      state.theme = parsed.theme;
+      themeFromStorage = true;
     }
 
     if (parsed.answers && typeof parsed.answers === 'object') {
@@ -92,6 +121,10 @@ function loadState() {
     }
   } catch (error) {
     console.warn('Não foi possível carregar o progresso salvo.', error);
+  }
+
+  if (!themeFromStorage && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    state.theme = 'dark';
   }
 }
 
@@ -204,29 +237,151 @@ function renderSubjectTabs() {
 
 function renderSubject() {
   const subject = getSubject();
+  const study = STUDY_DATA[subject.id];
   const subjectIndex = Object.keys(QUIZ_DATA).indexOf(subject.id) + 1;
+  const isStudy = state.mode === 'study';
 
   document.title = `${subject.label} — Prova Aberta`;
 
   els.railEyebrow.textContent = `Caderno ${padNumber(subjectIndex)}`;
   els.railTitle.textContent = subject.label;
-  els.railSubtitle.textContent = subject.subtitle;
+  els.railSubtitle.textContent = isStudy ? 'Guia de estudo' : subject.subtitle;
 
-  els.coverEyebrow.textContent = `Caderno ${padNumber(subjectIndex)} · ${subject.label}`;
+  els.coverEyebrow.textContent = `Caderno ${padNumber(subjectIndex)} · ${subject.label}${isStudy ? ' · Guia' : ''}`;
   els.coverTitle.textContent = subject.title;
-  els.coverDescription.textContent = `${subject.description} Responda, receba o carimbo e confira os critérios.`;
+  els.coverDescription.textContent = isStudy
+    ? study.intro
+    : `${subject.description} Responda, receba o carimbo e confira os critérios.`;
+
+  els.startBtn.textContent = isStudy ? 'Começar a estudar' : 'Começar pelo começo';
+  els.startBtn.href = isStudy
+    ? `#study-${study.sections[0].id}`
+    : `#section-${subject.sections[0].id}`;
+
+  updateModeControls();
 
   renderSubjectTabs();
+
+  if (isStudy) {
+    els.quizSections.innerHTML = renderStudy(subject);
+    renderStudyToc(study);
+    els.gabarito.hidden = true;
+    els.sectionNav.hidden = true;
+    els.studyToc.hidden = false;
+    els.scorePanel.hidden = true;
+    els.progressPanel.hidden = true;
+    els.answerSheetPanel.hidden = true;
+    els.railNote.hidden = true;
+    els.keyBtn.hidden = true;
+    els.resetBtn.hidden = true;
+    setupObserver(els.studyToc, study.sections, 'study');
+    return;
+  }
+
   renderSections(subject);
   renderSectionNav(subject);
   renderAnswerSheet(subject);
   renderKey(subject);
   updateProgress();
-  setupSectionObserver(subject);
+
+  els.gabarito.hidden = false;
+  els.sectionNav.hidden = false;
+  els.studyToc.hidden = true;
+  els.scorePanel.hidden = false;
+  els.progressPanel.hidden = false;
+  els.answerSheetPanel.hidden = false;
+  els.railNote.hidden = false;
+  els.keyBtn.hidden = false;
+  els.resetBtn.hidden = false;
+
+  setupObserver(els.sectionNav, subject.sections, 'section');
 
   requestAnimationFrame(() => {
     document.querySelectorAll('.written-input').forEach(autoGrow);
   });
+}
+
+function renderStudy(subject) {
+  const study = STUDY_DATA[subject.id];
+  return study.sections
+    .map((section, index) => {
+      return `
+        <section class="study-section" id="study-${section.id}" data-section="${section.id}" aria-labelledby="study-title-${section.id}">
+          <div class="study-head">
+            <p class="eyebrow">Bloco ${padNumber(index + 1)}</p>
+            <h2 id="study-title-${section.id}">${escapeHtml(section.title)}</h2>
+          </div>
+          ${section.blocks.map(renderStudyBlock).join('')}
+        </section>
+      `;
+    })
+    .join('');
+}
+
+function renderStudyBlock(block) {
+  if (block.code) {
+    return `
+      <pre class="study-code"><code>${escapeHtml(block.code.join('\n'))}</code></pre>
+    `;
+  }
+  if (block.ul) {
+    return `
+      <ul class="study-list">
+        ${block.ul.map((item) => `<li>${formatInline(item)}</li>`).join('')}
+      </ul>
+    `;
+  }
+  if (block.dl) {
+    return `
+      <dl class="study-dl">
+        ${block.dl
+          .map(([term, description]) => `
+            <div class="study-dl-row">
+              <dt>${formatInline(term)}</dt>
+              <dd>${formatInline(description)}</dd>
+            </div>
+          `)
+          .join('')}
+      </dl>
+    `;
+  }
+  if (block.note) {
+    return `
+      <aside class="study-aside">
+        <p>${formatInline(block.note)}</p>
+      </aside>
+    `;
+  }
+  return `<p class="study-p">${formatInline(block.p)}</p>`;
+}
+
+function renderStudyToc(study) {
+  els.studyToc.innerHTML = study.sections
+    .map((section, index) => {
+      return `
+        <a href="#study-${section.id}" data-section-link="${section.id}">
+          <span class="section-index">${padNumber(index + 1)}</span>
+          <span class="section-name">${escapeHtml(section.title)}</span>
+        </a>
+      `;
+    })
+    .join('');
+}
+
+function updateModeControls() {
+  const isStudy = state.mode === 'study';
+  els.modeQuiz.classList.toggle('is-active', !isStudy);
+  els.modeQuiz.setAttribute('aria-pressed', String(!isStudy));
+  els.modeStudy.classList.toggle('is-active', isStudy);
+  els.modeStudy.setAttribute('aria-pressed', String(isStudy));
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  const isDark = state.theme === 'dark';
+  els.themeBtn.textContent = isDark ? 'Claro' : 'Escuro';
+  els.themeBtn.setAttribute('aria-pressed', String(isDark));
+  els.themeBtn.title = isDark ? 'Voltar para o modo claro' : 'Ir para o modo escuro';
 }
 
 function renderSections(subject) {
@@ -758,10 +913,10 @@ function resetCurrentSubject() {
   showToast('Respostas apagadas. Comece de novo.');
 }
 
-function setupSectionObserver(subject) {
+function setupObserver(container, items, prefix) {
   if (sectionObserver) sectionObserver.disconnect();
 
-  const links = els.sectionNav.querySelectorAll('a');
+  const links = container.querySelectorAll('a');
 
   const setActive = (sectionId) => {
     links.forEach((link) => {
@@ -775,7 +930,7 @@ function setupSectionObserver(subject) {
     });
   };
 
-  setActive(subject.sections[0].id);
+  setActive(items[0].id);
 
   if (!('IntersectionObserver' in window)) return;
 
@@ -790,10 +945,19 @@ function setupSectionObserver(subject) {
     threshold: 0
   });
 
-  subject.sections.forEach((section) => {
-    const element = document.getElementById(`section-${section.id}`);
+  items.forEach((item) => {
+    const element = document.getElementById(`${prefix}-${item.id}`);
     if (element) sectionObserver.observe(element);
   });
+}
+
+function setMode(mode) {
+  if (state.mode === mode) return;
+  state.mode = mode;
+  saveState();
+  renderSubject();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  showToast(mode === 'study' ? 'Modo estudar: guia aberto.' : 'Modo questionário.');
 }
 
 /* Toast, dialog and print */
@@ -830,6 +994,16 @@ function openAllKeyDetails() {
 els.subjectTabs.addEventListener('click', (event) => {
   const button = event.target.closest('[data-subject]');
   if (button) switchSubject(button.dataset.subject);
+});
+
+els.modeQuiz.addEventListener('click', () => setMode('quiz'));
+
+els.modeStudy.addEventListener('click', () => setMode('study'));
+
+els.themeBtn.addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
 });
 
 els.printBtn.addEventListener('click', () => {
@@ -897,12 +1071,15 @@ window.addEventListener('beforeunload', saveState);
 
 window.addEventListener('beforeprint', () => {
   printDetailsState = Array.from(document.querySelectorAll('details')).map((details) => details.open);
+  printSavedTheme = document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = 'light';
   document.querySelectorAll('details').forEach((details) => {
     details.open = true;
   });
 });
 
 window.addEventListener('afterprint', () => {
+  document.documentElement.dataset.theme = printSavedTheme || state.theme;
   document.querySelectorAll('details').forEach((details, index) => {
     if (typeof printDetailsState[index] === 'boolean') {
       details.open = printDetailsState[index];
@@ -914,4 +1091,5 @@ window.addEventListener('afterprint', () => {
 
 loadState();
 if (!QUIZ_DATA[state.active]) state.active = 'os';
+applyTheme();
 renderSubject();

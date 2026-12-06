@@ -64,6 +64,30 @@ def parse_key_open(section):
         entries[num] = body
     return entries
 
+MC_TARGET_PATTERNS = {
+    'os': 'BDCAACBDDCABCABDBDAC',
+    'si': 'CADBDBACBCDAADBCDACB',
+    'bd': 'BDACCABDDBCAABDCCBAD',
+}
+
+def shuffle_mc_answers(sid, questions):
+    pattern = MC_TARGET_PATTERNS[sid]
+    assert len(pattern) >= len(questions)
+    for index, question in enumerate(questions):
+        target = pattern[index]
+        if question['answer'] == target:
+            continue
+        correct_text = next(o['text'] for o in question['options'] if o['key'] == question['answer'])
+        others = [o['text'] for o in question['options'] if o['key'] != question['answer']]
+        letters = [l for l in 'ABCD' if l != target]
+        new_options = {target: correct_text}
+        for letter, text in zip(letters, others):
+            new_options[letter] = text
+        question['options'] = [
+            {'key': letter, 'text': new_options[letter]} for letter in 'ABCD'
+        ]
+        question['answer'] = target
+
 def build_subject(path, sid, label, title, subtitle, description):
     text = read(path)
     quiz, key = text.split('# Gabarito', 1)
@@ -94,6 +118,7 @@ def build_subject(path, sid, label, title, subtitle, description):
         q['explanation'] = key_mc[q['number']]['explanation']
         assert len(q['options']) == 4, (sid, q['number'], q['options'])
         assert [o['key'] for o in q['options']] == ['A', 'B', 'C', 'D']
+    shuffle_mc_answers(sid, mc)
     for q in tf:
         q['type'] = 'tf'
         q['id'] = f'{sid}-{q["number"]}'
@@ -134,15 +159,19 @@ si_data = build_subject(
     'si', 'Segurança da Informação', 'Segurança de Redes',
     'Firewalls, IDS/IPS, honeypot, NGFW e NAC', 'Defesa em profundidade, detecção e controle de acesso.'
 )
+bd_data = build_subject(
+    os.path.join(BASE, 'BANCO DE DADOS', 'Questionario_50_Questoes_Banco_de_Dados.md'),
+    'bd', 'Banco de Dados', 'PostGIS e Geoprocessamento',
+    'PostgreSQL, PostGIS, índices e análise espacial', 'SQL espacial, PostGIS, índices, raster e projetos.'
+)
 
-data = {'os': os_data, 'si': si_data}
+data = {'os': os_data, 'si': si_data, 'bd': bd_data}
 out = 'const QUIZ_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
 os.makedirs(os.path.join(BASE, 'assets'), exist_ok=True)
 io.open(os.path.join(BASE, 'assets', 'data.js'), 'w', encoding='utf-8', newline='\n').write(out)
 print('Wrote assets/data.js')
-print('OS questions:', sum(len(s['questions']) for s in os_data['sections']))
-print('SI questions:', sum(len(s['questions']) for s in si_data['sections']))
-print('OS MC answers:', ''.join(q['answer'] for q in os_data['sections'][0]['questions']))
-print('OS TF answers:', ''.join('V' if q['answer'] else 'F' for q in os_data['sections'][1]['questions']))
-print('SI MC answers:', ''.join(q['answer'] for q in si_data['sections'][0]['questions']))
-print('SI TF answers:', ''.join('V' if q['answer'] else 'F' for q in si_data['sections'][1]['questions']))
+for key in data:
+    subject = data[key]
+    print(key, 'questions:', sum(len(s['questions']) for s in subject['sections']))
+    print(key, 'MC answers:', ''.join(q['answer'] for q in subject['sections'][0]['questions']))
+    print(key, 'TF answers:', ''.join('V' if q['answer'] else 'F' for q in subject['sections'][1]['questions']))

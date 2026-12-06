@@ -33,15 +33,15 @@
 
 **1.** O que é defesa em profundidade?
 
-- **A)** Várias camadas; se uma falha, a próxima segura.
-- **B)** Um único firewall forte no perímetro da rede.
-- **C)** Antivírus instalado apenas nos servidores da rede interna.
+- **A)** Um único firewall forte no perímetro da rede.
+- **B)** Antivírus instalado apenas nos servidores da rede interna.
+- **C)** Várias camadas; se uma falha, a próxima segura.
 - **D)** Criptografia aplicada a todo o tráfego da rede.
 
 **2.** Qual é a função principal de um firewall?
 
-- **A)** Remover malwares dos computadores de toda a empresa.
-- **B)** Filtrar o tráfego entre redes por regras definidas.
+- **A)** Filtrar o tráfego entre redes por regras definidas.
+- **B)** Remover malwares dos computadores de toda a empresa.
 - **C)** Armazenar cópias de segurança dos arquivos da empresa.
 - **D)** Criptografar as mensagens de e-mail enviadas pela empresa.
 
@@ -49,28 +49,28 @@
 
 - **A)** De baixo para cima; vale a última que combina.
 - **B)** Em ordem aleatória, a cada pacote recebido hoje.
-- **C)** De cima para baixo; vale a primeira que combina.
-- **D)** Todas aplicadas ao mesmo tempo, sem ordem definida.
+- **C)** Todas aplicadas ao mesmo tempo, sem ordem definida.
+- **D)** De cima para baixo; vale a primeira que combina.
 
 **4.** O que significa “negar tudo por padrão” em um firewall?
 
-- **A)** Negar tudo por padrão; liberar só o necessário.
-- **B)** Permitir tudo por padrão; negar exceções conhecidas hoje.
+- **A)** Permitir tudo por padrão; negar exceções conhecidas hoje.
+- **B)** Negar tudo por padrão; liberar só o necessário.
 - **C)** Negar apenas os malwares já conhecidos pela empresa.
 - **D)** Negar para sempre todo o tráfego de saída.
 
 **5.** Qual é a característica de um firewall *stateful* (com estado)?
 
 - **A)** Decide só pelo cabeçalho de cada pacote, sem memória.
-- **B)** Analisa cabeçalho e estado; só libera respostas pedidas dentro.
-- **C)** Analisa apenas o conteúdo da aplicação usada na rede.
-- **D)** Só funciona com tráfego criptografado por TLS na rede.
+- **B)** Analisa apenas o conteúdo da aplicação usada na rede.
+- **C)** Só funciona com tráfego criptografado por TLS na rede.
+- **D)** Analisa cabeçalho e estado; só libera respostas pedidas dentro.
 
 **6.** O que faz um servidor proxy?
 
 - **A)** Conecta o computador diretamente ao site, sem intermediários.
-- **B)** Instala antivírus no computador de cada usuário hoje.
-- **C)** Intermediário que faz pedidos no lugar do usuário.
+- **B)** Intermediário que faz pedidos no lugar do usuário.
+- **C)** Instala antivírus no computador de cada usuário hoje.
 - **D)** Resolve nomes de domínio para endereços IP usados.
 
 **7.** Qual é a principal limitação do proxy em relação ao HTTPS?
@@ -83,14 +83,14 @@
 **8.** Como funciona a arquitetura Dual Homed Host?
 
 - **A)** Um servidor com uma placa e encaminhamento ligado.
-- **B)** Um servidor com duas placas e encaminhamento desligado.
-- **C)** Dois roteadores com uma DMZ entre eles na rede.
+- **B)** Dois roteadores com uma DMZ entre eles na rede.
+- **C)** Um servidor com duas placas e encaminhamento desligado.
 - **D)** Uma rede apenas sem fio, sem firewall algum.
 
 **9.** Quais são os componentes da arquitetura Screened Host?
 
-- **A)** Roteador de filtragem na internet + bastion interno.
-- **B)** Dois filtros de rede e uma DMZ ampla.
+- **A)** Dois filtros de rede e uma DMZ ampla.
+- **B)** Roteador de filtragem na internet + bastion interno.
 - **C)** Um único servidor com duas placas de rede.
 - **D)** Apenas um servidor proxy, sem filtros extras na rede.
 
@@ -105,8 +105,8 @@
 
 - **A)** É obrigatório ter mais de um provedor de internet.
 - **B)** Só é possível com separação física dos computadores.
-- **C)** VLANs, sub-redes e zonas separam setores com um link.
-- **D)** Segmentar a rede desativa o firewall do perímetro inteiro.
+- **C)** Segmentar a rede desativa o firewall do perímetro inteiro.
+- **D)** VLANs, sub-redes e zonas separam setores com um link.
 
 **12.** Qual é a diferença fundamental entre IDS e IPS?
 
@@ -117,8 +117,8 @@
 
 **13.** O que é um falso negativo em detecção de intrusões?
 
-- **A)** Um alarme para algo que não era ataque.
-- **B)** Um ataque real que passou sem ser detectado.
+- **A)** Um ataque real que passou sem ser detectado.
+- **B)** Um alarme para algo que não era ataque.
 - **C)** Um bloqueio de tráfego legítimo pelo sistema usado.
 - **D)** Um log de auditoria cheio de eventos recentes.
 
@@ -126,29 +126,29 @@
 
 - **A)** Gera muitos falsos positivos todos os dias.
 - **B)** Precisa aprender o comportamento normal da rede.
-- **C)** Não pega ataques novos, como zero-day recentes.
-- **D)** Só detecta regras de política da empresa.
+- **C)** Só detecta regras de política da empresa.
+- **D)** Não pega ataques novos, como zero-day recentes.
 
 **15.** Qual é a principal fraqueza da detecção por anomalias?
 
-- **A)** Gera mais falsos positivos e aprende o normal.
-- **B)** Só detecta ataques já conhecidos pelo catálogo usado.
+- **A)** Só detecta ataques já conhecidos pelo catálogo usado.
+- **B)** Gera mais falsos positivos e aprende o normal.
 - **C)** Só detecta regras escritas na política interna usada.
 - **D)** Não consegue detectar ataques inéditos jamais vistos antes.
 
 **16.** Qual é a diferença entre HIDS/HIPS e NIDS/NIPS?
 
 - **A)** O HIDS vê pacotes; o NIDS vê arquivos locais.
-- **B)** O HIDS vê arquivos e processos; o NIDS, pacotes.
-- **C)** Ambos só veem tráfego criptografado por TLS na rede.
+- **B)** Ambos só veem tráfego criptografado por TLS na rede.
+- **C)** O HIDS vê arquivos e processos; o NIDS, pacotes.
 - **D)** Ambos são firewalls de perímetro da rede usada hoje.
 
 **17.** Qual é a diferença entre honeypot e honeynet?
 
 - **A)** Honeypot é uma rede de iscas; honeynet, uma isca única.
 - **B)** Ambos são firewalls da rede interna da empresa usada.
-- **C)** Honeypot é uma isca; honeynet é uma rede de iscas.
-- **D)** Honeypot é um servidor de produção real da empresa.
+- **C)** Honeypot é um servidor de produção real da empresa.
+- **D)** Honeypot é uma isca; honeynet é uma rede de iscas.
 
 **18.** O que um NGFW faz que um firewall básico não faz?
 
@@ -160,15 +160,15 @@
 **19.** O que é DPI (Deep Packet Inspection)?
 
 - **A)** Inspeção que lê apenas o cabeçalho do pacote.
-- **B)** Inspeção que analisa o conteúdo (payload) do pacote.
-- **C)** Um método de criptografar o tráfego usado hoje.
+- **B)** Um método de criptografar o tráfego usado hoje.
+- **C)** Inspeção que analisa o conteúdo (payload) do pacote.
 - **D)** Um bloqueio total do HTTPS da rede usada.
 
 **20.** Qual é o objetivo do NAC?
 
 - **A)** Apenas distribuir endereços IP na rede da empresa.
-- **B)** Apenas filtrar os e-mails recebidos pela empresa hoje.
-- **C)** Controlar quem e o que entra na rede.
+- **B)** Controlar quem e o que entra na rede.
+- **C)** Apenas filtrar os e-mails recebidos pela empresa hoje.
 - **D)** Apenas criptografar o Wi-Fi da empresa inteira usada.
 
 ---
@@ -294,26 +294,26 @@ Resposta: ______________________________________________________________________
 
 | Questão | Resposta | Comentário curto |
 |---|---|---|
-| 1 | **A** | Defesa em profundidade = várias camadas independentes. |
-| 2 | **B** | Firewall filtra o tráfego entre redes por regras. |
-| 3 | **C** | Regras são lidas de cima para baixo; a primeira que combina vale. |
-| 4 | **A** | Negar por padrão e liberar só o necessário é menor privilégio. |
-| 5 | **B** | Stateful mantém o estado da conexão e só libera respostas solicitadas. |
-| 6 | **C** | Proxy é intermediário e permite filtro, log e cache. |
+| 1 | **C** | Defesa em profundidade = várias camadas independentes. |
+| 2 | **A** | Firewall filtra o tráfego entre redes por regras. |
+| 3 | **D** | Regras são lidas de cima para baixo; a primeira que combina vale. |
+| 4 | **B** | Negar por padrão e liberar só o necessário é menor privilégio. |
+| 5 | **D** | Stateful mantém o estado da conexão e só libera respostas solicitadas. |
+| 6 | **B** | Proxy é intermediário e permite filtro, log e cache. |
 | 7 | **A** | HTTPS é criptografado; sem interceptação TLS o conteúdo fica ilegível. |
-| 8 | **B** | Duas placas, encaminhamento desligado, passagem só via serviço/proxy. |
-| 9 | **A** | Roteador de filtragem + bastion dentro da rede interna. |
+| 8 | **C** | Duas placas, encaminhamento desligado, passagem só via serviço/proxy. |
+| 9 | **B** | Roteador de filtragem + bastion dentro da rede interna. |
 | 10 | **C** | DMZ entre filtro externo e filtro interno. |
-| 11 | **C** | VLANs, sub-redes e zonas separam setores com um só link de saída. |
+| 11 | **D** | VLANs, sub-redes e zonas separam setores com um só link de saída. |
 | 12 | **A** | IDS alerta; IPS fica em linha e bloqueia. |
-| 13 | **B** | Falso negativo = ataque real não detectado; é o mais perigoso. |
-| 14 | **C** | Assinaturas só reconhecem ataques conhecidos. |
-| 15 | **A** | Anomalias geram mais falsos positivos e exigem aprendizado do normal. |
-| 16 | **B** | HIDS vê o host; NIDS vê os pacotes da rede. |
-| 17 | **C** | Honeypot é uma isca; honeynet é uma rede de iscas. |
+| 13 | **A** | Falso negativo = ataque real não detectado; é o mais perigoso. |
+| 14 | **D** | Assinaturas só reconhecem ataques conhecidos. |
+| 15 | **B** | Anomalias geram mais falsos positivos e exigem aprendizado do normal. |
+| 16 | **C** | HIDS vê o host; NIDS vê os pacotes da rede. |
+| 17 | **D** | Honeypot é uma isca; honeynet é uma rede de iscas. |
 | 18 | **A** | NGFW entende aplicação/usuário, tem IPS e DPI. |
-| 19 | **B** | DPI inspeciona o payload, não só o cabeçalho. |
-| 20 | **C** | NAC controla acesso e pode checar a postura do dispositivo. |
+| 19 | **C** | DPI inspeciona o payload, não só o cabeçalho. |
+| 20 | **B** | NAC controla acesso e pode checar a postura do dispositivo. |
 
 ## Parte II — Verdadeiro ou falso
 

@@ -33,79 +33,79 @@
 
 **1.** Um processo só consegue guardar informação no próprio espaço de endereçamento. Qual alternativa apresenta os três problemas dessa abordagem?
 
-- **A)** Capacidade limitada; perda ao terminar; acesso por um único processo.
-- **B)** Capacidade ilimitada; perda de nomes; acesso por um único processo.
+- **A)** Capacidade ilimitada; perda de nomes; acesso por um único processo.
+- **B)** Capacidade limitada; perda ao terminar; acesso por um único processo.
 - **C)** Lentidão na execução; falta de memória; falta de CPU.
 - **D)** Dependência de hardware; ausência de nomes; ausência de permissões.
 
 **2.** Quais são os três requisitos do armazenamento de longo prazo?
 
-- **A)** Capacidade, persistência e compartilhamento.
-- **B)** Velocidade, criptografia e compactação.
-- **C)** Redundância, backup e replicação.
-- **D)** Nomeação, extensão e permissão.
+- **A)** Velocidade, criptografia e compactação.
+- **B)** Redundância, backup e replicação.
+- **C)** Nomeação, extensão e permissão.
+- **D)** Capacidade, persistência e compartilhamento.
 
 **3.** Como o disco é visto pelo sistema de arquivos?
 
-- **A)** Como uma sequência linear de blocos fixos, lidos e escritos.
-- **B)** Como uma árvore de diretórios hierárquica, percorrida pela chave.
-- **C)** Como um conjunto de processos em execução simultânea no sistema.
+- **A)** Como uma árvore de diretórios hierárquica, percorrida pela chave.
+- **B)** Como um conjunto de processos em execução simultânea no sistema.
+- **C)** Como uma sequência linear de blocos fixos, lidos e escritos.
 - **D)** Como uma memória RAM volátil, dividida em páginas fixas.
 
 **4.** O que o arquivo abstrai?
 
-- **A)** O processador, as threads e a execução ativa.
-- **B)** O disco e a localização física dos dados.
+- **A)** O disco e a localização física dos dados.
+- **B)** O processador, as threads e a execução ativa.
 - **C)** A memória virtual e a paginação fixa usada.
 - **D)** A rede e os protocolos de comunicação usados.
 
 **5.** No UNIX/Linux, os nomes `maria`, `Maria` e `MARIA`:
 
-- **A)** São o mesmo arquivo, independente de diretório.
-- **B)** São três arquivos diferentes, com conteúdo independente.
+- **A)** São três arquivos diferentes, com conteúdo independente.
+- **B)** São o mesmo arquivo, independente de diretório.
 - **C)** Só são diferentes se tiverem extensões distintas.
 - **D)** Não são permitidos em nenhum desses sistemas.
 
 **6.** O padrão 8.3 significa:
 
-- **A)** 8 caracteres de nome e 3 caracteres de extensão.
-- **B)** 8 bits por caractere e 3 níveis de diretório.
-- **C)** 8 blocos de dados e 3 blocos de metadados.
+- **A)** 8 bits por caractere e 3 níveis de diretório.
+- **B)** 8 blocos de dados e 3 blocos de metadados.
+- **C)** 8 caracteres de nome e 3 caracteres de extensão.
 - **D)** 8 arquivos por diretório e 3 diretórios por disco.
 
 **7.** Qual é o sistema de arquivos nativo das versões Windows NT/2000/XP/Vista/7/8, com nomes em Unicode?
 
 - **A)** FAT-16.
-- **B)** FAT-32.
-- **C)** NTFS.
+- **B)** NTFS.
+- **C)** FAT-32.
 - **D)** exFAT.
 
 **8.** Qual sistema da Microsoft é otimizado para *flash drives* e sistemas de arquivos grandes, sendo o único moderno da Microsoft que o OS X lê e escreve?
 
 - **A)** NTFS.
 - **B)** ReFS.
-- **C)** exFAT.
-- **D)** FAT-16.
+- **C)** FAT-16.
+- **D)** exFAT.
 
 **9.** No UNIX, as extensões de arquivo:
 
 - **A)** São impostas pelo próprio sistema operacional usado.
-- **B)** São apenas convenção; o sistema não impõe.
-- **C)** São obrigatórias e registradas pelo sistema usado.
-- **D)** Só existem em arquivos binários executáveis usados.
+- **B)** São obrigatórias e registradas pelo sistema usado.
+- **C)** Só existem em arquivos binários executáveis usados.
+- **D)** São apenas convenção; o sistema não impõe.
 
 **10.** No Windows, o que acontece ao clicar duas vezes em `file.docx`?
 
 - **A)** O arquivo é convertido automaticamente em texto simples agora.
-- **B)** O Word abre o arquivo; a extensão registra programa.
-- **C)** O arquivo é executado como se fosse um programa.
+- **B)** O arquivo é executado como se fosse um programa.
+- **C)** O Word abre o arquivo; a extensão registra programa.
 - **D)** O Windows recusa abrir qualquer arquivo com extensão hoje.
 
 **11.** Qual estrutura de arquivo é usada por UNIX/Linux, OS X e Windows?
 
-- **A)** Sequência de registros de tamanho fixo.
-- **B)** Árvore de registros ordenada por chave.
-- **C)** Sequência de bytes, interpretada pelos programas.
+- **A)** Sequência de bytes, interpretada pelos programas.
+- **B)** Sequência de registros de tamanho fixo.
+- **C)** Árvore de registros ordenada por chave.
 - **D)** Registros de tamanho variável, sem chave.
 
 **12.** Qual é a principal vantagem da árvore de registros?
@@ -118,44 +118,44 @@
 **13.** Arquivos especiais de caracteres, no UNIX, modelam:
 
 - **A)** Discos rígidos e unidades de armazenamento.
-- **B)** Dispositivos seriais: terminais, impressoras e redes.
-- **C)** Diretórios e estruturas do sistema usado.
+- **B)** Diretórios e estruturas do sistema usado.
+- **C)** Dispositivos seriais: terminais, impressoras e redes.
 - **D)** Arquivos executáveis, bibliotecas e módulos compilados.
 
 **14.** Qual é a função do número mágico no cabeçalho de um executável?
 
-- **A)** Criptografar o código-fonte do programa inteiro usado.
-- **B)** Identificar o arquivo como executável, evitando erros.
+- **A)** Identificar o arquivo como executável, evitando erros.
+- **B)** Criptografar o código-fonte do programa inteiro usado.
 - **C)** Indicar o tamanho total do disco usado.
 - **D)** Armazenar a senha do proprietário registrado atual.
 
 **15.** Qual afirmação sobre acesso sequencial e acesso aleatório é correta?
 
-- **A)** O sequencial rebobina; o aleatório usa o `seek`.
-- **B)** O aleatório só lê do começo ao fim.
+- **A)** O aleatório só lê do começo ao fim.
+- **B)** O sequencial rebobina; o aleatório usa o `seek`.
 - **C)** O sequencial veio dos discos; o aleatório, das fitas.
 - **D)** Ambos exigem ler todos os registros anteriores, sempre.
 
 **16.** Como funciona a flag de arquivamento usada em backup?
 
-- **A)** O backup zera o bit; o SO o recoloca depois.
-- **B)** O sistema zera o bit; o backup o recoloca depois.
-- **C)** O bit indica que o arquivo é somente leitura.
-- **D)** O bit apaga o arquivo logo depois do backup.
+- **A)** O sistema zera o bit; o backup o recoloca depois.
+- **B)** O bit indica que o arquivo é somente leitura.
+- **C)** O bit apaga o arquivo logo depois do backup.
+- **D)** O backup zera o bit; o SO o recoloca depois.
 
 **17.** Por que a chamada `close` é importante?
 
-- **A)** Libera a tabela interna e grava o último bloco.
-- **B)** Criptografa o arquivo fechado no disco rígido atual.
+- **A)** Criptografa o arquivo fechado no disco rígido atual.
+- **B)** Libera a tabela interna e grava o último bloco.
 - **C)** Renomeia o arquivo aberto no disco atual do sistema.
 - **D)** Apaga o arquivo do disco, liberando espaço usado.
 
 **18.** No programa `copyfile`, por que `write` usa `rd_count` e não `BUF_SIZE`?
 
-- **A)** O último `read` pode retornar menos de 4096.
-- **B)** O `BUF_SIZE` é maior que o disco inteiro.
-- **C)** O `rd_count` é o número do descritor aberto.
-- **D)** O `write` não aceita buffer de dados usados.
+- **A)** O `BUF_SIZE` é maior que o disco inteiro.
+- **B)** O `rd_count` é o número do descritor aberto.
+- **C)** O `write` não aceita buffer de dados usados.
+- **D)** O último `read` pode retornar menos de 4096.
 
 **19.** Um diretório de nível único:
 
@@ -167,8 +167,8 @@
 **20.** O que a chamada `open` faz?
 
 - **A)** Cria o arquivo sem dados e com atributos.
-- **B)** Carrega atributos e endereços de disco na memória.
-- **C)** Remove o arquivo e libera espaço no disco.
+- **B)** Remove o arquivo e libera espaço no disco.
+- **C)** Carrega atributos e endereços de disco na memória.
 - **D)** Renomeia o arquivo no disco, mantendo os dados.
 
 ---
@@ -294,26 +294,26 @@ Resposta: ______________________________________________________________________
 
 | Questão | Resposta | Comentário curto |
 |---|---|---|
-| 1 | **A** | Espaço de endereçamento é limitado, volátil e privado de um processo. |
-| 2 | **A** | Capacidade, persistência e compartilhamento são os três requisitos. |
-| 3 | **A** | O disco é uma sequência linear de blocos fixos; o SO só lê/escreve blocos. |
-| 4 | **B** | O arquivo esconde a localização física e a organização do disco. |
-| 5 | **B** | UNIX diferencia maiúsculas de minúsculas. |
-| 6 | **A** | 8 caracteres de nome + 3 de extensão. |
-| 7 | **C** | NTFS é o sistema nativo da família Windows NT. |
-| 8 | **C** | exFAT é otimizado para flash e compatível com OS X. |
-| 9 | **B** | No UNIX, extensão é convenção; o SO não a impõe. |
-| 10 | **B** | Windows associa a extensão a um programa proprietário. |
-| 11 | **C** | UNIX/Windows usam sequência de bytes; o programa interpreta. |
+| 1 | **B** | Espaço de endereçamento é limitado, volátil e privado de um processo. |
+| 2 | **D** | Capacidade, persistência e compartilhamento são os três requisitos. |
+| 3 | **C** | O disco é uma sequência linear de blocos fixos; o SO só lê/escreve blocos. |
+| 4 | **A** | O arquivo esconde a localização física e a organização do disco. |
+| 5 | **A** | UNIX diferencia maiúsculas de minúsculas. |
+| 6 | **C** | 8 caracteres de nome + 3 de extensão. |
+| 7 | **B** | NTFS é o sistema nativo da família Windows NT. |
+| 8 | **D** | exFAT é otimizado para flash e compatível com OS X. |
+| 9 | **D** | No UNIX, extensão é convenção; o SO não a impõe. |
+| 10 | **C** | Windows associa a extensão a um programa proprietário. |
+| 11 | **A** | UNIX/Windows usam sequência de bytes; o programa interpreta. |
 | 12 | **B** | A árvore ordenada por chave permite busca rápida. |
-| 13 | **B** | Especiais de caracteres modelam dispositivos seriais de E/S. |
-| 14 | **B** | O número mágico identifica o formato executável. |
-| 15 | **A** | Sequencial pode rebobinar; aleatório usa `seek` e lê em qualquer ordem. |
-| 16 | **A** | Backup zera; o SO recoloca o bit quando o arquivo muda. |
-| 17 | **A** | `close` libera a tabela interna e força a gravação do último bloco. |
-| 18 | **A** | O último `read` pode ser parcial; `rd_count` reflete os bytes reais. |
+| 13 | **C** | Especiais de caracteres modelam dispositivos seriais de E/S. |
+| 14 | **A** | O número mágico identifica o formato executável. |
+| 15 | **B** | Sequencial pode rebobinar; aleatório usa `seek` e lê em qualquer ordem. |
+| 16 | **D** | Backup zera; o SO recoloca o bit quando o arquivo muda. |
+| 17 | **B** | `close` libera a tabela interna e força a gravação do último bloco. |
+| 18 | **D** | O último `read` pode ser parcial; `rd_count` reflete os bytes reais. |
 | 19 | **A** | Um único diretório contém todos os arquivos. |
-| 20 | **B** | `open` carrega atributos e endereços para a memória. |
+| 20 | **C** | `open` carrega atributos e endereços para a memória. |
 
 ## Parte II — Verdadeiro ou falso
 

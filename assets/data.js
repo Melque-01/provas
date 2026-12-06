@@ -18,11 +18,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Capacidade limitada; perda ao terminar; acesso por um único processo."
+                "text": "Capacidade ilimitada; perda de nomes; acesso por um único processo."
               },
               {
                 "key": "B",
-                "text": "Capacidade ilimitada; perda de nomes; acesso por um único processo."
+                "text": "Capacidade limitada; perda ao terminar; acesso por um único processo."
               },
               {
                 "key": "C",
@@ -35,7 +35,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-1",
-            "answer": "A",
+            "answer": "B",
             "explanation": "Espaço de endereçamento é limitado, volátil e privado de um processo."
           },
           {
@@ -44,24 +44,24 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Capacidade, persistência e compartilhamento."
-              },
-              {
-                "key": "B",
                 "text": "Velocidade, criptografia e compactação."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "Redundância, backup e replicação."
               },
               {
-                "key": "D",
+                "key": "C",
                 "text": "Nomeação, extensão e permissão."
+              },
+              {
+                "key": "D",
+                "text": "Capacidade, persistência e compartilhamento."
               }
             ],
             "type": "mc",
             "id": "os-2",
-            "answer": "A",
+            "answer": "D",
             "explanation": "Capacidade, persistência e compartilhamento são os três requisitos."
           },
           {
@@ -70,15 +70,15 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Como uma sequência linear de blocos fixos, lidos e escritos."
-              },
-              {
-                "key": "B",
                 "text": "Como uma árvore de diretórios hierárquica, percorrida pela chave."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "Como um conjunto de processos em execução simultânea no sistema."
+              },
+              {
+                "key": "C",
+                "text": "Como uma sequência linear de blocos fixos, lidos e escritos."
               },
               {
                 "key": "D",
@@ -87,7 +87,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-3",
-            "answer": "A",
+            "answer": "C",
             "explanation": "O disco é uma sequência linear de blocos fixos; o SO só lê/escreve blocos."
           },
           {
@@ -96,11 +96,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "O processador, as threads e a execução ativa."
+                "text": "O disco e a localização física dos dados."
               },
               {
                 "key": "B",
-                "text": "O disco e a localização física dos dados."
+                "text": "O processador, as threads e a execução ativa."
               },
               {
                 "key": "C",
@@ -113,7 +113,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-4",
-            "answer": "B",
+            "answer": "A",
             "explanation": "O arquivo esconde a localização física e a organização do disco."
           },
           {
@@ -122,11 +122,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "São o mesmo arquivo, independente de diretório."
+                "text": "São três arquivos diferentes, com conteúdo independente."
               },
               {
                 "key": "B",
-                "text": "São três arquivos diferentes, com conteúdo independente."
+                "text": "São o mesmo arquivo, independente de diretório."
               },
               {
                 "key": "C",
@@ -139,7 +139,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-5",
-            "answer": "B",
+            "answer": "A",
             "explanation": "UNIX diferencia maiúsculas de minúsculas."
           },
           {
@@ -148,15 +148,15 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "8 caracteres de nome e 3 caracteres de extensão."
-              },
-              {
-                "key": "B",
                 "text": "8 bits por caractere e 3 níveis de diretório."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "8 blocos de dados e 3 blocos de metadados."
+              },
+              {
+                "key": "C",
+                "text": "8 caracteres de nome e 3 caracteres de extensão."
               },
               {
                 "key": "D",
@@ -165,7 +165,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-6",
-            "answer": "A",
+            "answer": "C",
             "explanation": "8 caracteres de nome + 3 de extensão."
           },
           {
@@ -178,11 +178,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "FAT-32."
+                "text": "NTFS."
               },
               {
                 "key": "C",
-                "text": "NTFS."
+                "text": "FAT-32."
               },
               {
                 "key": "D",
@@ -191,7 +191,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-7",
-            "answer": "C",
+            "answer": "B",
             "explanation": "NTFS é o sistema nativo da família Windows NT."
           },
           {
@@ -208,16 +208,16 @@ const QUIZ_DATA = {
               },
               {
                 "key": "C",
-                "text": "exFAT."
+                "text": "FAT-16."
               },
               {
                 "key": "D",
-                "text": "FAT-16."
+                "text": "exFAT."
               }
             ],
             "type": "mc",
             "id": "os-8",
-            "answer": "C",
+            "answer": "D",
             "explanation": "exFAT é otimizado para flash e compatível com OS X."
           },
           {
@@ -230,20 +230,20 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "São apenas convenção; o sistema não impõe."
-              },
-              {
-                "key": "C",
                 "text": "São obrigatórias e registradas pelo sistema usado."
               },
               {
-                "key": "D",
+                "key": "C",
                 "text": "Só existem em arquivos binários executáveis usados."
+              },
+              {
+                "key": "D",
+                "text": "São apenas convenção; o sistema não impõe."
               }
             ],
             "type": "mc",
             "id": "os-9",
-            "answer": "B",
+            "answer": "D",
             "explanation": "No UNIX, extensão é convenção; o SO não a impõe."
           },
           {
@@ -256,11 +256,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "O Word abre o arquivo; a extensão registra programa."
+                "text": "O arquivo é executado como se fosse um programa."
               },
               {
                 "key": "C",
-                "text": "O arquivo é executado como se fosse um programa."
+                "text": "O Word abre o arquivo; a extensão registra programa."
               },
               {
                 "key": "D",
@@ -269,7 +269,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-10",
-            "answer": "B",
+            "answer": "C",
             "explanation": "Windows associa a extensão a um programa proprietário."
           },
           {
@@ -278,15 +278,15 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Sequência de registros de tamanho fixo."
+                "text": "Sequência de bytes, interpretada pelos programas."
               },
               {
                 "key": "B",
-                "text": "Árvore de registros ordenada por chave."
+                "text": "Sequência de registros de tamanho fixo."
               },
               {
                 "key": "C",
-                "text": "Sequência de bytes, interpretada pelos programas."
+                "text": "Árvore de registros ordenada por chave."
               },
               {
                 "key": "D",
@@ -295,7 +295,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-11",
-            "answer": "C",
+            "answer": "A",
             "explanation": "UNIX/Windows usam sequência de bytes; o programa interpreta."
           },
           {
@@ -334,11 +334,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Dispositivos seriais: terminais, impressoras e redes."
+                "text": "Diretórios e estruturas do sistema usado."
               },
               {
                 "key": "C",
-                "text": "Diretórios e estruturas do sistema usado."
+                "text": "Dispositivos seriais: terminais, impressoras e redes."
               },
               {
                 "key": "D",
@@ -347,7 +347,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-13",
-            "answer": "B",
+            "answer": "C",
             "explanation": "Especiais de caracteres modelam dispositivos seriais de E/S."
           },
           {
@@ -356,11 +356,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Criptografar o código-fonte do programa inteiro usado."
+                "text": "Identificar o arquivo como executável, evitando erros."
               },
               {
                 "key": "B",
-                "text": "Identificar o arquivo como executável, evitando erros."
+                "text": "Criptografar o código-fonte do programa inteiro usado."
               },
               {
                 "key": "C",
@@ -373,7 +373,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-14",
-            "answer": "B",
+            "answer": "A",
             "explanation": "O número mágico identifica o formato executável."
           },
           {
@@ -382,11 +382,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "O sequencial rebobina; o aleatório usa o `seek`."
+                "text": "O aleatório só lê do começo ao fim."
               },
               {
                 "key": "B",
-                "text": "O aleatório só lê do começo ao fim."
+                "text": "O sequencial rebobina; o aleatório usa o `seek`."
               },
               {
                 "key": "C",
@@ -399,7 +399,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-15",
-            "answer": "A",
+            "answer": "B",
             "explanation": "Sequencial pode rebobinar; aleatório usa `seek` e lê em qualquer ordem."
           },
           {
@@ -408,24 +408,24 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "O backup zera o bit; o SO o recoloca depois."
-              },
-              {
-                "key": "B",
                 "text": "O sistema zera o bit; o backup o recoloca depois."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "O bit indica que o arquivo é somente leitura."
               },
               {
-                "key": "D",
+                "key": "C",
                 "text": "O bit apaga o arquivo logo depois do backup."
+              },
+              {
+                "key": "D",
+                "text": "O backup zera o bit; o SO o recoloca depois."
               }
             ],
             "type": "mc",
             "id": "os-16",
-            "answer": "A",
+            "answer": "D",
             "explanation": "Backup zera; o SO recoloca o bit quando o arquivo muda."
           },
           {
@@ -434,11 +434,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Libera a tabela interna e grava o último bloco."
+                "text": "Criptografa o arquivo fechado no disco rígido atual."
               },
               {
                 "key": "B",
-                "text": "Criptografa o arquivo fechado no disco rígido atual."
+                "text": "Libera a tabela interna e grava o último bloco."
               },
               {
                 "key": "C",
@@ -451,7 +451,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-17",
-            "answer": "A",
+            "answer": "B",
             "explanation": "`close` libera a tabela interna e força a gravação do último bloco."
           },
           {
@@ -460,24 +460,24 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "O último `read` pode retornar menos de 4096."
-              },
-              {
-                "key": "B",
                 "text": "O `BUF_SIZE` é maior que o disco inteiro."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "O `rd_count` é o número do descritor aberto."
               },
               {
-                "key": "D",
+                "key": "C",
                 "text": "O `write` não aceita buffer de dados usados."
+              },
+              {
+                "key": "D",
+                "text": "O último `read` pode retornar menos de 4096."
               }
             ],
             "type": "mc",
             "id": "os-18",
-            "answer": "A",
+            "answer": "D",
             "explanation": "O último `read` pode ser parcial; `rd_count` reflete os bytes reais."
           },
           {
@@ -516,11 +516,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Carrega atributos e endereços de disco na memória."
+                "text": "Remove o arquivo e libera espaço no disco."
               },
               {
                 "key": "C",
-                "text": "Remove o arquivo e libera espaço no disco."
+                "text": "Carrega atributos e endereços de disco na memória."
               },
               {
                 "key": "D",
@@ -529,7 +529,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "os-20",
-            "answer": "B",
+            "answer": "C",
             "explanation": "`open` carrega atributos e endereços para a memória."
           }
         ]
@@ -799,15 +799,15 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Várias camadas; se uma falha, a próxima segura."
-              },
-              {
-                "key": "B",
                 "text": "Um único firewall forte no perímetro da rede."
               },
               {
-                "key": "C",
+                "key": "B",
                 "text": "Antivírus instalado apenas nos servidores da rede interna."
+              },
+              {
+                "key": "C",
+                "text": "Várias camadas; se uma falha, a próxima segura."
               },
               {
                 "key": "D",
@@ -816,7 +816,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-1",
-            "answer": "A",
+            "answer": "C",
             "explanation": "Defesa em profundidade = várias camadas independentes."
           },
           {
@@ -825,11 +825,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Remover malwares dos computadores de toda a empresa."
+                "text": "Filtrar o tráfego entre redes por regras definidas."
               },
               {
                 "key": "B",
-                "text": "Filtrar o tráfego entre redes por regras definidas."
+                "text": "Remover malwares dos computadores de toda a empresa."
               },
               {
                 "key": "C",
@@ -842,7 +842,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-2",
-            "answer": "B",
+            "answer": "A",
             "explanation": "Firewall filtra o tráfego entre redes por regras."
           },
           {
@@ -859,16 +859,16 @@ const QUIZ_DATA = {
               },
               {
                 "key": "C",
-                "text": "De cima para baixo; vale a primeira que combina."
+                "text": "Todas aplicadas ao mesmo tempo, sem ordem definida."
               },
               {
                 "key": "D",
-                "text": "Todas aplicadas ao mesmo tempo, sem ordem definida."
+                "text": "De cima para baixo; vale a primeira que combina."
               }
             ],
             "type": "mc",
             "id": "si-3",
-            "answer": "C",
+            "answer": "D",
             "explanation": "Regras são lidas de cima para baixo; a primeira que combina vale."
           },
           {
@@ -877,11 +877,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Negar tudo por padrão; liberar só o necessário."
+                "text": "Permitir tudo por padrão; negar exceções conhecidas hoje."
               },
               {
                 "key": "B",
-                "text": "Permitir tudo por padrão; negar exceções conhecidas hoje."
+                "text": "Negar tudo por padrão; liberar só o necessário."
               },
               {
                 "key": "C",
@@ -894,7 +894,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-4",
-            "answer": "A",
+            "answer": "B",
             "explanation": "Negar por padrão e liberar só o necessário é menor privilégio."
           },
           {
@@ -907,20 +907,20 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Analisa cabeçalho e estado; só libera respostas pedidas dentro."
-              },
-              {
-                "key": "C",
                 "text": "Analisa apenas o conteúdo da aplicação usada na rede."
               },
               {
-                "key": "D",
+                "key": "C",
                 "text": "Só funciona com tráfego criptografado por TLS na rede."
+              },
+              {
+                "key": "D",
+                "text": "Analisa cabeçalho e estado; só libera respostas pedidas dentro."
               }
             ],
             "type": "mc",
             "id": "si-5",
-            "answer": "B",
+            "answer": "D",
             "explanation": "Stateful mantém o estado da conexão e só libera respostas solicitadas."
           },
           {
@@ -933,11 +933,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Instala antivírus no computador de cada usuário hoje."
+                "text": "Intermediário que faz pedidos no lugar do usuário."
               },
               {
                 "key": "C",
-                "text": "Intermediário que faz pedidos no lugar do usuário."
+                "text": "Instala antivírus no computador de cada usuário hoje."
               },
               {
                 "key": "D",
@@ -946,7 +946,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-6",
-            "answer": "C",
+            "answer": "B",
             "explanation": "Proxy é intermediário e permite filtro, log e cache."
           },
           {
@@ -985,11 +985,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Um servidor com duas placas e encaminhamento desligado."
+                "text": "Dois roteadores com uma DMZ entre eles na rede."
               },
               {
                 "key": "C",
-                "text": "Dois roteadores com uma DMZ entre eles na rede."
+                "text": "Um servidor com duas placas e encaminhamento desligado."
               },
               {
                 "key": "D",
@@ -998,7 +998,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-8",
-            "answer": "B",
+            "answer": "C",
             "explanation": "Duas placas, encaminhamento desligado, passagem só via serviço/proxy."
           },
           {
@@ -1007,11 +1007,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Roteador de filtragem na internet + bastion interno."
+                "text": "Dois filtros de rede e uma DMZ ampla."
               },
               {
                 "key": "B",
-                "text": "Dois filtros de rede e uma DMZ ampla."
+                "text": "Roteador de filtragem na internet + bastion interno."
               },
               {
                 "key": "C",
@@ -1024,7 +1024,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-9",
-            "answer": "A",
+            "answer": "B",
             "explanation": "Roteador de filtragem + bastion dentro da rede interna."
           },
           {
@@ -1067,16 +1067,16 @@ const QUIZ_DATA = {
               },
               {
                 "key": "C",
-                "text": "VLANs, sub-redes e zonas separam setores com um link."
+                "text": "Segmentar a rede desativa o firewall do perímetro inteiro."
               },
               {
                 "key": "D",
-                "text": "Segmentar a rede desativa o firewall do perímetro inteiro."
+                "text": "VLANs, sub-redes e zonas separam setores com um link."
               }
             ],
             "type": "mc",
             "id": "si-11",
-            "answer": "C",
+            "answer": "D",
             "explanation": "VLANs, sub-redes e zonas separam setores com um só link de saída."
           },
           {
@@ -1111,11 +1111,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Um alarme para algo que não era ataque."
+                "text": "Um ataque real que passou sem ser detectado."
               },
               {
                 "key": "B",
-                "text": "Um ataque real que passou sem ser detectado."
+                "text": "Um alarme para algo que não era ataque."
               },
               {
                 "key": "C",
@@ -1128,7 +1128,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-13",
-            "answer": "B",
+            "answer": "A",
             "explanation": "Falso negativo = ataque real não detectado; é o mais perigoso."
           },
           {
@@ -1145,16 +1145,16 @@ const QUIZ_DATA = {
               },
               {
                 "key": "C",
-                "text": "Não pega ataques novos, como zero-day recentes."
+                "text": "Só detecta regras de política da empresa."
               },
               {
                 "key": "D",
-                "text": "Só detecta regras de política da empresa."
+                "text": "Não pega ataques novos, como zero-day recentes."
               }
             ],
             "type": "mc",
             "id": "si-14",
-            "answer": "C",
+            "answer": "D",
             "explanation": "Assinaturas só reconhecem ataques conhecidos."
           },
           {
@@ -1163,11 +1163,11 @@ const QUIZ_DATA = {
             "options": [
               {
                 "key": "A",
-                "text": "Gera mais falsos positivos e aprende o normal."
+                "text": "Só detecta ataques já conhecidos pelo catálogo usado."
               },
               {
                 "key": "B",
-                "text": "Só detecta ataques já conhecidos pelo catálogo usado."
+                "text": "Gera mais falsos positivos e aprende o normal."
               },
               {
                 "key": "C",
@@ -1180,7 +1180,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-15",
-            "answer": "A",
+            "answer": "B",
             "explanation": "Anomalias geram mais falsos positivos e exigem aprendizado do normal."
           },
           {
@@ -1193,11 +1193,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "O HIDS vê arquivos e processos; o NIDS, pacotes."
+                "text": "Ambos só veem tráfego criptografado por TLS na rede."
               },
               {
                 "key": "C",
-                "text": "Ambos só veem tráfego criptografado por TLS na rede."
+                "text": "O HIDS vê arquivos e processos; o NIDS, pacotes."
               },
               {
                 "key": "D",
@@ -1206,7 +1206,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-16",
-            "answer": "B",
+            "answer": "C",
             "explanation": "HIDS vê o host; NIDS vê os pacotes da rede."
           },
           {
@@ -1223,16 +1223,16 @@ const QUIZ_DATA = {
               },
               {
                 "key": "C",
-                "text": "Honeypot é uma isca; honeynet é uma rede de iscas."
+                "text": "Honeypot é um servidor de produção real da empresa."
               },
               {
                 "key": "D",
-                "text": "Honeypot é um servidor de produção real da empresa."
+                "text": "Honeypot é uma isca; honeynet é uma rede de iscas."
               }
             ],
             "type": "mc",
             "id": "si-17",
-            "answer": "C",
+            "answer": "D",
             "explanation": "Honeypot é uma isca; honeynet é uma rede de iscas."
           },
           {
@@ -1271,11 +1271,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Inspeção que analisa o conteúdo (payload) do pacote."
+                "text": "Um método de criptografar o tráfego usado hoje."
               },
               {
                 "key": "C",
-                "text": "Um método de criptografar o tráfego usado hoje."
+                "text": "Inspeção que analisa o conteúdo (payload) do pacote."
               },
               {
                 "key": "D",
@@ -1284,7 +1284,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-19",
-            "answer": "B",
+            "answer": "C",
             "explanation": "DPI inspeciona o payload, não só o cabeçalho."
           },
           {
@@ -1297,11 +1297,11 @@ const QUIZ_DATA = {
               },
               {
                 "key": "B",
-                "text": "Apenas filtrar os e-mails recebidos pela empresa hoje."
+                "text": "Controlar quem e o que entra na rede."
               },
               {
                 "key": "C",
-                "text": "Controlar quem e o que entra na rede."
+                "text": "Apenas filtrar os e-mails recebidos pela empresa hoje."
               },
               {
                 "key": "D",
@@ -1310,7 +1310,7 @@ const QUIZ_DATA = {
             ],
             "type": "mc",
             "id": "si-20",
-            "answer": "C",
+            "answer": "B",
             "explanation": "NAC controla acesso e pode checar a postura do dispositivo."
           }
         ]
@@ -1556,6 +1556,787 @@ const QUIZ_DATA = {
             "type": "disc",
             "id": "si-50",
             "answer": "O NAC verifica a conformidade (postura) do dispositivo, não só a identidade. Se o notebook está autenticado, mas desatualizado, o NAC pode colocá-lo em quarentena ou em uma VLAN de remediação, onde ele só alcança o que precisa para se corrigir (como o servidor de atualizações). Depois de corrigido, o dispositivo é reavaliado e liberado. O antigo NAP da Microsoft tinha a mesma ideia: checar a “saúde” do computador (antivírus, firewall, atualizações) e restringir quem não estivesse em conformidade. Foi descontinuado, mas o conceito continua nos NACs atuais.\n\n---\n\n**Fim do questionário.**"
+          }
+        ]
+      }
+    ]
+  },
+  "bd": {
+    "id": "bd",
+    "label": "Banco de Dados",
+    "title": "PostGIS e Geoprocessamento",
+    "subtitle": "PostgreSQL, PostGIS, índices e análise espacial",
+    "description": "SQL espacial, PostGIS, índices, raster e projetos.",
+    "sections": [
+      {
+        "id": "mc",
+        "title": "Múltipla escolha",
+        "type": "mc",
+        "range": "1–20",
+        "questions": [
+          {
+            "number": 1,
+            "prompt": "Quais são as duas componentes de todo dado geográfico?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Matricial, com células; e vetorial, com feições."
+              },
+              {
+                "key": "B",
+                "text": "Espacial, com coordenadas; e descritiva, com atributos."
+              },
+              {
+                "key": "C",
+                "text": "Temporal, com revisita; e espectral, com bandas."
+              },
+              {
+                "key": "D",
+                "text": "Radiométrica, em bits; e espacial, em metros."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-1",
+            "answer": "B",
+            "explanation": "Espacial (onde?) + descritiva (o quê?)."
+          },
+          {
+            "number": 2,
+            "prompt": "Quais são os 5 componentes de um SIG?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Aquisição, armazenamento, análise, publicação e consumo."
+              },
+              {
+                "key": "B",
+                "text": "Consultas, proximidade, overlay, álgebra e redes."
+              },
+              {
+                "key": "C",
+                "text": "Localização, condição, tendência, padrão e modelagem."
+              },
+              {
+                "key": "D",
+                "text": "Dados, software, hardware, métodos e pessoas."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2",
+            "answer": "D",
+            "explanation": "Pessoas é o componente mais importante."
+          },
+          {
+            "number": 3,
+            "prompt": "O que é o CGIS de Roger Tomlinson?",
+            "options": [
+              {
+                "key": "A",
+                "text": "O primeiro SIG, dos anos 1960; Tomlinson é o \"pai do SIG\"."
+              },
+              {
+                "key": "B",
+                "text": "O software comercial mais usado nos anos 2000 atualmente."
+              },
+              {
+                "key": "C",
+                "text": "O método de análise criado por John Snow em 1854."
+              },
+              {
+                "key": "D",
+                "text": "O padrão aberto usado pelo software QGIS na web."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-3",
+            "answer": "A",
+            "explanation": "Anos 1960; primeiro SIG."
+          },
+          {
+            "number": 4,
+            "prompt": "Qual é a unidade básica do modelo matricial (raster)?",
+            "options": [
+              {
+                "key": "A",
+                "text": "O ponto, com coordenadas e atributos na tabela."
+              },
+              {
+                "key": "B",
+                "text": "A linha, com vértices e medições topológicas."
+              },
+              {
+                "key": "C",
+                "text": "A célula (pixel), com um valor por banda."
+              },
+              {
+                "key": "D",
+                "text": "O polígono, com limites precisos e rica tabela."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-4",
+            "answer": "C",
+            "explanation": "Célula com um valor por banda."
+          },
+          {
+            "number": 5,
+            "prompt": "Qual dado é mais adequado ao modelo vetorial?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Imagens de satélite com várias bandas espectrais."
+              },
+              {
+                "key": "B",
+                "text": "MDE com altitude em cada célula do terreno."
+              },
+              {
+                "key": "C",
+                "text": "Lotes, ruas e rios, com limites e atributos precisos."
+              },
+              {
+                "key": "D",
+                "text": "Superfície contínua com valores célula a célula."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-5",
+            "answer": "C",
+            "explanation": "Feições discretas e limites precisos."
+          },
+          {
+            "number": 6,
+            "prompt": "Qual datum é o oficial do Brasil desde 2005?",
+            "options": [
+              {
+                "key": "A",
+                "text": "SIRGAS 2000."
+              },
+              {
+                "key": "B",
+                "text": "WGS 84."
+              },
+              {
+                "key": "C",
+                "text": "SAD 69."
+              },
+              {
+                "key": "D",
+                "text": "Córrego Alegre."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-6",
+            "answer": "A",
+            "explanation": "SIRGAS 2000 é o oficial desde 2005."
+          },
+          {
+            "number": 7,
+            "prompt": "Quantos fusos tem o UTM e qual é o fator de escala no meridiano central?",
+            "options": [
+              {
+                "key": "A",
+                "text": "60 fusos de 15°; fator de escala 1,0000."
+              },
+              {
+                "key": "B",
+                "text": "60 fusos de 6°; fator de escala 0,9996."
+              },
+              {
+                "key": "C",
+                "text": "30 fusos de 6°; fator de escala 0,9999."
+              },
+              {
+                "key": "D",
+                "text": "120 fusos de 6°; fator de escala 0,9990."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-7",
+            "answer": "B",
+            "explanation": "60 fusos de 6°; 0,9996 no meridiano central."
+          },
+          {
+            "number": 8,
+            "prompt": "Quais EPSG correspondem a SIRGAS 2000 em graus e em UTM 22S?",
+            "options": [
+              {
+                "key": "A",
+                "text": "4326 e 3857."
+              },
+              {
+                "key": "B",
+                "text": "4618 e 31983."
+              },
+              {
+                "key": "C",
+                "text": "4674 e 31984."
+              },
+              {
+                "key": "D",
+                "text": "4674 e 31982."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-8",
+            "answer": "D",
+            "explanation": "4674 (graus) e 31982 (UTM 22S)."
+          },
+          {
+            "number": 9,
+            "prompt": "Qual é o papel do EPSG 3857 na prática?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Projeção métrica local para medir áreas e distâncias."
+              },
+              {
+                "key": "B",
+                "text": "Projeção equivalente para medir áreas nacionais inteiras."
+              },
+              {
+                "key": "C",
+                "text": "Sistema de coordenadas geográficas em graus decimais."
+              },
+              {
+                "key": "D",
+                "text": "Projeção web para exibir fundo de mapa online."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-9",
+            "answer": "D",
+            "explanation": "3857 é o pseudo-Mercator dos mapas web."
+          },
+          {
+            "number": 10,
+            "prompt": "O que `ST_SetSRID` faz em uma geometria?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Recalcula as coordenadas para outro SRC diferente."
+              },
+              {
+                "key": "B",
+                "text": "Apenas rotula o SRC, sem mover as coordenadas."
+              },
+              {
+                "key": "C",
+                "text": "Corrige geometrias inválidas do dado carregado."
+              },
+              {
+                "key": "D",
+                "text": "Converte o WKT para o binário WKB interno."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-10",
+            "answer": "B",
+            "explanation": "`ST_SetSRID` rotula; não move coordenadas."
+          },
+          {
+            "number": 11,
+            "prompt": "Qual função recalcula coordenadas entre SRCs?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`ST_SetSRID(geom, srid)`."
+              },
+              {
+                "key": "B",
+                "text": "`ST_MakeValid(geom)`."
+              },
+              {
+                "key": "C",
+                "text": "`ST_Transform(geom, srid)`."
+              },
+              {
+                "key": "D",
+                "text": "`ST_AsText(geom)`."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-11",
+            "answer": "C",
+            "explanation": "`ST_Transform` recalcula as coordenadas."
+          },
+          {
+            "number": 12,
+            "prompt": "O que `ST_DWithin(a, b, d)` testa?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Se a distância entre a e b é menor ou igual a d."
+              },
+              {
+                "key": "B",
+                "text": "Se a contém inteiramente o objeto b."
+              },
+              {
+                "key": "C",
+                "text": "Se a e b se tocam apenas na borda."
+              },
+              {
+                "key": "D",
+                "text": "Se a interseção entre a e b gera área."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-12",
+            "answer": "A",
+            "explanation": "Distância menor ou igual a d."
+          },
+          {
+            "number": 13,
+            "prompt": "O que `ST_Contains(a, b)` afirma sobre b?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Que a contém inteiramente o objeto b."
+              },
+              {
+                "key": "B",
+                "text": "Que b está inteiramente dentro de a."
+              },
+              {
+                "key": "C",
+                "text": "Que a e b se tocam apenas na borda."
+              },
+              {
+                "key": "D",
+                "text": "Que a interseção entre eles é vazia."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-13",
+            "answer": "A",
+            "explanation": "A contém B inteiro (o inverso é `ST_Within`)."
+          },
+          {
+            "number": 14,
+            "prompt": "Por que preferir `ST_DWithin(a, b, d)` a `ST_Distance(a, b) < d`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Porque `ST_Distance` retorna área, não distância."
+              },
+              {
+                "key": "B",
+                "text": "Porque `ST_DWithin` usa o índice espacial."
+              },
+              {
+                "key": "C",
+                "text": "Porque `ST_DWithin` ignora o SRC da coluna."
+              },
+              {
+                "key": "D",
+                "text": "Porque `ST_Distance` só funciona com dados raster."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-14",
+            "answer": "B",
+            "explanation": "`ST_DWithin` usa o índice; `ST_Distance < d` não."
+          },
+          {
+            "number": 15,
+            "prompt": "O que o índice GiST faz na primeira etapa de uma consulta?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Executa o teste geométrico exato em todos os objetos."
+              },
+              {
+                "key": "B",
+                "text": "Ordena os registros por proximidade física no disco."
+              },
+              {
+                "key": "C",
+                "text": "Recalcula as coordenadas antes de comparar dados."
+              },
+              {
+                "key": "D",
+                "text": "Compara os retângulos envolventes e descarta quase tudo."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-15",
+            "answer": "D",
+            "explanation": "Filtro barato por retângulos envolventes."
+          },
+          {
+            "number": 16,
+            "prompt": "O que a segunda etapa do índice espacial faz?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Compara os retângulos envolventes de cada linha."
+              },
+              {
+                "key": "B",
+                "text": "Recria o índice do zero após `VACUUM ANALYZE`."
+              },
+              {
+                "key": "C",
+                "text": "Roda o teste geométrico exato nos poucos candidatos."
+              },
+              {
+                "key": "D",
+                "text": "Converte as geometrias para o tipo `GEOGRAPHY`."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-16",
+            "answer": "C",
+            "explanation": "Refinamento: teste exato nos candidatos."
+          },
+          {
+            "number": 17,
+            "prompt": "Quando o BRIN é melhor que o GiST?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Em tabelas pequenas, dinâmicas e sem ordem espacial."
+              },
+              {
+                "key": "B",
+                "text": "Em consultas frequentes de vizinho mais próximo."
+              },
+              {
+                "key": "C",
+                "text": "Em tabelas gigantescas, estáticas e ordenadas no disco."
+              },
+              {
+                "key": "D",
+                "text": "Em dados dinâmicos com escritas intensas por dia."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-17",
+            "answer": "C",
+            "explanation": "BRIN: dados enormes, estáticos e ordenados."
+          },
+          {
+            "number": 18,
+            "prompt": "O que a geração \"Corporativo\" do SIG introduz?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Análises locais apenas em desktops individuais."
+              },
+              {
+                "key": "B",
+                "text": "Um banco central multiusuário, fonte da verdade."
+              },
+              {
+                "key": "C",
+                "text": "Serviços web com WMS, WFS e tiles."
+              },
+              {
+                "key": "D",
+                "text": "Catálogo massivo em nuvem com APIs."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-18",
+            "answer": "B",
+            "explanation": "Banco central multiusuário, fonte da verdade."
+          },
+          {
+            "number": 19,
+            "prompt": "Qual resolução mede o tamanho do pixel no terreno?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A resolução espacial."
+              },
+              {
+                "key": "B",
+                "text": "A resolução espectral."
+              },
+              {
+                "key": "C",
+                "text": "A resolução temporal."
+              },
+              {
+                "key": "D",
+                "text": "A resolução radiométrica."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-19",
+            "answer": "A",
+            "explanation": "Espacial = tamanho do pixel no terreno."
+          },
+          {
+            "number": 20,
+            "prompt": "Qual fórmula define o NDVI?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`(Verde − NIR) / (Verde + NIR)`."
+              },
+              {
+                "key": "B",
+                "text": "`(NIR − Vermelho) / (NIR + Vermelho + L)`."
+              },
+              {
+                "key": "C",
+                "text": "`(NIR + Vermelho) / (NIR − Vermelho)`."
+              },
+              {
+                "key": "D",
+                "text": "`(NIR − Vermelho) / (NIR + Vermelho)`."
+              }
+            ],
+            "type": "mc",
+            "id": "bd-20",
+            "answer": "D",
+            "explanation": "NDVI = (NIR − Vermelho) / (NIR + Vermelho)."
+          }
+        ]
+      },
+      {
+        "id": "vf",
+        "title": "Verdadeiro ou falso",
+        "type": "tf",
+        "range": "21–30",
+        "questions": [
+          {
+            "number": 21,
+            "prompt": "A localização e a condição são duas das cinco perguntas que um SIG responde.",
+            "type": "tf",
+            "id": "bd-21",
+            "answer": true,
+            "explanation": "Localização, condição, tendência, padrão e modelagem."
+          },
+          {
+            "number": 22,
+            "prompt": "No WKT, o `POINT(-49.90 -6.07)` traz primeiro a latitude e depois a longitude.",
+            "type": "tf",
+            "id": "bd-22",
+            "answer": false,
+            "explanation": "Vem primeiro a longitude (X), depois a latitude (Y)."
+          },
+          {
+            "number": 23,
+            "prompt": "Polígonos em WKT usam parênteses duplos e fecham no primeiro ponto.",
+            "type": "tf",
+            "id": "bd-23",
+            "answer": true,
+            "explanation": "Parênteses duplos e fechamento no primeiro ponto."
+          },
+          {
+            "number": 24,
+            "prompt": "`GEOGRAPHY` retorna as medidas em graus, mesmo com coordenadas em graus.",
+            "type": "tf",
+            "id": "bd-24",
+            "answer": false,
+            "explanation": "`GEOGRAPHY` retorna metros, mesmo com coordenadas em graus."
+          },
+          {
+            "number": 25,
+            "prompt": "`GEOMETRY` é mais rápido e tem mais funções que `GEOGRAPHY`.",
+            "type": "tf",
+            "id": "bd-25",
+            "answer": true,
+            "explanation": "`GEOMETRY` é mais rápido e tem mais funções."
+          },
+          {
+            "number": 26,
+            "prompt": "O banco relacional evita redundância com normalização e chaves.",
+            "type": "tf",
+            "id": "bd-26",
+            "answer": true,
+            "explanation": "Normalização + chaves evitam repetição."
+          },
+          {
+            "number": 27,
+            "prompt": "`UPDATE` e `DELETE` podem ser executados sem `WHERE`, sem risco.",
+            "type": "tf",
+            "id": "bd-27",
+            "answer": false,
+            "explanation": "`UPDATE` e `DELETE` exigem `WHERE` cuidadoso."
+          },
+          {
+            "number": 28,
+            "prompt": "O `LEFT JOIN` descarta as linhas da esquerda sem correspondência.",
+            "type": "tf",
+            "id": "bd-28",
+            "answer": false,
+            "explanation": "`LEFT JOIN` mantém as linhas da esquerda (contagem zero)."
+          },
+          {
+            "number": 29,
+            "prompt": "Os índices B-tree são os usados para colunas espaciais.",
+            "type": "tf",
+            "id": "bd-29",
+            "answer": false,
+            "explanation": "Colunas espaciais usam índice GiST."
+          },
+          {
+            "number": 30,
+            "prompt": "O comando `\\dt` do psql lista as tabelas do banco conectado.",
+            "type": "tf",
+            "id": "bd-30",
+            "answer": true,
+            "explanation": "`\\dt` lista tabelas; `\\d` descreve."
+          }
+        ]
+      },
+      {
+        "id": "short",
+        "title": "Resposta curta",
+        "type": "short",
+        "range": "31–40",
+        "questions": [
+          {
+            "number": 31,
+            "prompt": "Cite os 5 componentes de um SIG e o mais importante deles.",
+            "type": "short",
+            "id": "bd-31",
+            "answer": "Dados, software, hardware, métodos e pessoas; o componente mais importante são as pessoas."
+          },
+          {
+            "number": 32,
+            "prompt": "Diferencie modelo vetorial e modelo matricial (raster).",
+            "type": "short",
+            "id": "bd-32",
+            "answer": "Vetorial: unidade ponto, linha ou polígono; melhor para feições discretas e limites precisos; atributos ricos em tabela vinculada; precisão vem da escala de digitalização. Matricial: unidade célula (pixel); melhor para fenômenos contínuos e superfícies; um valor por célula (por banda); precisão vem da resolução da célula."
+          },
+          {
+            "number": 33,
+            "prompt": "O que é topologia e por que ela é importante?",
+            "type": "short",
+            "id": "bd-33",
+            "answer": "Topologia é conectividade, adjacência e continência; evita sobreposições e vazios (*slivers*), garantindo a qualidade das relações entre feições."
+          },
+          {
+            "number": 34,
+            "prompt": "Cite as 3 regras sobre códigos EPSG.",
+            "type": "short",
+            "id": "bd-34",
+            "answer": "(1) Todo dado precisa de SRC definido e correto; (2) para cruzar camadas, use o mesmo SRC (se diferir, reprojete com `ST_Transform`); (3) para medir, use sistema projetado em metros (área/distância em graus não tem sentido físico)."
+          },
+          {
+            "number": 35,
+            "prompt": "Diferencie `ST_SetSRID` de `ST_Transform`, com quando usar cada uma.",
+            "type": "short",
+            "id": "bd-35",
+            "answer": "`ST_SetSRID(geom, srid)` apenas rotula, sem mover coordenadas; usar quando o dado veio sem SRC (`ST_SRID = 0`) mas você sabe qual é. `ST_Transform(geom, srid)` recalcula as coordenadas de um SRC para outro; usar para reprojetar, por exemplo para UTM antes de medir."
+          },
+          {
+            "number": 36,
+            "prompt": "Cite os grupos de funções `ST_*` e um exemplo de cada.",
+            "type": "short",
+            "id": "bd-36",
+            "answer": "Medir (`ST_Area`, `ST_Length`, `ST_Distance`); relacionar/predicados (`ST_Intersects`, `ST_Contains`, `ST_Within`, `ST_Touches`, `ST_DWithin`); processar (`ST_Buffer`, `ST_Intersection`, `ST_Union`, `ST_Difference`, `ST_Centroid`); construir (`ST_MakePoint`, `ST_GeomFromText`, `ST_SetSRID`); exportar (`ST_AsText`, `ST_AsGeoJSON`, `ST_X`, `ST_Y`); reprojetar (`ST_Transform`); validar (`ST_IsValid`, `ST_IsValidReason`, `ST_MakeValid`)."
+          },
+          {
+            "number": 37,
+            "prompt": "Diferencie índice GiST e índice BRIN.",
+            "type": "short",
+            "id": "bd-37",
+            "answer": "GiST: filtro de alta precisão por linha, índice grande, construção cara, ótimo em escritas frequentes, suporta vizinho mais próximo (`<->`); uso geral. BRIN: filtro aproximado por bloco, índice minúsculo, custo muito baixo, aceitável em escritas, exige ordem espacial no disco; ideal para bilhões de pontos estáticos e ordenados."
+          },
+          {
+            "number": 38,
+            "prompt": "Como criar e popular uma tabela espacial a partir de um CSV com lon/lat?",
+            "type": "short",
+            "id": "bd-38",
+            "answer": "Criar a tabela com colunas `lon`, `lat` e `geom GEOMETRY(Point,4326)`; carregar com `\\copy ... FROM 'arquivo.csv' CSV HEADER`; preencher com `UPDATE ... SET geom = ST_SetSRID(ST_MakePoint(lon, lat), 4326)`; criar índice `USING GIST (geom)`; rodar `VACUUM ANALYZE`."
+          },
+          {
+            "number": 39,
+            "prompt": "O que são as 4 resoluções de uma imagem de satélite?",
+            "type": "short",
+            "id": "bd-39",
+            "answer": "Espacial (tamanho do pixel no terreno), espectral (número e largura das bandas), temporal (frequência de revisita) e radiométrica (níveis de brilho, em bits)."
+          },
+          {
+            "number": 40,
+            "prompt": "Cite 5 erros clássicos em SQL/PostGIS.",
+            "type": "short",
+            "id": "bd-40",
+            "answer": "Medir em graus (4326 sem reprojetar); misturar SRIDs no mesmo JOIN; confundir `ST_SetSRID` com `ST_Transform`; inverter lon/lat no `ST_MakePoint`; usar `ST_Distance < d` em vez de `ST_DWithin`; usar INNER JOIN onde precisava de LEFT JOIN; UPDATE/DELETE sem WHERE; esquecer GROUP BY; esquecer índice GiST e VACUUM ANALYZE; esquecer `CREATE EXTENSION postgis`."
+          }
+        ]
+      },
+      {
+        "id": "disc",
+        "title": "Discursivas",
+        "type": "disc",
+        "range": "41–50",
+        "questions": [
+          {
+            "number": 41,
+            "prompt": "Explique geoprocessamento, SIG e cartografia, e as duas componentes do dado geográfico.",
+            "type": "disc",
+            "id": "bd-41",
+            "answer": "Geoprocessamento é o conjunto de conceitos, técnicas e ferramentas para coletar, armazenar, processar, analisar e representar dados associados a uma posição na Terra. O SIG (GIS) é o sistema que operacionaliza isso (QGIS, ArcGIS, PostGIS). Cartografia é a ciência/arte de representar a Terra em mapas. Todo dado geográfico tem duas componentes: espacial (onde? coordenadas e geometria) e descritiva (o quê? atributos)."
+          },
+          {
+            "number": 42,
+            "prompt": "Compare vetorial × raster em unidade, uso, atributos e precisão, com exemplos.",
+            "type": "disc",
+            "id": "bd-42",
+            "answer": "Vetorial: unidade básica ponto, linha ou polígono; melhor para feições discretas e limites precisos (lotes, ruas, rios); atributos ricos em tabela vinculada; precisão vem da escala de digitalização. Matricial: unidade básica célula (pixel); melhor para fenômenos contínuos e superfícies (imagens de satélite, MDE); um valor por célula, por banda; precisão vem da resolução da célula."
+          },
+          {
+            "number": 43,
+            "prompt": "Explique datum, coordenadas geográficas e UTM (fusos, falsos Leste/Norte, Brasil).",
+            "type": "disc",
+            "id": "bd-43",
+            "answer": "Datum define o elipsoide e a posição do sistema de referência: SIRGAS 2000 é o oficial no Brasil desde 2005; WGS84 (GPS e web) equivale na prática, com diferença menor que 1 m; SAD69 e Córrego Alegre são antigos, com diferenças de dezenas de metros. Coordenadas geográficas são latitude e longitude em graus; no Brasil, em geral ambas negativas; servem para localizar, não para medir. UTM tem 60 fusos de 6°, é conforme e em metros; falso Leste 500.000 m; falso Norte 10.000.000 m no Hemisfério Sul; no Brasil, fusos 18 a 25 (22, 23 e 24 cobrem a maior parte); fator de escala 0,9996 no meridiano central."
+          },
+          {
+            "number": 44,
+            "prompt": "Explique o ciclo de índice espacial (filtro + refinamento) e GiST × BRIN. Inclua a dica de `ST_DWithin`.",
+            "type": "disc",
+            "id": "bd-44",
+            "answer": "O índice funciona em duas etapas: (1) filtro, comparando os retângulos envolventes (bounding box) e descartando quase tudo de forma barata; (2) refinamento, rodando o teste geométrico exato só nos poucos candidatos. Princípio: filtrar barato, processar caro. GiST tem filtro de alta precisão por linha, índice grande, construção cara, funciona bem com escritas e suporta KNN (`<->`); é o uso geral. BRIN é aproximado por bloco, índice minúsculo e de custo muito baixo, exige ordem espacial no disco e serve para bilhões de pontos estáticos e ordenados. Para distância até d, use `ST_DWithin(a, b, d)`, que usa o índice, em vez de `ST_Distance(a, b) < d`."
+          },
+          {
+            "number": 45,
+            "prompt": "Explique os 9 casos de análise espacial em SQL, com a função principal de cada um.",
+            "type": "disc",
+            "id": "bd-45",
+            "answer": "(1) Contagem por região: `LEFT JOIN ... ON ST_Contains(...) GROUP BY`, mantendo contagem zero; (2) vizinho mais próximo: `ORDER BY geom <-> geom LIMIT 1` com `CROSS JOIN LATERAL`, KNN pelo índice; (3) faixa de influência: `ST_DWithin` com geometrias em metros; (4) área de conflito: `ST_Intersects` + `ST_Intersection` + `ST_Area`; (5) dissolução: `ST_Union` como agregação com `GROUP BY`; (6) recorte por limite: `ST_Intersection` com `ST_Intersects`; (7) ponto em polígono: `ST_Contains` com `ST_MakePoint`; (8) densidade: contagem dividida pela área em km²; (9) multicritério: CTE com buffer dos rios e `ST_Difference` com o município."
+          },
+          {
+            "number": 46,
+            "prompt": "Explique o projeto integrador: a pergunta e as 5 etapas do dado à decisão.",
+            "type": "disc",
+            "id": "bd-46",
+            "answer": "Pergunta: quais áreas urbanas têm população significativa e estão a mais de 1 km de qualquer unidade básica de saúde? Etapas: aquisição (IBGE, Censo, CSV de GNSS, Sentinel-2); carga (`ogr2ogr`, `\\copy` + `ST_MakePoint`, índice GiST, `VACUUM ANALYZE`); validação (`ST_MakeValid`, vínculo da população por JOIN de atributo); análise (buffer de 1 km, diferença, interseção, NDVI); publicação (QGIS, GeoServer, lista priorizada)."
+          },
+          {
+            "number": 47,
+            "prompt": "Explique as 4 gerações do SIG corporativo e a arquitetura em camadas.",
+            "type": "disc",
+            "id": "bd-47",
+            "answer": "Quatro gerações: Desktop; Corporativo (banco central multiusuário, fonte da verdade); Web e serviços (WMS, WFS, APIs); Nuvem. Arquitetura em camadas: Aquisição (GNSS, drones, satélite, GDAL/OGR); Armazenamento e análise (PostGIS no centro, pgRouting); Publicação (GeoServer, MapServer: WMS, WFS, tiles); Consumo (QGIS, Leaflet, OpenLayers)."
+          },
+          {
+            "number": 48,
+            "prompt": "Explique o ACID e por que usar banco relacional em vez de planilha.",
+            "type": "disc",
+            "id": "bd-48",
+            "answer": "O banco relacional resolve redundância, concorrência, integridade, segurança/permissões e escala; tabelas são ligadas por chaves primárias e estrangeiras, e a normalização evita repetição. ACID: Atomicidade (tudo ou nada), Consistência (regras sempre respeitadas), Isolamento (transações não se atropelam) e Durabilidade (o confirmado é permanente)."
+          },
+          {
+            "number": 49,
+            "prompt": "Explique os recursos avançados de administração: views, índices, roles, backup, manutenção e psql.",
+            "type": "disc",
+            "id": "bd-49",
+            "answer": "Views são consultas salvas; as materializadas guardam o resultado. Índices: B-tree e, no espacial, GiST; `EXPLAIN` mostra se são usados. Funções e triggers em SQL e PL/pgSQL; tipos especiais como JSONB e arranjos; MVCC para concorrência. Roles: `GRANT` e `REVOKE` pelo princípio do menor privilégio; autenticação com regras no `pg_hba.conf`; backup com `pg_dump`/`pg_restore` e PITR para casos críticos. Manutenção: `VACUUM`, `ANALYZE`, `postgresql.conf`, `pg_stat_statements`. No psql: `\\l` lista bancos, `\\c` conecta, `\\dt` lista tabelas, `\\d` descreve, `\\q` sai; porta 5432; hierarquia cluster → banco → schema → tabela."
+          },
+          {
+            "number": 50,
+            "prompt": "Explique NDVI, NDWI e SAVI, e como calcular o NDVI médio por talhão em SQL.",
+            "type": "disc",
+            "id": "bd-50",
+            "answer": "NDVI = (NIR − Vermelho) / (NIR + Vermelho): mede vegetação, vai de −1 a +1, e acima de 0,6 indica vegetação densa. NDWI = (Verde − NIR) / (Verde + NIR): corpos d'água, reservatórios e enchentes. SAVI = (NIR − Vermelho) / (NIR + Vermelho + L) × (1 + L): solo exposto, com L = 0,5 como o mais usado. Para o NDVI médio por talhão (estatística zonal): `SELECT t.id, (ST_SummaryStats(ST_Clip(r.rast, t.geom))).mean AS ndvi_medio FROM talhoes t JOIN ndvi_raster r ON ST_Intersects(r.rast, t.geom);`\n\n---\n\n**Fim do questionário.**"
           }
         ]
       }

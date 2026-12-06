@@ -3,9 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>Prova Aberta — Questionários de revisão</title>
   <meta name="description" content="Questionários interativos de Sistemas Operacionais e Segurança da Informação com correção imediata.">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('prova-aberta-v1') || 'null');
+        var theme = saved && (saved.theme === 'dark' || saved.theme === 'light')
+          ? saved.theme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -27,6 +38,11 @@
       <nav class="subject-tabs" id="subjectTabs" aria-label="Escolher matéria"></nav>
 
       <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Modo">
+          <button class="mode-button is-active" id="modeQuiz" type="button" aria-pressed="true">Questionário</button>
+          <button class="mode-button" id="modeStudy" type="button" aria-pressed="false">Estudar</button>
+        </div>
+        <button class="text-button" id="themeBtn" type="button" aria-pressed="false" title="Alternar entre modo claro e escuro">Escuro</button>
         <button class="text-button" id="printBtn" type="button">Imprimir</button>
         <button class="text-button text-button-danger" id="resetBtn" type="button">Reiniciar</button>
       </div>
@@ -41,7 +57,7 @@
         <p class="rail-subtitle" id="railSubtitle">Sistemas de Arquivos</p>
       </div>
 
-      <section class="score-panel" aria-labelledby="scoreLabel">
+      <section class="score-panel" id="scorePanel" aria-labelledby="scoreLabel">
         <div class="score-ring" id="scoreRing" style="--pct:0" role="img" aria-label="Nota 0 de 50">
           <div class="score-ring-inner">
             <strong id="scoreValue">0</strong>
@@ -54,7 +70,7 @@
         </div>
       </section>
 
-      <div class="progress-panel">
+      <div class="progress-panel" id="progressPanel">
         <div class="progress-label">
           <span>Progresso</span>
           <span id="progressText">0/50</span>
@@ -64,7 +80,9 @@
 
       <nav class="section-nav" id="sectionNav" aria-label="Seções do questionário"></nav>
 
-      <section class="answer-sheet-panel" aria-labelledby="sheetTitle">
+      <nav class="study-toc" id="studyToc" hidden aria-label="Conteúdo do guia"></nav>
+
+      <section class="answer-sheet-panel" id="answerSheetPanel" aria-labelledby="sheetTitle">
         <div class="sheet-head">
           <h2 id="sheetTitle">Folha de respostas</h2>
           <span id="sheetCount">0/50</span>
@@ -79,7 +97,7 @@
         </div>
       </section>
 
-      <p class="rail-note">As respostas ficam salvas neste navegador.</p>
+      <p class="rail-note" id="railNote">As respostas ficam salvas neste navegador.</p>
     </aside>
 
     <main class="main" id="main">
@@ -113,7 +131,7 @@
       </section>
 
       <footer class="main-footer">
-        <p>Baseado nos guias de estudo da pasta. Banco de dados: questionário em breve.</p>
+        <p>Baseado nos guias de estudo da pasta. Três cadernos: SO, Segurança da Informação e Banco de Dados.</p>
         <button class="text-button" id="backToTop" type="button">Voltar ao topo ↑</button>
       </footer>
     </main>
@@ -138,6 +156,7 @@
   </noscript>
 
   <script src="assets/data.js"></script>
+  <script src="assets/study.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
