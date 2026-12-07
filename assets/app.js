@@ -27,7 +27,8 @@ const state = {
   active: 'os',
   mode: 'quiz',
   theme: 'light',
-  answers: {}
+  answers: {},
+  practice: {}
 };
 
 const QUESTION_MAP = {};
@@ -35,6 +36,15 @@ Object.values(QUIZ_DATA).forEach((subject) => {
   subject.sections.forEach((section) => {
     section.questions.forEach((question) => {
       QUESTION_MAP[question.id] = question;
+    });
+  });
+});
+
+const EXERCISE_MAP = {};
+Object.values(STUDY_DATA).forEach((subject) => {
+  subject.sections.forEach((section) => {
+    section.blocks.forEach((block) => {
+      if (block.exercise) EXERCISE_MAP[block.exercise.id] = block.exercise;
     });
   });
 });
@@ -72,6 +82,7 @@ const els = {
   modeQuiz: document.getElementById('modeQuiz'),
   modeStudy: document.getElementById('modeStudy'),
   keyBtn: document.getElementById('keyBtn'),
+  practiceBtn: document.getElementById('practiceBtn'),
   startBtn: document.getElementById('startBtn'),
   backToTop: document.getElementById('backToTop'),
   toast: document.getElementById('toast')
@@ -116,6 +127,14 @@ function loadState() {
       Object.entries(parsed.answers).forEach(([id, answer]) => {
         if (QUESTION_MAP[id] && answer && typeof answer === 'object') {
           state.answers[id] = answer;
+        }
+      });
+    }
+
+    if (parsed.practice && typeof parsed.practice === 'object') {
+      Object.entries(parsed.practice).forEach(([id, done]) => {
+        if (EXERCISE_MAP[id]) {
+          state.practice[id] = Boolean(done);
         }
       });
     }
@@ -257,6 +276,7 @@ function renderSubject() {
   els.startBtn.href = isStudy
     ? `#study-${study.sections[0].id}`
     : `#section-${subject.sections[0].id}`;
+  els.practiceBtn.hidden = subject.id !== 'bd';
 
   updateModeControls();
 
@@ -265,6 +285,7 @@ function renderSubject() {
   if (isStudy) {
     els.quizSections.innerHTML = renderStudy(subject);
     renderStudyToc(study);
+    updatePracticeCount();
     els.gabarito.hidden = true;
     els.sectionNav.hidden = true;
     els.studyToc.hidden = false;
@@ -319,6 +340,18 @@ function renderStudy(subject) {
 }
 
 function renderStudyBlock(block) {
+  if (block.practiceMeta) {
+    const stats = getPracticeStats();
+    return `
+      <div class="practice-meta">
+        <strong id="practiceCount">${stats.done}</strong> de
+        <span id="practiceTotal">${stats.total}</span> exercícios feitos
+      </div>
+    `;
+  }
+  if (block.exercise) {
+    return renderExercise(block.exercise);
+  }
   if (block.code) {
     return `
       <pre class="study-code"><code>${escapeHtml(block.code.join('\n'))}</code></pre>
@@ -366,6 +399,55 @@ function renderStudyToc(study) {
       `;
     })
     .join('');
+}
+
+function getPracticeStats() {
+  const study = STUDY_DATA[state.active];
+  let total = 0;
+  let done = 0;
+
+  study.sections.forEach((section) => {
+    section.blocks.forEach((block) => {
+      if (!block.exercise) return;
+      total += 1;
+      if (state.practice[block.exercise.id]) done += 1;
+    });
+  });
+
+  return { total, done };
+}
+
+function renderExercise(exercise) {
+  const done = Boolean(state.practice[exercise.id]);
+  return `
+    <article class="exercise-card${done ? ' is-done' : ''}" id="ex-${exercise.id}">
+      <div class="exercise-top">
+        <span class="exercise-level">${escapeHtml(exercise.level)}</span>
+        ${done ? '<span class="exercise-done-badge">feito</span>' : ''}
+      </div>
+      <h3>${escapeHtml(exercise.title)}</h3>
+      <p class="exercise-prompt">${formatInline(exercise.prompt)}</p>
+      <div class="exercise-actions">
+        <button class="button button-small button-ghost" type="button" data-exercise-hint="${exercise.id}" aria-expanded="false">Ver dica</button>
+        <button class="button button-small button-ghost" type="button" data-exercise-solution="${exercise.id}" aria-expanded="false">Ver solução</button>
+        <button class="text-button" type="button" data-copy-solution="${exercise.id}">Copiar SQL</button>
+        <label class="exercise-check">
+          <input type="checkbox" data-exercise-done="${exercise.id}" ${done ? 'checked' : ''}>
+          <span>Consegui fazer</span>
+        </label>
+      </div>
+      <div class="exercise-hint" id="hint-${exercise.id}" hidden>${formatInline(exercise.hint)}</div>
+      <pre class="study-code exercise-solution" id="sol-${exercise.id}" hidden><code>${escapeHtml(exercise.solution.join('\n'))}</code></pre>
+    </article>
+  `;
+}
+
+function updatePracticeCount() {
+  const stats = getPracticeStats();
+  const count = document.getElementById('practiceCount');
+  const total = document.getElementById('practiceTotal');
+  if (count) count.textContent = stats.done;
+  if (total) total.textContent = stats.total;
 }
 
 function updateModeControls() {
@@ -971,6 +1053,32 @@ function showToast(message) {
   }, 2200);
 }
 
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('SQL copiado.');
+    return;
+  } catch (error) {
+    // file:// ou navegador sem clipboard API: usa fallback
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    document.execCommand('copy');
+    showToast('SQL copiado.');
+  } catch (error) {
+    showToast('Não foi possível copiar o SQL.');
+  }
+
+  textarea.remove();
+}
+
 function openResetDialog() {
   els.resetDialog.returnValue = '';
   if (typeof els.resetDialog.showModal === 'function') {
@@ -1022,6 +1130,18 @@ els.keyBtn.addEventListener('click', () => {
   window.setTimeout(openAllKeyDetails, 350);
 });
 
+els.practiceBtn.addEventListener('click', () => {
+  if (state.mode !== 'study') {
+    state.mode = 'study';
+    saveState();
+    renderSubject();
+  }
+  window.setTimeout(() => {
+    const target = document.getElementById('study-praticar');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+});
+
 els.backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -1052,6 +1172,35 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const hint = event.target.closest('[data-exercise-hint]');
+  if (hint) {
+    const panel = document.getElementById(`hint-${hint.dataset.exerciseHint}`);
+    if (panel) {
+      panel.hidden = !panel.hidden;
+      hint.setAttribute('aria-expanded', String(!panel.hidden));
+      hint.textContent = panel.hidden ? 'Ver dica' : 'Ocultar dica';
+    }
+    return;
+  }
+
+  const solution = event.target.closest('[data-exercise-solution]');
+  if (solution) {
+    const panel = document.getElementById(`sol-${solution.dataset.exerciseSolution}`);
+    if (panel) {
+      panel.hidden = !panel.hidden;
+      solution.setAttribute('aria-expanded', String(!panel.hidden));
+      solution.textContent = panel.hidden ? 'Ver solução' : 'Ocultar solução';
+    }
+    return;
+  }
+
+  const copy = event.target.closest('[data-copy-solution]');
+  if (copy) {
+    const exercise = EXERCISE_MAP[copy.dataset.copySolution];
+    if (exercise) copyText(exercise.solution.join('\n'));
+    return;
+  }
+
   const toggleKey = event.target.closest('[data-toggle-key]');
   if (toggleKey) {
     const open = toggleKey.dataset.toggleKey === 'open';
@@ -1065,6 +1214,33 @@ document.addEventListener('input', (event) => {
   if (event.target.matches('.written-input')) {
     handleTextInput(event.target);
   }
+});
+
+document.addEventListener('change', (event) => {
+  const checkbox = event.target.closest('[data-exercise-done]');
+  if (!checkbox) return;
+
+  const id = checkbox.dataset.exerciseDone;
+  state.practice[id] = checkbox.checked;
+  saveState();
+
+  const card = document.getElementById(`ex-${id}`);
+  if (card) {
+    card.classList.toggle('is-done', checkbox.checked);
+    const top = card.querySelector('.exercise-top');
+    let badge = card.querySelector('.exercise-done-badge');
+    if (checkbox.checked && !badge && top) {
+      badge = document.createElement('span');
+      badge.className = 'exercise-done-badge';
+      badge.textContent = 'feito';
+      top.appendChild(badge);
+    } else if (!checkbox.checked && badge) {
+      badge.remove();
+    }
+  }
+
+  updatePracticeCount();
+  showToast(checkbox.checked ? 'Exercício marcado como feito.' : 'Exercício desmarcado.');
 });
 
 window.addEventListener('beforeunload', saveState);
