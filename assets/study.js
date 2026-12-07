@@ -372,5 +372,58 @@ const STUDY_DATA = {
         ]
       }
     ]
+  },
+  prog3: {
+    intro: "Base: questionário de revisão do Sistema de Atendimento NIP — PHP, Adianti Framework e interfaces. Foco em entender o papel de cada classe, componente e validação.",
+    sections: [
+      {
+        id: "php-oo",
+        title: "PHP, orientação a objetos e Adianti",
+        blocks: [
+          { p: "Um framework reutiliza componentes e estruturas prontas, padroniza o código e reduz o tempo de desenvolvimento e manutenção. No sistema, o PHP executa a lógica no servidor, constrói formulários, processa dados e controla navegação e persistência." },
+          { p: "Classe é uma estrutura que define atributos e métodos de um tipo de objeto, servindo de modelo para criar instâncias." },
+          { code: ["class atendimento1 extends TPage", "{", "  private $form;", "  public function __construct()", "  {", "    parent::__construct();", "    // monta a página", "  }", "}"] },
+          { dl: [["extends TPage", "a classe `atendimento1` herda de `TPage`, podendo usar seus recursos e comportamentos para construir uma página."], ["TPage", "representa uma página da aplicação Adianti e oferece recursos para organizar e apresentar seus componentes."], ["__construct()", "construtor executado automaticamente quando o objeto é instanciado; no projeto, inicializa os componentes da página."], ["parent::__construct()", "executa o construtor da classe pai, inicializando a estrutura herdada de TPage antes da configuração da página."], ["private $form", "atributo privado acessível diretamente apenas dentro da classe que o declara."], ["new", "cria uma instância de uma classe; `new TEntry(\"nomeUsuario\")` cria um campo de texto."]] }
+        ]
+      },
+      {
+        id: "componentes",
+        title: "Componentes de interface do Adianti",
+        blocks: [
+          { dl: [["TEntry", "recebe informações textuais curtas, como nome, telefone ou e-mail (uma linha)."], ["TText", "permite textos com várias linhas, como observações."], ["TCombo", "apresenta uma lista de opções da qual o usuário seleciona um único valor."], ["TCheckGroup", "apresenta um grupo de caixas de seleção, permitindo marcar uma ou mais opções visíveis."], ["TMultiSearch", "permite pesquisar e selecionar múltiplos itens."], ["TDate e TTime", "facilitam a entrada de datas e horários, permitindo configurar formatos."], ["TArrowStep", "exibe visualmente a sequência de etapas do cadastro e indica o progresso do usuário."]] },
+          { ul: ["`setCurrentKey()` define a chave da etapa atual, destacando-a no indicador de progresso.", "`addFields()` adiciona e organiza rótulos e campos dentro do formulário, estruturando linhas e colunas.", "`setSize('100%')` configura a largura do componente para ocupar 100% do espaço disponível no contêiner.", "`placeholder` exibe uma orientação temporária dentro do campo; não substitui o rótulo."] }
+        ]
+      },
+      {
+        id: "validacao",
+        title: "Validação de dados e navegação",
+        blocks: [
+          { dl: [["setMask()", "define um formato de entrada ou apresentação, como `(99)99999-9999` para telefone. A máscara não garante sozinha a validade do dado."], ["setDatabaseMask()", "no TDate, define o formato usado na representação destinada ao banco, como `yyyy-mm-dd`; o `setMask()` define o formato visto pelo usuário, como `dd/mm/yyyy`."], ["TRequiredValidator", "verifica se um campo obrigatório foi preenchido, impedindo o avanço ou envio quando o valor está ausente."], ["TEmailValidator", "verifica se o valor tem formato de e-mail válido; não confirma a existência da conta."], ["AdiantiCoreApplication::loadPage()", "carrega uma página da aplicação, podendo indicar método e parâmetros; no projeto, navega entre as etapas."]] },
+          { p: "Validação no cliente ocorre no navegador e oferece retorno rápido. Validação no servidor ocorre no backend e é indispensável, pois a validação do navegador pode ser contornada." }
+        ]
+      },
+      {
+        id: "sessoes",
+        title: "Sessões e manipulação de dados",
+        blocks: [
+          { p: "Sessão é um mecanismo que mantém informações associadas ao usuário entre diferentes requisições ao servidor. O sistema usa `TSession` para preservar temporariamente os dados preenchidos durante a navegação entre as cinco etapas, permitindo recuperar e revisar as informações." },
+          { dl: [["TSession::setValue()", "armazena um valor associado a uma chave."], ["TSession::getValue()", "recupera o valor associado à chave."], ["TSession::delValue()", "remove o valor associado à chave."], ["getData()", "recupera os valores dos campos do formulário."], ["setData()", "preenche os campos com os dados fornecidos, por exemplo os recuperados da sessão."]] }
+        ]
+      },
+      {
+        id: "uiux",
+        title: "Análise do sistema e UI/UX",
+        blocks: [
+          { ul: ["O cadastro foi dividido em cinco etapas para organizar as informações em grupos lógicos, facilitar o preenchimento e a revisão e evitar que o usuário lide com todos os campos de uma vez.", "Interface Wizard conduz o usuário por uma sequência de etapas até a conclusão de uma tarefa, como o cadastro de atendimento.", "Usabilidade é a capacidade de permitir que os usuários realizem suas tarefas com eficácia, eficiência e satisfação, em determinado contexto de uso.", "Indicador de progresso mostra em qual etapa o usuário está, quais já percorreu e quais ainda faltam.", "Agrupar campos relacionados cria organização lógica, facilita localizar dados e ajuda a compreender o contexto de cada grupo.", "Componentes de seleção (como TCombo) padronizam valores conhecidos, reduzem erros de digitação e evitam inconsistências em consultas e relatórios.", "Cada componente atende a um tipo de informação ou interação; a escolha correta facilita o preenchimento e reduz erros.", "Campos obrigatórios devem ser identificados visualmente (por exemplo, asterisco), mas isso não substitui a validação no código.", "Padrão visual entre telas facilita o aprendizado, torna a navegação previsível e permite reconhecer componentes e funções.", "Botões “Anterior”, “Próximo” e “Concluir” devem ter nomes claros para o usuário entender a ação antes de clicar.", "Conhecer o público-alvo permite adequar a interface às necessidades, habilidades e dificuldades dos usuários."] }
+        ]
+      },
+      {
+        id: "cola",
+        title: "Cola rápida",
+        blocks: [
+          { ul: ["Framework = reutilizar componentes, padronizar, reduzir tempo.", "PHP = lógica no servidor, formulários, dados, navegação e persistência.", "Classe = modelo com atributos e métodos; `new` instancia.", "`extends TPage` = herança; `parent::__construct()` = construtor do pai.", "TEntry = uma linha; TText = várias linhas; TCombo = uma escolha; TCheckGroup = várias; TMultiSearch = pesquisar vários.", "TDate/TTime = data e hora; TArrowStep = etapas; `setCurrentKey()` = etapa atual.", "`addFields()` organiza campos; `setSize('100%')` = largura total; `placeholder` = dica temporária.", "`setMask()` = formato de tela; `setDatabaseMask()` = formato do banco.", "TRequiredValidator = obrigatório; TEmailValidator = formato de e-mail.", "Cliente = rápido, contornável; servidor = indispensável.", "TSession = dados entre requisições; set/get/delValue = gravar/ler/remover.", "getData = ler campos; setData = preencher campos.", "5 etapas = grupos lógicos; Wizard = sequência guiada; progresso = orientação.", "UI/UX = eficácia, eficiência, satisfação; padrão visual e botões claros."] }
+        ]
+      }
+    ]
   }
 };

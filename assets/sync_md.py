@@ -11,6 +11,7 @@ PATHS = {
     'os': os.path.join(BASE, 'SISTEMAS OPERACIONAIS', 'Questionario_50_Questoes_Sistemas_Operacionais.md'),
     'si': os.path.join(BASE, 'SEGURANÇA DA INFORMAÇÃO', 'Questionario_50_Questoes_Seguranca_da_Informacao.md'),
     'bd': os.path.join(BASE, 'BANCO DE DADOS', 'Questionario_50_Questoes_Banco_de_Dados.md'),
+    'prog3': os.path.join(BASE, 'PROGRAMACAO III', 'Questionario_50_Questoes_Programacao_III.md'),
 }
 
 for sid, path in PATHS.items():

@@ -68,6 +68,7 @@ MC_TARGET_PATTERNS = {
     'os': 'BDCAACBDDCABCABDBDAC',
     'si': 'CADBDBACBCDAADBCDACB',
     'bd': 'BDACCABDDBCAABDCCBAD',
+    'prog3': 'CDABBDACACBDDACBCDAB',
 }
 
 def shuffle_mc_answers(sid, questions):
@@ -164,8 +165,13 @@ bd_data = build_subject(
     'bd', 'Banco de Dados', 'PostGIS e Geoprocessamento',
     'PostgreSQL, PostGIS, índices e análise espacial', 'SQL espacial, PostGIS, índices, raster e projetos.'
 )
+prog3_data = build_subject(
+    os.path.join(BASE, 'PROGRAMACAO III', 'Questionario_50_Questoes_Programacao_III.md'),
+    'prog3', 'Programação III', 'PHP, Adianti e UI/UX',
+    'Linguagem Técnica de Programação III', 'PHP, orientação a objetos, Adianti Framework e interfaces.'
+)
 
-data = {'os': os_data, 'si': si_data, 'bd': bd_data}
+data = {'os': os_data, 'si': si_data, 'bd': bd_data, 'prog3': prog3_data}
 out = 'const QUIZ_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
 os.makedirs(os.path.join(BASE, 'assets'), exist_ok=True)
 io.open(os.path.join(BASE, 'assets', 'data.js'), 'w', encoding='utf-8', newline='\n').write(out)

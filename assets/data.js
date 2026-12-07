@@ -2341,5 +2341,786 @@ const QUIZ_DATA = {
         ]
       }
     ]
+  },
+  "prog3": {
+    "id": "prog3",
+    "label": "Programação III",
+    "title": "PHP, Adianti e UI/UX",
+    "subtitle": "Linguagem Técnica de Programação III",
+    "description": "PHP, orientação a objetos, Adianti Framework e interfaces.",
+    "sections": [
+      {
+        "id": "mc",
+        "title": "Múltipla escolha",
+        "type": "mc",
+        "range": "1–20",
+        "questions": [
+          {
+            "number": 1,
+            "prompt": "Qual é a principal vantagem de utilizar um framework no desenvolvimento?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Escrever todo o código do zero, sem bibliotecas."
+              },
+              {
+                "key": "B",
+                "text": "Eliminar a necessidade de banco de dados."
+              },
+              {
+                "key": "C",
+                "text": "Reutilizar componentes prontos e padronizar o código."
+              },
+              {
+                "key": "D",
+                "text": "Substituir a linguagem PHP por HTML puro."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-1",
+            "answer": "C",
+            "explanation": "Framework reutiliza componentes e padroniza o código."
+          },
+          {
+            "number": 2,
+            "prompt": "Qual é a finalidade do PHP no sistema desenvolvido?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Definir apenas o visual e as cores da interface."
+              },
+              {
+                "key": "B",
+                "text": "Rodar exclusivamente no navegador do usuário."
+              },
+              {
+                "key": "C",
+                "text": "Substituir o banco de dados e a persistência."
+              },
+              {
+                "key": "D",
+                "text": "Executar a lógica no servidor e processar dados."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-2",
+            "answer": "D",
+            "explanation": "PHP executa a lógica no servidor."
+          },
+          {
+            "number": 3,
+            "prompt": "O que é uma classe na programação orientada a objetos?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Modelo que define atributos e métodos do objeto."
+              },
+              {
+                "key": "B",
+                "text": "Arquivo de imagem usado pela interface do sistema."
+              },
+              {
+                "key": "C",
+                "text": "Banco de dados que guarda apenas números."
+              },
+              {
+                "key": "D",
+                "text": "Função isolada que não possui estado interno."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-3",
+            "answer": "A",
+            "explanation": "Classe é o modelo para criar objetos."
+          },
+          {
+            "number": 4,
+            "prompt": "O que significa `class atendimento1 extends TPage`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "A classe apaga a TPage e cria outra página."
+              },
+              {
+                "key": "B",
+                "text": "A classe herda recursos e comportamentos de TPage."
+              },
+              {
+                "key": "C",
+                "text": "A classe transforma TPage em um banco de dados."
+              },
+              {
+                "key": "D",
+                "text": "A classe impede o uso de métodos da classe pai."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-4",
+            "answer": "B",
+            "explanation": "`extends` indica herança de TPage."
+          },
+          {
+            "number": 5,
+            "prompt": "Qual é a finalidade da classe TPage?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Validar e-mails e campos obrigatórios do formulário."
+              },
+              {
+                "key": "B",
+                "text": "Representar uma página e organizar seus componentes."
+              },
+              {
+                "key": "C",
+                "text": "Guardar dados da sessão entre requisições."
+              },
+              {
+                "key": "D",
+                "text": "Criar tabelas e índices no banco de dados."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-5",
+            "answer": "B",
+            "explanation": "TPage representa uma página da aplicação."
+          },
+          {
+            "number": 6,
+            "prompt": "Qual é a função do método `__construct()` em uma classe PHP?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Executado apenas quando o usuário fecha o sistema."
+              },
+              {
+                "key": "B",
+                "text": "Substitui o método `parent::__construct()` da classe pai."
+              },
+              {
+                "key": "C",
+                "text": "Cria automaticamente o banco de dados do sistema."
+              },
+              {
+                "key": "D",
+                "text": "Executado ao instanciar o objeto; inicializa a página."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-6",
+            "answer": "D",
+            "explanation": "O construtor roda ao instanciar o objeto."
+          },
+          {
+            "number": 7,
+            "prompt": "Para que serve a instrução `parent::__construct()`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Executar o construtor da classe pai antes."
+              },
+              {
+                "key": "B",
+                "text": "Criar uma nova instância da classe filha."
+              },
+              {
+                "key": "C",
+                "text": "Apagar os atributos herdados da classe pai."
+              },
+              {
+                "key": "D",
+                "text": "Validar os campos do formulário no navegador."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-7",
+            "answer": "A",
+            "explanation": "Chama o construtor da classe pai."
+          },
+          {
+            "number": 8,
+            "prompt": "O que significa a declaração `private $form`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Atributo público acessível por qualquer classe."
+              },
+              {
+                "key": "B",
+                "text": "Método que cria formulários automaticamente."
+              },
+              {
+                "key": "C",
+                "text": "Atributo acessível apenas dentro da própria classe."
+              },
+              {
+                "key": "D",
+                "text": "Constante global usada por todas as páginas."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-8",
+            "answer": "C",
+            "explanation": "`private` restringe o acesso à própria classe."
+          },
+          {
+            "number": 9,
+            "prompt": "Qual é a finalidade do operador `new` em PHP?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Criar uma instância de uma classe."
+              },
+              {
+                "key": "B",
+                "text": "Declarar uma variável privada na classe."
+              },
+              {
+                "key": "C",
+                "text": "Executar o construtor da classe pai."
+              },
+              {
+                "key": "D",
+                "text": "Importar uma biblioteca externa no PHP."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-9",
+            "answer": "A",
+            "explanation": "`new` cria uma instância."
+          },
+          {
+            "number": 10,
+            "prompt": "Qual é a finalidade do `TRequiredValidator`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Definir o formato de exibição de uma data."
+              },
+              {
+                "key": "B",
+                "text": "Armazenar os dados do formulário na sessão."
+              },
+              {
+                "key": "C",
+                "text": "Verificar se um campo obrigatório foi preenchido."
+              },
+              {
+                "key": "D",
+                "text": "Criar uma lista de opções para o usuário."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-10",
+            "answer": "C",
+            "explanation": "TRequiredValidator verifica campo obrigatório."
+          },
+          {
+            "number": 11,
+            "prompt": "Qual é a diferença entre os componentes `TEntry` e `TText`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "TEntry aceita várias linhas; TText é uma linha."
+              },
+              {
+                "key": "B",
+                "text": "TEntry é uma linha; TText aceita várias linhas."
+              },
+              {
+                "key": "C",
+                "text": "Ambos servem apenas para exibir imagens."
+              },
+              {
+                "key": "D",
+                "text": "Ambos validam endereços de e-mail automaticamente."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-11",
+            "answer": "B",
+            "explanation": "TEntry é uma linha; TText é multilinha."
+          },
+          {
+            "number": 12,
+            "prompt": "Para que serve o componente `TCombo`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Marcar várias opções visíveis ao mesmo tempo."
+              },
+              {
+                "key": "B",
+                "text": "Pesquisar e selecionar múltiplos itens."
+              },
+              {
+                "key": "C",
+                "text": "Exibir a sequência de etapas do cadastro."
+              },
+              {
+                "key": "D",
+                "text": "Selecionar um valor único em uma lista."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-12",
+            "answer": "D",
+            "explanation": "TCombo permite uma escolha."
+          },
+          {
+            "number": 13,
+            "prompt": "Qual é a finalidade do componente `TCheckGroup`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Permitir selecionar apenas uma opção da lista."
+              },
+              {
+                "key": "B",
+                "text": "Pesquisar itens em uma base remota."
+              },
+              {
+                "key": "C",
+                "text": "Validar os campos obrigatórios do formulário."
+              },
+              {
+                "key": "D",
+                "text": "Permitir marcar uma ou mais opções visíveis."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-13",
+            "answer": "D",
+            "explanation": "TCheckGroup permite várias escolhas visíveis."
+          },
+          {
+            "number": 14,
+            "prompt": "Qual é a diferença entre `TCombo`, `TCheckGroup` e `TMultiSearch`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Combo: uma escolha; CheckGroup: várias; MultiSearch: pesquisa."
+              },
+              {
+                "key": "B",
+                "text": "Combo: várias; CheckGroup: uma; MultiSearch: nenhuma."
+              },
+              {
+                "key": "C",
+                "text": "Todos permitem apenas uma escolha por vez."
+              },
+              {
+                "key": "D",
+                "text": "Todos servem apenas para exibir textos longos."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-14",
+            "answer": "A",
+            "explanation": "Combo: uma; CheckGroup: várias; MultiSearch: pesquisa."
+          },
+          {
+            "number": 15,
+            "prompt": "Qual é a finalidade dos componentes `TDate` e `TTime`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Exibir indicadores de progresso entre etapas."
+              },
+              {
+                "key": "B",
+                "text": "Validar endereços de e-mail e campos obrigatórios."
+              },
+              {
+                "key": "C",
+                "text": "Facilitar a entrada de datas e horários."
+              },
+              {
+                "key": "D",
+                "text": "Criar listas de seleção com múltiplos itens."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-15",
+            "answer": "C",
+            "explanation": "TDate e TTime formatam data e hora."
+          },
+          {
+            "number": 16,
+            "prompt": "Para que serve o componente `TArrowStep` nas cinco páginas?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Validar a máscara de telefone e de data."
+              },
+              {
+                "key": "B",
+                "text": "Mostrar a sequência de etapas e o progresso."
+              },
+              {
+                "key": "C",
+                "text": "Guardar os dados do formulário na sessão."
+              },
+              {
+                "key": "D",
+                "text": "Criar tabelas e índices no banco de dados."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-16",
+            "answer": "B",
+            "explanation": "TArrowStep mostra etapas e progresso."
+          },
+          {
+            "number": 17,
+            "prompt": "Qual é a função do método `setCurrentKey()` no `TArrowStep`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Definir o formato de data exibido ao usuário."
+              },
+              {
+                "key": "B",
+                "text": "Armazenar o formulário na sessão do usuário."
+              },
+              {
+                "key": "C",
+                "text": "Definir a etapa atual e destacá-la no indicador."
+              },
+              {
+                "key": "D",
+                "text": "Validar o campo obrigatório antes de avançar."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-17",
+            "answer": "C",
+            "explanation": "setCurrentKey destaca a etapa atual."
+          },
+          {
+            "number": 18,
+            "prompt": "Qual é a finalidade do método `addFields()`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Criar uma nova instância da classe TPage."
+              },
+              {
+                "key": "B",
+                "text": "Recuperar os dados gravados na sessão."
+              },
+              {
+                "key": "C",
+                "text": "Definir a máscara de um campo de telefone."
+              },
+              {
+                "key": "D",
+                "text": "Adicionar e organizar rótulos e campos no formulário."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-18",
+            "answer": "D",
+            "explanation": "addFields organiza rótulos e campos."
+          },
+          {
+            "number": 19,
+            "prompt": "O que significa a instrução `$campo->setSize('100%')`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Configura a largura para ocupar o espaço disponível."
+              },
+              {
+                "key": "B",
+                "text": "Define o valor inicial do campo como 100."
+              },
+              {
+                "key": "C",
+                "text": "Limita o campo a 100 caracteres digitados."
+              },
+              {
+                "key": "D",
+                "text": "Aplica uma máscara de percentual ao campo."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-19",
+            "answer": "A",
+            "explanation": "setSize('100%') define a largura."
+          },
+          {
+            "number": 20,
+            "prompt": "Qual é a finalidade da propriedade `placeholder`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Substituir o rótulo permanente do campo."
+              },
+              {
+                "key": "B",
+                "text": "Exibir orientação temporária dentro do campo."
+              },
+              {
+                "key": "C",
+                "text": "Validar o valor antes do envio do formulário."
+              },
+              {
+                "key": "D",
+                "text": "Definir a máscara de formatação do campo."
+              }
+            ],
+            "type": "mc",
+            "id": "prog3-20",
+            "answer": "B",
+            "explanation": "Placeholder orienta, mas não substitui o rótulo."
+          }
+        ]
+      },
+      {
+        "id": "vf",
+        "title": "Verdadeiro ou falso",
+        "type": "tf",
+        "range": "21–30",
+        "questions": [
+          {
+            "number": 21,
+            "prompt": "O `TEntry` recebe texto em uma única linha.",
+            "type": "tf",
+            "id": "prog3-21",
+            "answer": true,
+            "explanation": "TEntry é para texto curto em uma linha."
+          },
+          {
+            "number": 22,
+            "prompt": "O `TText` é indicado para textos longos com várias linhas, como observações.",
+            "type": "tf",
+            "id": "prog3-22",
+            "answer": true,
+            "explanation": "TText aceita múltiplas linhas."
+          },
+          {
+            "number": 23,
+            "prompt": "O `setMask()` garante, sozinho, que o dado informado é válido.",
+            "type": "tf",
+            "id": "prog3-23",
+            "answer": false,
+            "explanation": "Máscara formata; não garante validade sozinha."
+          },
+          {
+            "number": 24,
+            "prompt": "O `setMask()` define o formato exibido ao usuário; o `setDatabaseMask()` define o formato usado pelo banco.",
+            "type": "tf",
+            "id": "prog3-24",
+            "answer": true,
+            "explanation": "Máscara de tela × máscara de banco."
+          },
+          {
+            "number": 25,
+            "prompt": "A validação no cliente é suficiente; a validação no servidor é opcional.",
+            "type": "tf",
+            "id": "prog3-25",
+            "answer": false,
+            "explanation": "A validação no servidor é indispensável; a do cliente pode ser contornada."
+          },
+          {
+            "number": 26,
+            "prompt": "O `TEmailValidator` confirma que a conta de e-mail realmente existe.",
+            "type": "tf",
+            "id": "prog3-26",
+            "answer": false,
+            "explanation": "Valida o formato, não confirma a existência da conta."
+          },
+          {
+            "number": 27,
+            "prompt": "A `TSession` mantém informações associadas ao usuário entre requisições.",
+            "type": "tf",
+            "id": "prog3-27",
+            "answer": true,
+            "explanation": "Sessão mantém dados entre requisições."
+          },
+          {
+            "number": 28,
+            "prompt": "O `TSession::delValue()` remove o valor associado a uma chave.",
+            "type": "tf",
+            "id": "prog3-28",
+            "answer": true,
+            "explanation": "delValue remove o valor da chave."
+          },
+          {
+            "number": 29,
+            "prompt": "O `getData()` preenche os campos; o `setData()` recupera os valores.",
+            "type": "tf",
+            "id": "prog3-29",
+            "answer": false,
+            "explanation": "É o contrário: getData recupera; setData preenche."
+          },
+          {
+            "number": 30,
+            "prompt": "Uma interface Wizard conduz o usuário por etapas até concluir uma tarefa.",
+            "type": "tf",
+            "id": "prog3-30",
+            "answer": true,
+            "explanation": "Wizard é uma sequência de etapas."
+          }
+        ]
+      },
+      {
+        "id": "short",
+        "title": "Resposta curta",
+        "type": "short",
+        "range": "31–40",
+        "questions": [
+          {
+            "number": 31,
+            "prompt": "Qual é a principal vantagem de usar um framework no desenvolvimento?",
+            "type": "short",
+            "id": "prog3-31",
+            "answer": "Reutilizar componentes e estruturas prontas, padronizando o código e reduzindo o tempo de desenvolvimento e manutenção."
+          },
+          {
+            "number": 32,
+            "prompt": "O que significa `class atendimento1 extends TPage`?",
+            "type": "short",
+            "id": "prog3-32",
+            "answer": "A classe `atendimento1` herda da classe `TPage`, podendo usar seus recursos e comportamentos para construir uma página do sistema."
+          },
+          {
+            "number": 33,
+            "prompt": "Para que serve `parent::__construct()`?",
+            "type": "short",
+            "id": "prog3-33",
+            "answer": "Executar o construtor da classe pai, inicializando a estrutura herdada de `TPage` antes da configuração da página."
+          },
+          {
+            "number": 34,
+            "prompt": "Diferencie `TEntry`, `TText` e `TCombo`.",
+            "type": "short",
+            "id": "prog3-34",
+            "answer": "`TEntry` recebe texto curto em uma linha; `TText` permite textos com várias linhas, como observações; `TCombo` apresenta uma lista de opções para selecionar um único valor."
+          },
+          {
+            "number": 35,
+            "prompt": "Diferencie `TCombo`, `TCheckGroup` e `TMultiSearch`.",
+            "type": "short",
+            "id": "prog3-35",
+            "answer": "`TCombo` permite uma escolha única; `TCheckGroup` permite marcar várias opções visíveis; `TMultiSearch` permite pesquisar e selecionar múltiplos itens."
+          },
+          {
+            "number": 36,
+            "prompt": "Para que servem o `TArrowStep` e o `setCurrentKey()`?",
+            "type": "short",
+            "id": "prog3-36",
+            "answer": "`TArrowStep` exibe a sequência de etapas e o progresso; `setCurrentKey()` define a chave da etapa atual e a destaca no indicador."
+          },
+          {
+            "number": 37,
+            "prompt": "Diferencie `setMask()` e `setDatabaseMask()`.",
+            "type": "short",
+            "id": "prog3-37",
+            "answer": "`setMask()` define o formato apresentado ao usuário (ex.: `dd/mm/yyyy`); `setDatabaseMask()` define o formato usado na representação para o banco (ex.: `yyyy-mm-dd`)."
+          },
+          {
+            "number": 38,
+            "prompt": "Diferencie validação no cliente e validação no servidor.",
+            "type": "short",
+            "id": "prog3-38",
+            "answer": "A validação no cliente ocorre no navegador e dá retorno rápido; a validação no servidor ocorre no backend e é indispensável, pois a do navegador pode ser contornada."
+          },
+          {
+            "number": 39,
+            "prompt": "Diferencie `TSession::setValue()`, `getValue()` e `delValue()`.",
+            "type": "short",
+            "id": "prog3-39",
+            "answer": "`setValue()` armazena um valor associado a uma chave; `getValue()` recupera esse valor; `delValue()` remove o valor associado à chave."
+          },
+          {
+            "number": 40,
+            "prompt": "Diferencie `getData()` e `setData()` em um formulário.",
+            "type": "short",
+            "id": "prog3-40",
+            "answer": "`getData()` recupera os valores dos campos; `setData()` preenche os campos com os dados fornecidos, por exemplo os recuperados da sessão."
+          }
+        ]
+      },
+      {
+        "id": "disc",
+        "title": "Discursivas",
+        "type": "disc",
+        "range": "41–50",
+        "questions": [
+          {
+            "number": 41,
+            "prompt": "Explique o papel do PHP e do Adianti Framework no sistema, e a vantagem de usar um framework.",
+            "type": "disc",
+            "id": "prog3-41",
+            "answer": "O PHP executa a lógica da aplicação no servidor, constrói formulários, processa dados e controla navegação e persistência. O Adianti Framework fornece componentes e estruturas prontas para as páginas. A vantagem do framework é reutilizar componentes, padronizar o código e reduzir tempo de desenvolvimento e manutenção."
+          },
+          {
+            "number": 42,
+            "prompt": "Explique herança, `extends TPage`, `__construct()` e `parent::__construct()` no projeto.",
+            "type": "disc",
+            "id": "prog3-42",
+            "answer": "Herança permite que uma classe reaproveite atributos e métodos de outra. `class atendimento1 extends TPage` faz `atendimento1` herdar de `TPage`, que representa uma página da aplicação. `__construct()` é o construtor, executado ao instanciar o objeto, e inicializa os componentes da página. `parent::__construct()` executa o construtor da classe pai antes da configuração da página."
+          },
+          {
+            "number": 43,
+            "prompt": "Explique os componentes `TEntry`, `TText`, `TCombo`, `TCheckGroup`, `TMultiSearch`, `TDate` e `TTime`, com exemplos de uso.",
+            "type": "disc",
+            "id": "prog3-43",
+            "answer": "`TEntry`: texto curto em uma linha (nome, telefone, e-mail). `TText`: texto longo em várias linhas (observações). `TCombo`: lista com uma única escolha. `TCheckGroup`: várias caixas de seleção visíveis, com uma ou mais marcadas. `TMultiSearch`: pesquisa e seleção de múltiplos itens. `TDate` e `TTime`: entrada de datas e horários, com formatos configuráveis."
+          },
+          {
+            "number": 44,
+            "prompt": "Explique o `TArrowStep`, o `setCurrentKey()`, o `addFields()` e o `setSize()` na construção das cinco etapas.",
+            "type": "disc",
+            "id": "prog3-44",
+            "answer": "`TArrowStep` mostra visualmente a sequência das cinco etapas e o progresso. `setCurrentKey()` define a etapa atual e a destaca. `addFields()` adiciona e organiza rótulos e campos no formulário, estruturando linhas e colunas. `setSize('100%')` faz o componente ocupar toda a largura disponível no contêiner."
+          },
+          {
+            "number": 45,
+            "prompt": "Explique validação no cliente × servidor, `TRequiredValidator`, `TEmailValidator` e o papel das máscaras.",
+            "type": "disc",
+            "id": "prog3-45",
+            "answer": "A validação no cliente roda no navegador e dá retorno rápido, mas pode ser contornada. A validação no servidor roda no backend e é indispensável. `TRequiredValidator` verifica se um campo obrigatório foi preenchido; `TEmailValidator` verifica o formato do e-mail, mas não confirma a existência da conta. Máscaras como `setMask()` formatam a entrada, mas não garantem sozinhas a validade do dado."
+          },
+          {
+            "number": 46,
+            "prompt": "Explique sessão, `TSession` e os métodos `setValue()`, `getValue()` e `delValue()`. Por que usar sessão no cadastro em cinco etapas?",
+            "type": "disc",
+            "id": "prog3-46",
+            "answer": "Sessão é um mecanismo que mantém informações associadas ao usuário entre requisições. `TSession` preserva temporariamente os dados preenchidos durante a navegação entre as cinco etapas, permitindo recuperar e revisar as informações. `setValue()` armazena, `getValue()` recupera e `delValue()` remove o valor associado a uma chave."
+          },
+          {
+            "number": 47,
+            "prompt": "Explique por que o cadastro foi dividido em cinco etapas e o que é uma interface Wizard.",
+            "type": "disc",
+            "id": "prog3-47",
+            "answer": "O cadastro foi dividido em cinco etapas para organizar as informações em grupos lógicos, facilitar o preenchimento e a revisão e evitar que o usuário lide com todos os campos de uma vez. Uma interface Wizard conduz o usuário por uma sequência de etapas até a conclusão da tarefa, como o cadastro de atendimento."
+          },
+          {
+            "number": 48,
+            "prompt": "Explique usabilidade e por que usar indicador de progresso, agrupar campos e escolher componentes adequados.",
+            "type": "disc",
+            "id": "prog3-48",
+            "answer": "Usabilidade é permitir que o usuário realize tarefas com eficácia, eficiência e satisfação em determinado contexto. O indicador de progresso mostra onde o usuário está e o que falta; agrupar campos relacionados cria organização lógica e ajuda a compreender o contexto; escolher o componente adequado facilita o preenchimento e reduz erros."
+          },
+          {
+            "number": 49,
+            "prompt": "Explique por que padronizar a interface, usar botões com nomes claros e identificar campos obrigatórios.",
+            "type": "disc",
+            "id": "prog3-49",
+            "answer": "Padronizar a interface facilita o aprendizado, torna a navegação previsível e permite reconhecer componentes e funções. Botões “Anterior”, “Próximo” e “Concluir” devem ser claros para que o usuário entenda a ação antes de clicar. Identificar campos obrigatórios informa quais dados são indispensáveis; o asterisco ajuda, mas não substitui a validação no código."
+          },
+          {
+            "number": 50,
+            "prompt": "Explique a importância de conhecer o público-alvo antes de desenvolver a interface.",
+            "type": "disc",
+            "id": "prog3-50",
+            "answer": "Conhecer o público-alvo permite adequar a interface às necessidades, habilidades e dificuldades dos usuários, tornando o sistema mais intuitivo, acessível e eficiente.\n\n---\n\n**Fim do questionário.**"
+          }
+        ]
+      }
+    ]
   }
 };
