@@ -56,11 +56,11 @@ def parse_key_table(section, answer_re):
 
 def parse_key_open(section):
     entries = {}
-    parts = re.split(r'^\*\*(\d+)\.\*\* ', section, flags=re.M)
+    parts = re.split(r'^\*\*(\d+)\.\*\*\s*', section, flags=re.M)
     for i in range(1, len(parts), 2):
         num = int(parts[i])
         body = parts[i+1].strip()
-        body = re.sub(r'\n---+\s*$', '', body).strip()
+        body = re.split(r'\n---+\s*\n', body)[0].strip()
         entries[num] = body
     return entries
 

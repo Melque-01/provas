@@ -774,7 +774,7 @@ const QUIZ_DATA = {
             "prompt": "Por que o programa `copyfile` consegue copiar um arquivo sem conhecer a organização física do disco? Relacione com a abstração do sistema de arquivos.",
             "type": "disc",
             "id": "os-50",
-            "answer": "Porque o programa usa apenas as chamadas lógicas `open`, `read`, `write` e `close`, com descritores de arquivo. Ele não sabe onde os blocos estão no disco, qual é o tamanho do bloco, como o espaço livre é gerenciado ou como o arquivo está alocado. O SO e o sistema de arquivos traduzem essas operações para os blocos físicos. É a abstração do arquivo funcionando: o programa enxerga um fluxo de bytes, não o hardware.\n\n---\n\n**Fim do questionário.**"
+            "answer": "Porque o programa usa apenas as chamadas lógicas `open`, `read`, `write` e `close`, com descritores de arquivo. Ele não sabe onde os blocos estão no disco, qual é o tamanho do bloco, como o espaço livre é gerenciado ou como o arquivo está alocado. O SO e o sistema de arquivos traduzem essas operações para os blocos físicos. É a abstração do arquivo funcionando: o programa enxerga um fluxo de bytes, não o hardware."
           }
         ]
       }
@@ -1555,7 +1555,7 @@ const QUIZ_DATA = {
             "prompt": "Um notebook corporativo está autenticado, mas desatualizado. Como um NAC poderia lidar com esse caso? Em que o antigo NAP da Microsoft se relacionava com essa ideia?",
             "type": "disc",
             "id": "si-50",
-            "answer": "O NAC verifica a conformidade (postura) do dispositivo, não só a identidade. Se o notebook está autenticado, mas desatualizado, o NAC pode colocá-lo em quarentena ou em uma VLAN de remediação, onde ele só alcança o que precisa para se corrigir (como o servidor de atualizações). Depois de corrigido, o dispositivo é reavaliado e liberado. O antigo NAP da Microsoft tinha a mesma ideia: checar a “saúde” do computador (antivírus, firewall, atualizações) e restringir quem não estivesse em conformidade. Foi descontinuado, mas o conceito continua nos NACs atuais.\n\n---\n\n**Fim do questionário.**"
+            "answer": "O NAC verifica a conformidade (postura) do dispositivo, não só a identidade. Se o notebook está autenticado, mas desatualizado, o NAC pode colocá-lo em quarentena ou em uma VLAN de remediação, onde ele só alcança o que precisa para se corrigir (como o servidor de atualizações). Depois de corrigido, o dispositivo é reavaliado e liberado. O antigo NAP da Microsoft tinha a mesma ideia: checar a “saúde” do computador (antivírus, firewall, atualizações) e restringir quem não estivesse em conformidade. Foi descontinuado, mas o conceito continua nos NACs atuais."
           }
         ]
       }
@@ -1576,523 +1576,523 @@ const QUIZ_DATA = {
         "questions": [
           {
             "number": 1,
-            "prompt": "Quais são as duas componentes de todo dado geográfico?",
+            "prompt": "O que faz a consulta `SELECT nome, populacao FROM municipios WHERE uf = 'PA' ORDER BY populacao DESC;`?",
             "options": [
               {
                 "key": "A",
-                "text": "Matricial, com células; e vetorial, com feições."
+                "text": "Lista todos os municípios, ordenados por nome."
               },
               {
                 "key": "B",
-                "text": "Espacial, com coordenadas; e descritiva, com atributos."
+                "text": "Lista municípios do PA, do mais populoso ao menos."
               },
               {
                 "key": "C",
-                "text": "Temporal, com revisita; e espectral, com bandas."
+                "text": "Soma a população de todos os municípios do PA."
               },
               {
                 "key": "D",
-                "text": "Radiométrica, em bits; e espacial, em metros."
+                "text": "Atualiza a população dos municípios do PA."
               }
             ],
             "type": "mc",
             "id": "bd-1",
             "answer": "B",
-            "explanation": "Espacial (onde?) + descritiva (o quê?)."
+            "explanation": "`WHERE` filtra PA; `ORDER BY populacao DESC` ordena."
           },
           {
             "number": 2,
-            "prompt": "Quais são os 5 componentes de um SIG?",
+            "prompt": "Por que a consulta `SELECT m.nome, COUNT(e.id) FROM municipios m LEFT JOIN escolas e ON e.municipio_id = m.id GROUP BY m.nome;` usa `LEFT JOIN`?",
             "options": [
               {
                 "key": "A",
-                "text": "Aquisição, armazenamento, análise, publicação e consumo."
+                "text": "Para apagar municípios que não têm escola."
               },
               {
                 "key": "B",
-                "text": "Consultas, proximidade, overlay, álgebra e redes."
+                "text": "Para somar apenas as escolas com município."
               },
               {
                 "key": "C",
-                "text": "Localização, condição, tendência, padrão e modelagem."
+                "text": "Para ordenar os municípios pelo nome em ordem."
               },
               {
                 "key": "D",
-                "text": "Dados, software, hardware, métodos e pessoas."
+                "text": "Para manter municípios sem escola, com contagem zero."
               }
             ],
             "type": "mc",
             "id": "bd-2",
             "answer": "D",
-            "explanation": "Pessoas é o componente mais importante."
+            "explanation": "`LEFT JOIN` mantém a esquerda, com `COUNT(e.id) = 0`."
           },
           {
             "number": 3,
-            "prompt": "O que é o CGIS de Roger Tomlinson?",
+            "prompt": "Qual cláusula filtra grupos depois de um `GROUP BY`?",
             "options": [
               {
                 "key": "A",
-                "text": "O primeiro SIG, dos anos 1960; Tomlinson é o \"pai do SIG\"."
+                "text": "`HAVING`, porque filtra grupos após a agregação."
               },
               {
                 "key": "B",
-                "text": "O software comercial mais usado nos anos 2000 atualmente."
+                "text": "`WHERE`, porque filtra as linhas antes da agregação."
               },
               {
                 "key": "C",
-                "text": "O método de análise criado por John Snow em 1854."
+                "text": "`ORDER BY`, porque ordena os grupos já calculados."
               },
               {
                 "key": "D",
-                "text": "O padrão aberto usado pelo software QGIS na web."
+                "text": "`LIMIT`, porque corta a quantidade de grupos."
               }
             ],
             "type": "mc",
             "id": "bd-3",
             "answer": "A",
-            "explanation": "Anos 1960; primeiro SIG."
+            "explanation": "`HAVING` filtra grupos; `WHERE` filtra linhas."
           },
           {
             "number": 4,
-            "prompt": "Qual é a unidade básica do modelo matricial (raster)?",
+            "prompt": "O que faz `INSERT INTO municipios (nome, uf) VALUES ('Belém', 'PA');`?",
             "options": [
               {
                 "key": "A",
-                "text": "O ponto, com coordenadas e atributos na tabela."
+                "text": "Atualiza o nome e a UF de um município."
               },
               {
                 "key": "B",
-                "text": "A linha, com vértices e medições topológicas."
+                "text": "Cria a tabela municipios com duas colunas."
               },
               {
                 "key": "C",
-                "text": "A célula (pixel), com um valor por banda."
+                "text": "Insere um município com nome e UF informados."
               },
               {
                 "key": "D",
-                "text": "O polígono, com limites precisos e rica tabela."
+                "text": "Remove o município chamado Belém do banco."
               }
             ],
             "type": "mc",
             "id": "bd-4",
             "answer": "C",
-            "explanation": "Célula com um valor por banda."
+            "explanation": "`INSERT ... VALUES` insere uma linha."
           },
           {
             "number": 5,
-            "prompt": "Qual dado é mais adequado ao modelo vetorial?",
+            "prompt": "Qual é o risco de `UPDATE municipios SET populacao = 270000;` sem `WHERE`?",
             "options": [
               {
                 "key": "A",
-                "text": "Imagens de satélite com várias bandas espectrais."
+                "text": "Atualiza apenas o município de id 270000."
               },
               {
                 "key": "B",
-                "text": "MDE com altitude em cada célula do terreno."
+                "text": "Apaga todos os registros da tabela municipios."
               },
               {
                 "key": "C",
-                "text": "Lotes, ruas e rios, com limites e atributos precisos."
+                "text": "Atualiza todos os registros, pois falta o WHERE."
               },
               {
                 "key": "D",
-                "text": "Superfície contínua com valores célula a célula."
+                "text": "Cria uma nova coluna chamada populacao."
               }
             ],
             "type": "mc",
             "id": "bd-5",
             "answer": "C",
-            "explanation": "Feições discretas e limites precisos."
+            "explanation": "Sem `WHERE`, o `UPDATE` atinge todos os registros."
           },
           {
             "number": 6,
-            "prompt": "Qual datum é o oficial do Brasil desde 2005?",
+            "prompt": "O que faz `DELETE FROM escolas WHERE id = 10;`?",
             "options": [
               {
                 "key": "A",
-                "text": "SIRGAS 2000."
+                "text": "Apaga somente a escola cujo id é 10."
               },
               {
                 "key": "B",
-                "text": "WGS 84."
+                "text": "Apaga todas as escolas da tabela."
               },
               {
                 "key": "C",
-                "text": "SAD 69."
+                "text": "Atualiza o id 10 para outro valor."
               },
               {
                 "key": "D",
-                "text": "Córrego Alegre."
+                "text": "Cria uma nova escola com o id 10."
               }
             ],
             "type": "mc",
             "id": "bd-6",
             "answer": "A",
-            "explanation": "SIRGAS 2000 é o oficial desde 2005."
+            "explanation": "`DELETE ... WHERE id = 10` apaga só aquela linha."
           },
           {
             "number": 7,
-            "prompt": "Quantos fusos tem o UTM e qual é o fator de escala no meridiano central?",
+            "prompt": "Em `CREATE TABLE escolas (id SERIAL PRIMARY KEY, geom GEOMETRY(Point, 4326));`, o que a coluna `geom` define?",
             "options": [
               {
                 "key": "A",
-                "text": "60 fusos de 15°; fator de escala 1,0000."
+                "text": "Polígono com SRID 31982 e índice GiST."
               },
               {
                 "key": "B",
-                "text": "60 fusos de 6°; fator de escala 0,9996."
+                "text": "Ponto com SRID 4326 e tipo restrito pelo banco."
               },
               {
                 "key": "C",
-                "text": "30 fusos de 6°; fator de escala 0,9999."
+                "text": "Texto livre que guarda coordenadas em graus."
               },
               {
                 "key": "D",
-                "text": "120 fusos de 6°; fator de escala 0,9990."
+                "text": "Raster com resolução de 4326 metros."
               }
             ],
             "type": "mc",
             "id": "bd-7",
             "answer": "B",
-            "explanation": "60 fusos de 6°; 0,9996 no meridiano central."
+            "explanation": "`GEOMETRY(Point, 4326)` restringe tipo e SRID."
           },
           {
             "number": 8,
-            "prompt": "Quais EPSG correspondem a SIRGAS 2000 em graus e em UTM 22S?",
+            "prompt": "Para que serve `CREATE INDEX idx_escolas_geom ON escolas USING GIST (geom);`?",
             "options": [
               {
                 "key": "A",
-                "text": "4326 e 3857."
+                "text": "Criar uma chave primária na coluna geom."
               },
               {
                 "key": "B",
-                "text": "4618 e 31983."
+                "text": "Converter a coluna geom para o tipo raster."
               },
               {
                 "key": "C",
-                "text": "4674 e 31984."
+                "text": "Apagar o índice antigo da coluna geom."
               },
               {
                 "key": "D",
-                "text": "4674 e 31982."
+                "text": "Criar índice espacial GiST na coluna geom."
               }
             ],
             "type": "mc",
             "id": "bd-8",
             "answer": "D",
-            "explanation": "4674 (graus) e 31982 (UTM 22S)."
+            "explanation": "`USING GIST (geom)` cria o índice espacial."
           },
           {
             "number": 9,
-            "prompt": "Qual é o papel do EPSG 3857 na prática?",
+            "prompt": "O que faz `INSERT INTO escolas (nome, geom) VALUES ('EM X', ST_SetSRID(ST_MakePoint(-49.9, -6.07), 4326));`?",
             "options": [
               {
                 "key": "A",
-                "text": "Projeção métrica local para medir áreas e distâncias."
+                "text": "Insere escola com polígono em UTM 22S."
               },
               {
                 "key": "B",
-                "text": "Projeção equivalente para medir áreas nacionais inteiras."
+                "text": "Atualiza a geometria de uma escola existente."
               },
               {
                 "key": "C",
-                "text": "Sistema de coordenadas geográficas em graus decimais."
+                "text": "Calcula a distância entre duas escolas."
               },
               {
                 "key": "D",
-                "text": "Projeção web para exibir fundo de mapa online."
+                "text": "Insere escola com ponto em lon/lat e SRID 4326."
               }
             ],
             "type": "mc",
             "id": "bd-9",
             "answer": "D",
-            "explanation": "3857 é o pseudo-Mercator dos mapas web."
+            "explanation": "`ST_MakePoint(lon, lat)` + `ST_SetSRID(..., 4326)`."
           },
           {
             "number": 10,
-            "prompt": "O que `ST_SetSRID` faz em uma geometria?",
+            "prompt": "Qual é a diferença entre `ST_SetSRID(geom, 4674)` e `ST_Transform(geom, 4674)`?",
             "options": [
               {
                 "key": "A",
-                "text": "Recalcula as coordenadas para outro SRC diferente."
+                "text": "SetSRID recalcula; Transform apenas rotula o SRC."
               },
               {
                 "key": "B",
-                "text": "Apenas rotula o SRC, sem mover as coordenadas."
+                "text": "SetSRID rotula; Transform recalcula as coordenadas."
               },
               {
                 "key": "C",
-                "text": "Corrige geometrias inválidas do dado carregado."
+                "text": "Ambos recalculam as coordenadas para o novo SRC."
               },
               {
                 "key": "D",
-                "text": "Converte o WKT para o binário WKB interno."
+                "text": "Ambos apagam a geometria original do banco."
               }
             ],
             "type": "mc",
             "id": "bd-10",
             "answer": "B",
-            "explanation": "`ST_SetSRID` rotula; não move coordenadas."
+            "explanation": "SetSRID rotula; Transform recalcula coordenadas."
           },
           {
             "number": 11,
-            "prompt": "Qual função recalcula coordenadas entre SRCs?",
+            "prompt": "Por que medir área com `ST_Area(ST_Transform(geom, 31982))`?",
             "options": [
               {
                 "key": "A",
-                "text": "`ST_SetSRID(geom, srid)`."
+                "text": "Para converter a área diretamente em hectares."
               },
               {
                 "key": "B",
-                "text": "`ST_MakeValid(geom)`."
+                "text": "Para criar um buffer de 31982 metros."
               },
               {
                 "key": "C",
-                "text": "`ST_Transform(geom, srid)`."
+                "text": "Para medir área em metros, pois 4326 usa graus."
               },
               {
                 "key": "D",
-                "text": "`ST_AsText(geom)`."
+                "text": "Para apagar a geometria original em 4326."
               }
             ],
             "type": "mc",
             "id": "bd-11",
             "answer": "C",
-            "explanation": "`ST_Transform` recalcula as coordenadas."
+            "explanation": "4326 está em graus; 31982 está em metros."
           },
           {
             "number": 12,
-            "prompt": "O que `ST_DWithin(a, b, d)` testa?",
+            "prompt": "Por que preferir `ST_DWithin(a, b, 100)` a `ST_Distance(a, b) < 100`?",
             "options": [
               {
                 "key": "A",
-                "text": "Se a distância entre a e b é menor ou igual a d."
+                "text": "DWithin usa índice; Distance compara sem índice."
               },
               {
                 "key": "B",
-                "text": "Se a contém inteiramente o objeto b."
+                "text": "Distance usa o índice; DWithin calcula a área."
               },
               {
                 "key": "C",
-                "text": "Se a e b se tocam apenas na borda."
+                "text": "Ambos usam o índice e retornam a mesma coisa."
               },
               {
                 "key": "D",
-                "text": "Se a interseção entre a e b gera área."
+                "text": "DWithin só funciona com geometrias em graus."
               }
             ],
             "type": "mc",
             "id": "bd-12",
             "answer": "A",
-            "explanation": "Distância menor ou igual a d."
+            "explanation": "`ST_DWithin` usa o índice; `ST_Distance < d` não."
           },
           {
             "number": 13,
-            "prompt": "O que `ST_Contains(a, b)` afirma sobre b?",
+            "prompt": "O que `ST_Contains(b.geom, e.geom)` testa?",
             "options": [
               {
                 "key": "A",
-                "text": "Que a contém inteiramente o objeto b."
+                "text": "Se o bairro contém a geometria da escola."
               },
               {
                 "key": "B",
-                "text": "Que b está inteiramente dentro de a."
+                "text": "Se a escola contém o bairro inteiro."
               },
               {
                 "key": "C",
-                "text": "Que a e b se tocam apenas na borda."
+                "text": "Se as duas geometrias se tocam na borda."
               },
               {
                 "key": "D",
-                "text": "Que a interseção entre eles é vazia."
+                "text": "Se a distância entre elas é menor que 100."
               }
             ],
             "type": "mc",
             "id": "bd-13",
             "answer": "A",
-            "explanation": "A contém B inteiro (o inverso é `ST_Within`)."
+            "explanation": "`ST_Contains(A, B)` = A contém B inteiro."
           },
           {
             "number": 14,
-            "prompt": "Por que preferir `ST_DWithin(a, b, d)` a `ST_Distance(a, b) < d`?",
+            "prompt": "O que faz `ORDER BY e.geom <-> h.geom LIMIT 1`?",
             "options": [
               {
                 "key": "A",
-                "text": "Porque `ST_Distance` retorna área, não distância."
+                "text": "Ordena pelo nome e pega o primeiro hospital."
               },
               {
                 "key": "B",
-                "text": "Porque `ST_DWithin` usa o índice espacial."
+                "text": "Ordena pela distância e pega o vizinho mais próximo."
               },
               {
                 "key": "C",
-                "text": "Porque `ST_DWithin` ignora o SRC da coluna."
+                "text": "Calcula a área entre a escola e o hospital."
               },
               {
                 "key": "D",
-                "text": "Porque `ST_Distance` só funciona com dados raster."
+                "text": "Cria um buffer de 1 metro ao redor da escola."
               }
             ],
             "type": "mc",
             "id": "bd-14",
             "answer": "B",
-            "explanation": "`ST_DWithin` usa o índice; `ST_Distance < d` não."
+            "explanation": "`<->` é KNN: ordena por distância usando índice."
           },
           {
             "number": 15,
-            "prompt": "O que o índice GiST faz na primeira etapa de uma consulta?",
+            "prompt": "O que faz `SELECT uf, ST_Union(geom) FROM municipios GROUP BY uf;`?",
             "options": [
               {
                 "key": "A",
-                "text": "Executa o teste geométrico exato em todos os objetos."
+                "text": "Separa cada município em uma nova linha."
               },
               {
                 "key": "B",
-                "text": "Ordena os registros por proximidade física no disco."
+                "text": "Calcula a área de cada município por UF."
               },
               {
                 "key": "C",
-                "text": "Recalcula as coordenadas antes de comparar dados."
+                "text": "Cria um índice GiST para cada UF."
               },
               {
                 "key": "D",
-                "text": "Compara os retângulos envolventes e descarta quase tudo."
+                "text": "Dissolve os municípios de cada UF em uma geometria."
               }
             ],
             "type": "mc",
             "id": "bd-15",
             "answer": "D",
-            "explanation": "Filtro barato por retângulos envolventes."
+            "explanation": "`ST_Union` como agregação dissolve por grupo."
           },
           {
             "number": 16,
-            "prompt": "O que a segunda etapa do índice espacial faz?",
+            "prompt": "O que `ST_Intersection(u.geom, m.geom)` produz quando usado com `ST_Intersects`?",
             "options": [
               {
                 "key": "A",
-                "text": "Compara os retângulos envolventes de cada linha."
+                "text": "A união de todos os municípios do estado."
               },
               {
                 "key": "B",
-                "text": "Recria o índice do zero após `VACUUM ANALYZE`."
+                "text": "A distância entre o uso do solo e a cidade."
               },
               {
                 "key": "C",
-                "text": "Roda o teste geométrico exato nos poucos candidatos."
+                "text": "A parte do uso do solo dentro do município."
               },
               {
                 "key": "D",
-                "text": "Converte as geometrias para o tipo `GEOGRAPHY`."
+                "text": "O centroide de cada município analisado."
               }
             ],
             "type": "mc",
             "id": "bd-16",
             "answer": "C",
-            "explanation": "Refinamento: teste exato nos candidatos."
+            "explanation": "`ST_Intersection` recorta a parte que se sobrepõe."
           },
           {
             "number": 17,
-            "prompt": "Quando o BRIN é melhor que o GiST?",
+            "prompt": "Para que servem `ST_AsText(geom)`, `ST_X(geom)` e `ST_Y(geom)`?",
             "options": [
               {
                 "key": "A",
-                "text": "Em tabelas pequenas, dinâmicas e sem ordem espacial."
+                "text": "Criar pontos e definir o SRID da geometria."
               },
               {
                 "key": "B",
-                "text": "Em consultas frequentes de vizinho mais próximo."
+                "text": "Calcular área, distância e perímetro do dado."
               },
               {
                 "key": "C",
-                "text": "Em tabelas gigantescas, estáticas e ordenadas no disco."
+                "text": "Ler a geometria em texto e obter longitude/latitude."
               },
               {
                 "key": "D",
-                "text": "Em dados dinâmicos com escritas intensas por dia."
+                "text": "Criar índices espaciais e otimizar consultas."
               }
             ],
             "type": "mc",
             "id": "bd-17",
             "answer": "C",
-            "explanation": "BRIN: dados enormes, estáticos e ordenados."
+            "explanation": "`ST_AsText` lê WKT; `ST_X`/`ST_Y` leem lon/lat."
           },
           {
             "number": 18,
-            "prompt": "O que a geração \"Corporativo\" do SIG introduz?",
+            "prompt": "O que `CREATE EXTENSION postgis;` faz?",
             "options": [
               {
                 "key": "A",
-                "text": "Análises locais apenas em desktops individuais."
+                "text": "Cria uma tabela chamada postgis com geometrias."
               },
               {
                 "key": "B",
-                "text": "Um banco central multiusuário, fonte da verdade."
+                "text": "Ativa os tipos e funções espaciais no banco atual."
               },
               {
                 "key": "C",
-                "text": "Serviços web com WMS, WFS e tiles."
+                "text": "Instala o PostgreSQL no servidor da aplicação."
               },
               {
                 "key": "D",
-                "text": "Catálogo massivo em nuvem com APIs."
+                "text": "Cria automaticamente um índice GiST global."
               }
             ],
             "type": "mc",
             "id": "bd-18",
             "answer": "B",
-            "explanation": "Banco central multiusuário, fonte da verdade."
+            "explanation": "A extensão adiciona tipos e funções espaciais."
           },
           {
             "number": 19,
-            "prompt": "Qual resolução mede o tamanho do pixel no terreno?",
+            "prompt": "Por que um JOIN pode dar erro de \"mixed SRID\"?",
             "options": [
               {
                 "key": "A",
-                "text": "A resolução espacial."
+                "text": "As geometrias estão em SRCs diferentes sem conversão."
               },
               {
                 "key": "B",
-                "text": "A resolução espectral."
+                "text": "As tabelas não possuem chave primária definida."
               },
               {
                 "key": "C",
-                "text": "A resolução temporal."
+                "text": "O índice GiST foi criado com a coluna errada."
               },
               {
                 "key": "D",
-                "text": "A resolução radiométrica."
+                "text": "O banco está sem a extensão postgis instalada."
               }
             ],
             "type": "mc",
             "id": "bd-19",
             "answer": "A",
-            "explanation": "Espacial = tamanho do pixel no terreno."
+            "explanation": "SRCs diferentes exigem `ST_Transform` antes do JOIN."
           },
           {
             "number": 20,
-            "prompt": "Qual fórmula define o NDVI?",
+            "prompt": "O que significam os códigos EPSG 31982 e 4326?",
             "options": [
               {
                 "key": "A",
-                "text": "`(Verde − NIR) / (Verde + NIR)`."
+                "text": "31982 é graus; 4326 é UTM 22S em metros."
               },
               {
                 "key": "B",
-                "text": "`(NIR − Vermelho) / (NIR + Vermelho + L)`."
+                "text": "Ambos são geográficos e usam latitude/longitude."
               },
               {
                 "key": "C",
-                "text": "`(NIR + Vermelho) / (NIR − Vermelho)`."
+                "text": "Ambos são projetados e usam metros lineares."
               },
               {
                 "key": "D",
-                "text": "`(NIR − Vermelho) / (NIR + Vermelho)`."
+                "text": "31982 é UTM 22S em metros; 4326 é graus."
               }
             ],
             "type": "mc",
             "id": "bd-20",
             "answer": "D",
-            "explanation": "NDVI = (NIR − Vermelho) / (NIR + Vermelho)."
+            "explanation": "31982 = UTM 22S (metros); 4326 = WGS84 (graus)."
           }
         ]
       },
@@ -2104,19 +2104,19 @@ const QUIZ_DATA = {
         "questions": [
           {
             "number": 21,
-            "prompt": "A localização e a condição são duas das cinco perguntas que um SIG responde.",
+            "prompt": "`GEOGRAPHY` retorna as medidas em graus, mesmo com coordenadas em graus.",
             "type": "tf",
             "id": "bd-21",
-            "answer": true,
-            "explanation": "Localização, condição, tendência, padrão e modelagem."
+            "answer": false,
+            "explanation": "`GEOGRAPHY` retorna metros, mesmo com coordenadas em graus."
           },
           {
             "number": 22,
-            "prompt": "No WKT, o `POINT(-49.90 -6.07)` traz primeiro a latitude e depois a longitude.",
+            "prompt": "No WKT, o `POINT(-49.90 -6.07)` traz primeiro a longitude e depois a latitude.",
             "type": "tf",
             "id": "bd-22",
-            "answer": false,
-            "explanation": "Vem primeiro a longitude (X), depois a latitude (Y)."
+            "answer": true,
+            "explanation": "Primeiro longitude (X), depois latitude (Y)."
           },
           {
             "number": 23,
@@ -2128,59 +2128,59 @@ const QUIZ_DATA = {
           },
           {
             "number": 24,
-            "prompt": "`GEOGRAPHY` retorna as medidas em graus, mesmo com coordenadas em graus.",
-            "type": "tf",
-            "id": "bd-24",
-            "answer": false,
-            "explanation": "`GEOGRAPHY` retorna metros, mesmo com coordenadas em graus."
-          },
-          {
-            "number": 25,
             "prompt": "`GEOMETRY` é mais rápido e tem mais funções que `GEOGRAPHY`.",
             "type": "tf",
-            "id": "bd-25",
+            "id": "bd-24",
             "answer": true,
             "explanation": "`GEOMETRY` é mais rápido e tem mais funções."
           },
           {
-            "number": 26,
+            "number": 25,
             "prompt": "O banco relacional evita redundância com normalização e chaves.",
             "type": "tf",
-            "id": "bd-26",
+            "id": "bd-25",
             "answer": true,
             "explanation": "Normalização + chaves evitam repetição."
           },
           {
-            "number": 27,
+            "number": 26,
             "prompt": "`UPDATE` e `DELETE` podem ser executados sem `WHERE`, sem risco.",
             "type": "tf",
-            "id": "bd-27",
+            "id": "bd-26",
             "answer": false,
             "explanation": "`UPDATE` e `DELETE` exigem `WHERE` cuidadoso."
           },
           {
-            "number": 28,
+            "number": 27,
             "prompt": "O `LEFT JOIN` descarta as linhas da esquerda sem correspondência.",
             "type": "tf",
-            "id": "bd-28",
+            "id": "bd-27",
             "answer": false,
             "explanation": "`LEFT JOIN` mantém as linhas da esquerda (contagem zero)."
           },
           {
-            "number": 29,
+            "number": 28,
             "prompt": "Os índices B-tree são os usados para colunas espaciais.",
             "type": "tf",
-            "id": "bd-29",
+            "id": "bd-28",
             "answer": false,
             "explanation": "Colunas espaciais usam índice GiST."
           },
           {
-            "number": 30,
+            "number": 29,
             "prompt": "O comando `\\dt` do psql lista as tabelas do banco conectado.",
+            "type": "tf",
+            "id": "bd-29",
+            "answer": true,
+            "explanation": "`\\dt` lista tabelas; `\\d` descreve."
+          },
+          {
+            "number": 30,
+            "prompt": "`ST_DWithin` consegue usar o índice espacial; `ST_Distance(a,b) < d` não.",
             "type": "tf",
             "id": "bd-30",
             "answer": true,
-            "explanation": "`\\dt` lista tabelas; `\\d` descreve."
+            "explanation": "`ST_DWithin` usa o índice; a comparação com `ST_Distance` não."
           }
         ]
       },
@@ -2192,73 +2192,73 @@ const QUIZ_DATA = {
         "questions": [
           {
             "number": 31,
-            "prompt": "Cite os 5 componentes de um SIG e o mais importante deles.",
+            "prompt": "Escreva uma consulta que liste `nome` e `populacao` dos municípios de `uf = 'PA'`, do mais populoso para o menos.",
             "type": "short",
             "id": "bd-31",
-            "answer": "Dados, software, hardware, métodos e pessoas; o componente mais importante são as pessoas."
+            "answer": "```sql\nSELECT nome, populacao\nFROM municipios\nWHERE uf = 'PA'\nORDER BY populacao DESC;\n```"
           },
           {
             "number": 32,
-            "prompt": "Diferencie modelo vetorial e modelo matricial (raster).",
+            "prompt": "Escreva uma consulta que conte as escolas por município, incluindo municípios sem escola (contagem zero).",
             "type": "short",
             "id": "bd-32",
-            "answer": "Vetorial: unidade ponto, linha ou polígono; melhor para feições discretas e limites precisos; atributos ricos em tabela vinculada; precisão vem da escala de digitalização. Matricial: unidade célula (pixel); melhor para fenômenos contínuos e superfícies; um valor por célula (por banda); precisão vem da resolução da célula."
+            "answer": "```sql\nSELECT m.nome, COUNT(e.id) AS qtd_escolas\nFROM municipios m\nLEFT JOIN escolas e ON e.municipio_id = m.id\nGROUP BY m.nome\nORDER BY qtd_escolas DESC;\n```"
           },
           {
             "number": 33,
-            "prompt": "O que é topologia e por que ela é importante?",
+            "prompt": "Escreva uma consulta que liste os bairros com mais de 5 escolas.",
             "type": "short",
             "id": "bd-33",
-            "answer": "Topologia é conectividade, adjacência e continência; evita sobreposições e vazios (*slivers*), garantindo a qualidade das relações entre feições."
+            "answer": "```sql\nSELECT b.nome, COUNT(e.id) AS qtd\nFROM bairros b\nJOIN escolas e ON ST_Contains(b.geom, e.geom)\nGROUP BY b.nome\nHAVING COUNT(e.id) > 5\nORDER BY qtd DESC;\n```"
           },
           {
             "number": 34,
-            "prompt": "Cite as 3 regras sobre códigos EPSG.",
+            "prompt": "Escreva o `INSERT` do município 'Canaã dos Carajás', UF 'PA', população 38000.",
             "type": "short",
             "id": "bd-34",
-            "answer": "(1) Todo dado precisa de SRC definido e correto; (2) para cruzar camadas, use o mesmo SRC (se diferir, reprojete com `ST_Transform`); (3) para medir, use sistema projetado em metros (área/distância em graus não tem sentido físico)."
+            "answer": "```sql\nINSERT INTO municipios (nome, uf, populacao)\nVALUES ('Canaã dos Carajás', 'PA', 38000);\n```"
           },
           {
             "number": 35,
-            "prompt": "Diferencie `ST_SetSRID` de `ST_Transform`, com quando usar cada uma.",
+            "prompt": "Escreva o `UPDATE` que muda a população do município de `id = 1` para 270000.",
             "type": "short",
             "id": "bd-35",
-            "answer": "`ST_SetSRID(geom, srid)` apenas rotula, sem mover coordenadas; usar quando o dado veio sem SRC (`ST_SRID = 0`) mas você sabe qual é. `ST_Transform(geom, srid)` recalcula as coordenadas de um SRC para outro; usar para reprojetar, por exemplo para UTM antes de medir."
+            "answer": "```sql\nUPDATE municipios\nSET populacao = 270000\nWHERE id = 1;\n```"
           },
           {
             "number": 36,
-            "prompt": "Cite os grupos de funções `ST_*` e um exemplo de cada.",
+            "prompt": "Escreva o `DELETE` da escola de `id = 10`.",
             "type": "short",
             "id": "bd-36",
-            "answer": "Medir (`ST_Area`, `ST_Length`, `ST_Distance`); relacionar/predicados (`ST_Intersects`, `ST_Contains`, `ST_Within`, `ST_Touches`, `ST_DWithin`); processar (`ST_Buffer`, `ST_Intersection`, `ST_Union`, `ST_Difference`, `ST_Centroid`); construir (`ST_MakePoint`, `ST_GeomFromText`, `ST_SetSRID`); exportar (`ST_AsText`, `ST_AsGeoJSON`, `ST_X`, `ST_Y`); reprojetar (`ST_Transform`); validar (`ST_IsValid`, `ST_IsValidReason`, `ST_MakeValid`)."
+            "answer": "```sql\nDELETE FROM escolas WHERE id = 10;\n```"
           },
           {
             "number": 37,
-            "prompt": "Diferencie índice GiST e índice BRIN.",
+            "prompt": "Escreva o `CREATE TABLE` da tabela `postos` (id, nome, geom ponto em EPSG 4674) e o índice espacial GiST.",
             "type": "short",
             "id": "bd-37",
-            "answer": "GiST: filtro de alta precisão por linha, índice grande, construção cara, ótimo em escritas frequentes, suporta vizinho mais próximo (`<->`); uso geral. BRIN: filtro aproximado por bloco, índice minúsculo, custo muito baixo, aceitável em escritas, exige ordem espacial no disco; ideal para bilhões de pontos estáticos e ordenados."
+            "answer": "```sql\nCREATE TABLE postos (\n  id SERIAL PRIMARY KEY,\n  nome VARCHAR(100) NOT NULL,\n  geom GEOMETRY(Point, 4674)\n);\n\nCREATE INDEX idx_postos_geom ON postos USING GIST (geom);\n```"
           },
           {
             "number": 38,
-            "prompt": "Como criar e popular uma tabela espacial a partir de um CSV com lon/lat?",
+            "prompt": "Escreva o `INSERT` do 'Posto Centro' em longitude -49.90 e latitude -6.07, SRID 4674.",
             "type": "short",
             "id": "bd-38",
-            "answer": "Criar a tabela com colunas `lon`, `lat` e `geom GEOMETRY(Point,4326)`; carregar com `\\copy ... FROM 'arquivo.csv' CSV HEADER`; preencher com `UPDATE ... SET geom = ST_SetSRID(ST_MakePoint(lon, lat), 4326)`; criar índice `USING GIST (geom)`; rodar `VACUUM ANALYZE`."
+            "answer": "```sql\nINSERT INTO postos (nome, geom)\nVALUES ('Posto Centro',\n  ST_SetSRID(ST_MakePoint(-49.90, -6.07), 4674));\n```"
           },
           {
             "number": 39,
-            "prompt": "O que são as 4 resoluções de uma imagem de satélite?",
+            "prompt": "Escreva uma consulta que calcule a distância em metros entre o posto de `id = 1` (EPSG 4674) e a escola de `id = 1` (EPSG 4326).",
             "type": "short",
             "id": "bd-39",
-            "answer": "Espacial (tamanho do pixel no terreno), espectral (número e largura das bandas), temporal (frequência de revisita) e radiométrica (níveis de brilho, em bits)."
+            "answer": "```sql\nSELECT ST_Distance(\n  p.geom::geography,\n  ST_Transform(e.geom, 4674)::geography\n) AS dist_m\nFROM postos p, escolas e\nWHERE p.id = 1 AND e.id = 1;\n```"
           },
           {
             "number": 40,
-            "prompt": "Cite 5 erros clássicos em SQL/PostGIS.",
+            "prompt": "Escreva uma consulta que calcule a área de cada bairro em hectares, sem erro de unidade.",
             "type": "short",
             "id": "bd-40",
-            "answer": "Medir em graus (4326 sem reprojetar); misturar SRIDs no mesmo JOIN; confundir `ST_SetSRID` com `ST_Transform`; inverter lon/lat no `ST_MakePoint`; usar `ST_Distance < d` em vez de `ST_DWithin`; usar INNER JOIN onde precisava de LEFT JOIN; UPDATE/DELETE sem WHERE; esquecer GROUP BY; esquecer índice GiST e VACUUM ANALYZE; esquecer `CREATE EXTENSION postgis`."
+            "answer": "```sql\nSELECT nome,\n  ST_Area(ST_Transform(geom, 31982)) / 10000.0 AS area_ha\nFROM bairros;\n```"
           }
         ]
       },
@@ -2270,73 +2270,73 @@ const QUIZ_DATA = {
         "questions": [
           {
             "number": 41,
-            "prompt": "Explique geoprocessamento, SIG e cartografia, e as duas componentes do dado geográfico.",
+            "prompt": "Explique a diferença entre `WHERE` e `HAVING`, com um exemplo de consulta para cada.",
             "type": "disc",
             "id": "bd-41",
-            "answer": "Geoprocessamento é o conjunto de conceitos, técnicas e ferramentas para coletar, armazenar, processar, analisar e representar dados associados a uma posição na Terra. O SIG (GIS) é o sistema que operacionaliza isso (QGIS, ArcGIS, PostGIS). Cartografia é a ciência/arte de representar a Terra em mapas. Todo dado geográfico tem duas componentes: espacial (onde? coordenadas e geometria) e descritiva (o quê? atributos)."
+            "answer": "`WHERE` filtra linhas antes do agrupamento; `HAVING` filtra grupos depois do `GROUP BY`. Exemplo com `WHERE`: `SELECT * FROM escolas WHERE municipio_id = 1;`. Exemplo com `HAVING`: `SELECT municipio_id, COUNT(*) FROM escolas GROUP BY municipio_id HAVING COUNT(*) > 5;`."
           },
           {
             "number": 42,
-            "prompt": "Compare vetorial × raster em unidade, uso, atributos e precisão, com exemplos.",
+            "prompt": "Explique `INNER JOIN` e `LEFT JOIN` na contagem de escolas por município, incluindo municípios com zero.",
             "type": "disc",
             "id": "bd-42",
-            "answer": "Vetorial: unidade básica ponto, linha ou polígono; melhor para feições discretas e limites precisos (lotes, ruas, rios); atributos ricos em tabela vinculada; precisão vem da escala de digitalização. Matricial: unidade básica célula (pixel); melhor para fenômenos contínuos e superfícies (imagens de satélite, MDE); um valor por célula, por banda; precisão vem da resolução da célula."
+            "answer": "`INNER JOIN` só mantém municípios que têm pelo menos uma escola; `LEFT JOIN` mantém todos os municípios da esquerda e usa `COUNT(e.id)` para dar zero aos que não têm escola. Exemplo: `SELECT m.nome, COUNT(e.id) FROM municipios m LEFT JOIN escolas e ON e.municipio_id = m.id GROUP BY m.nome;`."
           },
           {
             "number": 43,
-            "prompt": "Explique datum, coordenadas geográficas e UTM (fusos, falsos Leste/Norte, Brasil).",
+            "prompt": "Explique `ST_SetSRID` e `ST_Transform`, com um exemplo de quando usar cada um.",
             "type": "disc",
             "id": "bd-43",
-            "answer": "Datum define o elipsoide e a posição do sistema de referência: SIRGAS 2000 é o oficial no Brasil desde 2005; WGS84 (GPS e web) equivale na prática, com diferença menor que 1 m; SAD69 e Córrego Alegre são antigos, com diferenças de dezenas de metros. Coordenadas geográficas são latitude e longitude em graus; no Brasil, em geral ambas negativas; servem para localizar, não para medir. UTM tem 60 fusos de 6°, é conforme e em metros; falso Leste 500.000 m; falso Norte 10.000.000 m no Hemisfério Sul; no Brasil, fusos 18 a 25 (22, 23 e 24 cobrem a maior parte); fator de escala 0,9996 no meridiano central."
+            "answer": "`ST_SetSRID(geom, srid)` apenas rotula o SRC, sem mover coordenadas; use quando o dado veio sem SRC (`ST_SRID = 0`) e você sabe qual é. `ST_Transform(geom, srid)` recalcula as coordenadas de um SRC para outro; use para reprojetar antes de medir. Exemplo: `ST_Transform(geom, 31982)` para medir em metros."
           },
           {
             "number": 44,
-            "prompt": "Explique o ciclo de índice espacial (filtro + refinamento) e GiST × BRIN. Inclua a dica de `ST_DWithin`.",
+            "prompt": "Por que medir área ou distância em geometria 4326 dá resultado em graus? Como corrigir?",
             "type": "disc",
             "id": "bd-44",
-            "answer": "O índice funciona em duas etapas: (1) filtro, comparando os retângulos envolventes (bounding box) e descartando quase tudo de forma barata; (2) refinamento, rodando o teste geométrico exato só nos poucos candidatos. Princípio: filtrar barato, processar caro. GiST tem filtro de alta precisão por linha, índice grande, construção cara, funciona bem com escritas e suporta KNN (`<->`); é o uso geral. BRIN é aproximado por bloco, índice minúsculo e de custo muito baixo, exige ordem espacial no disco e serve para bilhões de pontos estáticos e ordenados. Para distância até d, use `ST_DWithin(a, b, d)`, que usa o índice, em vez de `ST_Distance(a, b) < d`."
+            "answer": "Em 4326 as coordenadas estão em graus; `ST_Area` e `ST_Distance` retornam graus (ou graus quadrados), o que não tem sentido físico. Corrija reprojetando para um SRC métrico, como 31982/31983/31984, ou usando `::geography` para distância em metros. Exemplo: `ST_Area(ST_Transform(geom, 31982))`."
           },
           {
             "number": 45,
-            "prompt": "Explique os 9 casos de análise espacial em SQL, com a função principal de cada um.",
+            "prompt": "Explique `ST_DWithin` e `ST_Distance`, e por que o primeiro usa o índice.",
             "type": "disc",
             "id": "bd-45",
-            "answer": "(1) Contagem por região: `LEFT JOIN ... ON ST_Contains(...) GROUP BY`, mantendo contagem zero; (2) vizinho mais próximo: `ORDER BY geom <-> geom LIMIT 1` com `CROSS JOIN LATERAL`, KNN pelo índice; (3) faixa de influência: `ST_DWithin` com geometrias em metros; (4) área de conflito: `ST_Intersects` + `ST_Intersection` + `ST_Area`; (5) dissolução: `ST_Union` como agregação com `GROUP BY`; (6) recorte por limite: `ST_Intersection` com `ST_Intersects`; (7) ponto em polígono: `ST_Contains` com `ST_MakePoint`; (8) densidade: contagem dividida pela área em km²; (9) multicritério: CTE com buffer dos rios e `ST_Difference` com o município."
+            "answer": "`ST_DWithin(a, b, d)` testa se a distância é menor ou igual a `d` e consegue usar o índice espacial. `ST_Distance(a, b) < d` calcula a distância de cada par e não usa o índice. Por isso, para busca por proximidade, prefira `ST_DWithin`; para exibir a distância exata, use `ST_Distance`."
           },
           {
             "number": 46,
-            "prompt": "Explique o projeto integrador: a pergunta e as 5 etapas do dado à decisão.",
+            "prompt": "Explique `ST_Contains`, `ST_Within`, `ST_Intersects` e `ST_Touches`, com exemplos.",
             "type": "disc",
             "id": "bd-46",
-            "answer": "Pergunta: quais áreas urbanas têm população significativa e estão a mais de 1 km de qualquer unidade básica de saúde? Etapas: aquisição (IBGE, Censo, CSV de GNSS, Sentinel-2); carga (`ogr2ogr`, `\\copy` + `ST_MakePoint`, índice GiST, `VACUUM ANALYZE`); validação (`ST_MakeValid`, vínculo da população por JOIN de atributo); análise (buffer de 1 km, diferença, interseção, NDVI); publicação (QGIS, GeoServer, lista priorizada)."
+            "answer": "`ST_Contains(A, B)`: A contém B inteiro. `ST_Within(A, B)`: A está dentro de B (inverso). `ST_Intersects`: tocam ou se sobrepõem de qualquer forma. `ST_Touches`: só se tocam na borda, sem sobreposição. Exemplos: ponto dentro do bairro (`ST_Contains(b.geom, p.geom)`), escola dentro do município (`ST_Within(e.geom, m.geom)`), lotes que cruzam o rio (`ST_Intersects`)."
           },
           {
             "number": 47,
-            "prompt": "Explique as 4 gerações do SIG corporativo e a arquitetura em camadas.",
+            "prompt": "Explique a consulta de vizinho mais próximo com `ORDER BY geom <-> geom LIMIT 1` e `LATERAL`.",
             "type": "disc",
             "id": "bd-47",
-            "answer": "Quatro gerações: Desktop; Corporativo (banco central multiusuário, fonte da verdade); Web e serviços (WMS, WFS, APIs); Nuvem. Arquitetura em camadas: Aquisição (GNSS, drones, satélite, GDAL/OGR); Armazenamento e análise (PostGIS no centro, pgRouting); Publicação (GeoServer, MapServer: WMS, WFS, tiles); Consumo (QGIS, Leaflet, OpenLayers)."
+            "answer": "`ORDER BY e.geom <-> h.geom LIMIT 1` ordena os hospitais pela distância à escola usando o operador KNN e pega o mais próximo. O `CROSS JOIN LATERAL` repete essa busca para cada escola, permitindo retornar o vizinho mais próximo de cada uma. Exemplo: `SELECT e.nome, h.nome FROM escolas e CROSS JOIN LATERAL (SELECT h.* FROM hospitais h ORDER BY e.geom <-> h.geom LIMIT 1) h;`."
           },
           {
             "number": 48,
-            "prompt": "Explique o ACID e por que usar banco relacional em vez de planilha.",
+            "prompt": "Explique as duas etapas do índice espacial e compare GiST com BRIN.",
             "type": "disc",
             "id": "bd-48",
-            "answer": "O banco relacional resolve redundância, concorrência, integridade, segurança/permissões e escala; tabelas são ligadas por chaves primárias e estrangeiras, e a normalização evita repetição. ACID: Atomicidade (tudo ou nada), Consistência (regras sempre respeitadas), Isolamento (transações não se atropelam) e Durabilidade (o confirmado é permanente)."
+            "answer": "O índice espacial funciona em duas etapas: (1) filtro pelos retângulos envolventes (bounding boxes), descartando quase tudo de forma barata; (2) refinamento com o teste geométrico exato nos poucos candidatos. GiST tem alta precisão por linha, índice grande, construção cara e bom desempenho em escritas; é o uso geral e suporta KNN. BRIN é aproximado por bloco, minúsculo e barato, mas exige ordem espacial no disco; serve para tabelas gigantescas, estáticas e ordenadas."
           },
           {
             "number": 49,
-            "prompt": "Explique os recursos avançados de administração: views, índices, roles, backup, manutenção e psql.",
+            "prompt": "Explique `ST_Union`, `ST_Intersection` e `ST_Difference`, com um caso de uso para cada.",
             "type": "disc",
             "id": "bd-49",
-            "answer": "Views são consultas salvas; as materializadas guardam o resultado. Índices: B-tree e, no espacial, GiST; `EXPLAIN` mostra se são usados. Funções e triggers em SQL e PL/pgSQL; tipos especiais como JSONB e arranjos; MVCC para concorrência. Roles: `GRANT` e `REVOKE` pelo princípio do menor privilégio; autenticação com regras no `pg_hba.conf`; backup com `pg_dump`/`pg_restore` e PITR para casos críticos. Manutenção: `VACUUM`, `ANALYZE`, `postgresql.conf`, `pg_stat_statements`. No psql: `\\l` lista bancos, `\\c` conecta, `\\dt` lista tabelas, `\\d` descreve, `\\q` sai; porta 5432; hierarquia cluster → banco → schema → tabela."
+            "answer": "`ST_Union` junta geometrias (dissolver municípios por UF: `SELECT uf, ST_Union(geom) FROM municipios GROUP BY uf;`). `ST_Intersection` retorna a parte comum (recortar uso do solo pelo município). `ST_Difference` retorna o que está em A e não está em B (município menos buffer dos rios). Sempre use geometrias no mesmo SRC e, para medir, em SRC métrico."
           },
           {
             "number": 50,
-            "prompt": "Explique NDVI, NDWI e SAVI, e como calcular o NDVI médio por talhão em SQL.",
+            "prompt": "Mostre o processo completo para criar uma tabela espacial, inserir um ponto, criar o índice GiST e atualizar as estatísticas.",
             "type": "disc",
             "id": "bd-50",
-            "answer": "NDVI = (NIR − Vermelho) / (NIR + Vermelho): mede vegetação, vai de −1 a +1, e acima de 0,6 indica vegetação densa. NDWI = (Verde − NIR) / (Verde + NIR): corpos d'água, reservatórios e enchentes. SAVI = (NIR − Vermelho) / (NIR + Vermelho + L) × (1 + L): solo exposto, com L = 0,5 como o mais usado. Para o NDVI médio por talhão (estatística zonal): `SELECT t.id, (ST_SummaryStats(ST_Clip(r.rast, t.geom))).mean AS ndvi_medio FROM talhoes t JOIN ndvi_raster r ON ST_Intersects(r.rast, t.geom);`\n\n---\n\n**Fim do questionário.**"
+            "answer": "Processo: `CREATE EXTENSION postgis;`; criar a tabela com `geom GEOMETRY(Point, 4674)`; inserir com `ST_SetSRID(ST_MakePoint(lon, lat), 4674)`; criar índice `CREATE INDEX ... ON postos USING GIST (geom);`; rodar `VACUUM ANALYZE postos;`; conferir com `EXPLAIN ANALYZE` se a consulta usa `Index Scan`."
           }
         ]
       }
@@ -3117,7 +3117,7 @@ const QUIZ_DATA = {
             "prompt": "Explique a importância de conhecer o público-alvo antes de desenvolver a interface.",
             "type": "disc",
             "id": "prog3-50",
-            "answer": "Conhecer o público-alvo permite adequar a interface às necessidades, habilidades e dificuldades dos usuários, tornando o sistema mais intuitivo, acessível e eficiente.\n\n---\n\n**Fim do questionário.**"
+            "answer": "Conhecer o público-alvo permite adequar a interface às necessidades, habilidades e dificuldades dos usuários, tornando o sistema mais intuitivo, acessível e eficiente."
           }
         ]
       }

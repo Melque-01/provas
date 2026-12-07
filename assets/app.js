@@ -608,13 +608,32 @@ function renderFeedback(question, answer) {
   `;
 }
 
+function renderAnswerContent(text) {
+  const parts = [];
+  const pattern = /```(?:sql)?\s*\n([\s\S]*?)```/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    const before = text.slice(lastIndex, match.index).trim();
+    if (before) parts.push(`<p class="criteria-text">${formatInline(before)}</p>`);
+    parts.push(`<pre class="study-code criteria-code"><code>${escapeHtml(match[1].trim())}</code></pre>`);
+    lastIndex = pattern.lastIndex;
+  }
+
+  const tail = text.slice(lastIndex).trim();
+  if (tail) parts.push(`<p class="criteria-text">${formatInline(tail)}</p>`);
+
+  return parts.join('');
+}
+
 function renderCriteria(question, answer) {
   const grade = answer && answer.grade ? answer.grade : null;
 
   return `
     <div class="criteria" tabindex="-1">
       <p class="criteria-label">Critérios de correção</p>
-      <p class="criteria-text">${formatInline(question.answer)}</p>
+      ${renderAnswerContent(question.answer)}
       <div class="self-grade" role="group" aria-label="Autoavaliação da questão ${question.number}">
         ${Object.entries(GRADE_LABELS)
           .map(([value, label]) => `
@@ -691,7 +710,7 @@ function renderKey(subject) {
             <span class="key-item-num">${padNumber(question.number)}</span>
             <p class="key-item-prompt">${formatInline(question.prompt)}</p>
           </div>
-          <p class="key-item-answer">${formatInline(question.answer)}</p>
+          <div class="key-item-answer">${renderAnswerContent(question.answer)}</div>
         </article>
       `;
     })

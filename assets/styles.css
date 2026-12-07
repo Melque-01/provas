@@ -1260,6 +1260,22 @@ h3 {
   white-space: pre-line;
 }
 
+.criteria-text + .criteria-text {
+  margin-top: 8px;
+}
+
+.criteria-code {
+  margin: 8px 0 10px;
+}
+
+.key-item-answer .criteria-text {
+  margin-top: 5px;
+}
+
+.key-item-answer .criteria-code {
+  margin: 8px 0;
+}
+
 .self-grade {
   display: flex;
   flex-wrap: wrap;
