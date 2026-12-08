@@ -24,7 +24,7 @@ const GRADE_LABELS = {
 };
 
 const state = {
-  active: 'os',
+  active: 'bd',
   mode: 'quiz',
   theme: 'light',
   answers: {},
@@ -93,6 +93,7 @@ let toastTimer = null;
 let saveTimer = null;
 let printDetailsState = [];
 let printSavedTheme = null;
+const desktopQuery = window.matchMedia('(min-width: 761px)');
 
 /* Storage */
 
@@ -240,6 +241,10 @@ function getSectionAnsweredCount(section) {
 
 /* Rendering */
 
+function syncAnswerSheetOpen() {
+  els.answerSheetPanel.open = desktopQuery.matches;
+}
+
 function renderSubjectTabs() {
   els.subjectTabs.innerHTML = Object.values(QUIZ_DATA)
     .map((subject, index) => {
@@ -252,6 +257,26 @@ function renderSubjectTabs() {
       `;
     })
     .join('');
+
+  requestAnimationFrame(centerActiveSubjectTab);
+}
+
+function centerActiveSubjectTab() {
+  const active = els.subjectTabs.querySelector('.subject-tab.is-active');
+  if (!active) return;
+
+  if (els.subjectTabs.scrollWidth <= els.subjectTabs.clientWidth) {
+    els.subjectTabs.scrollLeft = 0;
+    return;
+  }
+
+  const tabRect = active.getBoundingClientRect();
+  const listRect = els.subjectTabs.getBoundingClientRect();
+  const target = els.subjectTabs.scrollLeft +
+    (tabRect.left - listRect.left) -
+    (listRect.width - tabRect.width) / 2;
+
+  els.subjectTabs.scrollLeft = Math.max(0, target);
 }
 
 function renderSubject() {
@@ -1264,6 +1289,16 @@ document.addEventListener('change', (event) => {
 
 window.addEventListener('beforeunload', saveState);
 
+window.addEventListener('resize', () => {
+  requestAnimationFrame(centerActiveSubjectTab);
+});
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(centerActiveSubjectTab);
+}
+
+desktopQuery.addEventListener('change', syncAnswerSheetOpen);
+
 window.addEventListener('beforeprint', () => {
   printDetailsState = Array.from(document.querySelectorAll('details')).map((details) => details.open);
   printSavedTheme = document.documentElement.dataset.theme;
@@ -1285,6 +1320,7 @@ window.addEventListener('afterprint', () => {
 /* Init */
 
 loadState();
-if (!QUIZ_DATA[state.active]) state.active = 'os';
+if (!QUIZ_DATA[state.active]) state.active = 'bd';
 applyTheme();
+syncAnswerSheetOpen();
 renderSubject();

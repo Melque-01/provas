@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Prova Aberta — Questionários de revisão</title>
-  <meta name="description" content="Questionários interativos de Sistemas Operacionais e Segurança da Informação com correção imediata.">
+  <meta name="description" content="Questionários interativos de Banco de Dados, Sistemas Operacionais, Segurança da Informação e Programação III com correção imediata.">
   <script>
     (function () {
       try {
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -53,8 +53,8 @@
     <aside class="rail" aria-label="Progresso e navegação">
       <div class="rail-head">
         <p class="eyebrow" id="railEyebrow">Caderno 01</p>
-        <h1 id="railTitle">Sistemas Operacionais</h1>
-        <p class="rail-subtitle" id="railSubtitle">Sistemas de Arquivos</p>
+        <p class="rail-title" id="railTitle">Banco de Dados</p>
+        <p class="rail-subtitle" id="railSubtitle">PostGIS e Geoprocessamento</p>
       </div>
 
       <section class="score-panel" id="scorePanel" aria-labelledby="scoreLabel">
@@ -82,11 +82,11 @@
 
       <nav class="study-toc" id="studyToc" hidden aria-label="Conteúdo do guia"></nav>
 
-      <section class="answer-sheet-panel" id="answerSheetPanel" aria-labelledby="sheetTitle">
-        <div class="sheet-head">
-          <h2 id="sheetTitle">Folha de respostas</h2>
+      <details class="answer-sheet-panel" id="answerSheetPanel" aria-labelledby="sheetTitle">
+        <summary class="sheet-head">
+          <span class="sheet-title" id="sheetTitle">Folha de respostas</span>
           <span id="sheetCount">0/50</span>
-        </div>
+        </summary>
         <div class="answer-sheet" id="answerSheet"></div>
         <div class="sheet-legend" aria-hidden="true">
           <span><i class="legend-dot legend-correct"></i>Certa</span>
@@ -95,7 +95,7 @@
           <span><i class="legend-dot legend-open"></i>Aberta</span>
           <span><i class="legend-dot legend-empty"></i>Em branco</span>
         </div>
-      </section>
+      </details>
 
       <p class="rail-note" id="railNote">As respostas ficam salvas neste navegador.</p>
     </aside>
@@ -103,9 +103,9 @@
     <main class="main" id="main">
       <section class="cover" id="cover" aria-labelledby="coverTitle">
         <div class="cover-copy">
-          <p class="eyebrow" id="coverEyebrow">Caderno 01 · Sistemas Operacionais</p>
-          <h2 id="coverTitle">Sistemas de Arquivos</h2>
-          <p class="cover-lead" id="coverDescription">Nomeação, estruturas, atributos, operações e diretórios. Responda, receba o carimbo e confira os critérios.</p>
+          <p class="eyebrow" id="coverEyebrow">Caderno 01 · Banco de Dados</p>
+          <h1 id="coverTitle">PostGIS e Geoprocessamento</h1>
+          <p class="cover-lead" id="coverDescription">Geoprocessamento, SQL, PostgreSQL/PostGIS, índices espaciais e raster. Responda, receba o carimbo e confira os critérios.</p>
           <div class="cover-actions">
             <a class="button button-primary" href="#section-mc" id="startBtn">Começar pelo começo</a>
             <a class="button button-ghost" href="#gabarito" id="keyBtn">Ver gabarito</a>
@@ -132,7 +132,7 @@
       </section>
 
       <footer class="main-footer">
-        <p>Baseado nos guias de estudo da pasta. Quatro cadernos: SO, Segurança, Banco de Dados e Programação III.</p>
+        <p>Baseado nos guias de estudo da pasta. Quatro cadernos: Banco de Dados, SO, Segurança e Programação III.</p>
         <button class="text-button" id="backToTop" type="button">Voltar ao topo ↑</button>
       </footer>
     </main>
@@ -156,8 +156,8 @@
     <p class="noscript">Este questionário precisa de JavaScript para corrigir as respostas na hora.</p>
   </noscript>
 
-  <script src="assets/data.js?v=3"></script>
-  <script src="assets/study.js?v=3"></script>
-  <script src="assets/app.js?v=3"></script>
+  <script src="assets/data.js?v=9"></script>
+  <script src="assets/study.js?v=9"></script>
+  <script src="assets/app.js?v=9"></script>
 </body>
 </html>
