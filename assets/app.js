@@ -36,6 +36,19 @@ const QUESTION_HINTS = {
   'bd-2026-40': "Use `CROSS JOIN LATERAL` com `ORDER BY n.geom <-> f.geom LIMIT 1` e calcule a distância com `ST_Distance`."
 };
 
+const QUESTION_BASE_CODE = {
+  'bd-2026-31': ["ocorrencias(id, equipe_id, tipo, area_ha, situacao)", "-- situacao: 'aberta' ou 'fechada'"],
+  'bd-2026-32': ["ocorrencias(id, equipe_id, tipo, area_ha, situacao)", "-- situacao: 'aberta' ou 'fechada'"],
+  'bd-2026-33': ["equipes(id, nome, base)", "ocorrencias(id, equipe_id, tipo, area_ha, situacao)", "", "-- equipes de exemplo: Alfa, Bravo e Delta (Delta sem ocorrência)"],
+  'bd-2026-34': ["ocorrencias(id, equipe_id, tipo, area_ha, situacao)"],
+  'bd-2026-35': ["nascentes(id, nome, vazao, geom)", "-- geom em EPSG 31982"],
+  'bd-2026-36': ["nascentes(id, nome, vazao, geom)", "fazendas(id, nome, geom)"],
+  'bd-2026-37': ["zonas(id, nome, moradores, geom)", "corregos(id, nome, geom)"],
+  'bd-2026-38': ["nascentes(id, nome, vazao, geom)", "-- geom em EPSG 31982"],
+  'bd-2026-39': ["zonas(id, nome, moradores, geom)", "nascentes(id, nome, vazao, geom)"],
+  'bd-2026-40': ["nascentes(id, nome, vazao, geom)", "fazendas(id, nome, geom)"]
+};
+
 const state = {
   active: 'bd',
   mode: 'quiz',
@@ -507,27 +520,6 @@ function applyTheme() {
 function renderSections(subject) {
   els.quizSections.innerHTML = subject.sections
     .map((section, index) => {
-      const context = subject.id === 'bd' && section.id === 'short'
-        ? `
-          <aside class="study-aside section-context">
-            <p><strong>Como responder:</strong> as questões 31–40 pedem a consulta SQL, não o resultado. Use o banco de exemplo da apostila.</p>
-            <details>
-              <summary>Tabelas e dados de apoio</summary>
-              <pre class="study-code"><code>equipes(id, nome, base)
-ocorrencias(id, equipe_id, tipo, area_ha, situacao)
-zonas(id, nome, moradores, geom)
-nascentes(id, nome, vazao, geom)
-fazendas(id, nome, geom)
-corregos(id, nome, geom)
-
-Equipes: Alfa e Bravo (com ocorrências) e Delta (sem ocorrência)
-Tipos: queimada, desmatamento e erosão
-Situação: aberta ou fechada</code></pre>
-            </details>
-          </aside>
-        `
-        : '';
-
       return `
         <section class="section-block" id="section-${section.id}" data-section="${section.id}" aria-labelledby="section-title-${section.id}">
           <div class="section-head">
@@ -537,7 +529,6 @@ Situação: aberta ou fechada</code></pre>
             </div>
             <span class="section-count" id="count-${section.id}">0/${section.questions.length}</span>
           </div>
-          ${context}
           <div class="question-list">
             ${section.questions.map(renderQuestion).join('')}
           </div>
@@ -549,6 +540,7 @@ Situação: aberta ou fechada</code></pre>
 
 function renderQuestion(question) {
   const status = getStatus(question);
+  const baseCode = QUESTION_BASE_CODE[question.id] || [];
   let body = '';
 
   if (question.type === 'mc') {
@@ -568,6 +560,12 @@ function renderQuestion(question) {
       </header>
       <div class="question-body">
         <p class="question-prompt" id="prompt-${question.id}">${formatInline(question.prompt)}</p>
+        ${baseCode.length ? `
+          <div class="question-base">
+            <p class="question-base-label">Base para responder</p>
+            <pre class="study-code question-code"><code>${escapeHtml(baseCode.join('\n'))}</code></pre>
+          </div>
+        ` : ''}
         ${body}
       </div>
     </article>
