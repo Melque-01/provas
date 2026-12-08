@@ -1840,6 +1840,22 @@ h3 {
   line-height: 1.55;
 }
 
+.section-context summary {
+  margin-top: 8px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.section-context .study-code {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+}
+
 .study-toc a {
   display: flex;
   align-items: center;

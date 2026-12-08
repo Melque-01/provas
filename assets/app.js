@@ -507,6 +507,27 @@ function applyTheme() {
 function renderSections(subject) {
   els.quizSections.innerHTML = subject.sections
     .map((section, index) => {
+      const context = subject.id === 'bd' && section.id === 'short'
+        ? `
+          <aside class="study-aside section-context">
+            <p><strong>Como responder:</strong> as questões 31–40 pedem a consulta SQL, não o resultado. Use o banco de exemplo da apostila.</p>
+            <details>
+              <summary>Tabelas e dados de apoio</summary>
+              <pre class="study-code"><code>equipes(id, nome, base)
+ocorrencias(id, equipe_id, tipo, area_ha, situacao)
+zonas(id, nome, moradores, geom)
+nascentes(id, nome, vazao, geom)
+fazendas(id, nome, geom)
+corregos(id, nome, geom)
+
+Equipes: Alfa e Bravo (com ocorrências) e Delta (sem ocorrência)
+Tipos: queimada, desmatamento e erosão
+Situação: aberta ou fechada</code></pre>
+            </details>
+          </aside>
+        `
+        : '';
+
       return `
         <section class="section-block" id="section-${section.id}" data-section="${section.id}" aria-labelledby="section-title-${section.id}">
           <div class="section-head">
@@ -516,6 +537,7 @@ function renderSections(subject) {
             </div>
             <span class="section-count" id="count-${section.id}">0/${section.questions.length}</span>
           </div>
+          ${context}
           <div class="question-list">
             ${section.questions.map(renderQuestion).join('')}
           </div>

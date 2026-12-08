@@ -199,43 +199,43 @@
 
 ## Parte III — Resposta curta com código (questões 31 a 40)
 
-**31.** Liste o tipo e a área das ocorrências abertas, da maior para a menor.
+**31.** Escreva uma consulta SQL que liste o tipo e a área das ocorrências abertas, da maior para a menor.
 
 Resposta: ______________________________________________________________________
 
-**32.** Mostre a área média das ocorrências por situação (aberta ou fechada).
+**32.** Escreva uma consulta SQL que mostre a área média das ocorrências por situação (aberta ou fechada).
 
 Resposta: ______________________________________________________________________
 
-**33.** Liste as equipes que atenderam mais de duas ocorrências.
+**33.** Escreva uma consulta SQL que liste as equipes com mais de duas ocorrências. O esperado é a consulta, não os nomes das equipes.
 
 Resposta: ______________________________________________________________________
 
-**34.** Dentro de uma transação, exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação.
+**34.** Escreva os comandos de uma transação que exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação com `ROLLBACK`.
 
 Resposta: ______________________________________________________________________
 
-**35.** Mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.
+**35.** Escreva uma consulta SQL que mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.
 
 Resposta: ______________________________________________________________________
 
-**36.** Liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.
+**36.** Escreva uma consulta SQL que liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.
 
 Resposta: ______________________________________________________________________
 
-**37.** Quantos quilômetros do córrego passam dentro de cada zona?
+**37.** Escreva uma consulta SQL que calcule quantos quilômetros do córrego passam dentro de cada zona.
 
 Resposta: ______________________________________________________________________
 
-**38.** Calcule a área total, em hectares, do território a até 500 m de alguma nascente, sem contar sobreposições.
+**38.** Escreva uma consulta SQL que calcule a área total, em hectares, a até 500 m de alguma nascente, sem contar sobreposições.
 
 Resposta: ______________________________________________________________________
 
-**39.** Escreva a consulta que conta nascentes por zona, incluindo as zonas que não têm nenhuma.
+**39.** Escreva uma consulta SQL que conte nascentes por zona, incluindo as zonas que não têm nenhuma.
 
 Resposta: ______________________________________________________________________
 
-**40.** Escreva a consulta que encontra a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.
+**40.** Escreva uma consulta SQL que encontre a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.
 
 Resposta: ______________________________________________________________________
 

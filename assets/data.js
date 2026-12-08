@@ -630,70 +630,70 @@ const QUIZ_DATA = {
         "questions": [
           {
             "number": 31,
-            "prompt": "Liste o tipo e a área das ocorrências abertas, da maior para a menor.",
+            "prompt": "Escreva uma consulta SQL que liste o tipo e a área das ocorrências abertas, da maior para a menor.",
             "type": "short",
             "id": "bd-2026-31",
             "answer": "```sql\nSELECT tipo, area_ha\nFROM ocorrencias\nWHERE situacao = 'aberta'\nORDER BY area_ha DESC;\n```"
           },
           {
             "number": 32,
-            "prompt": "Mostre a área média das ocorrências por situação (aberta ou fechada).",
+            "prompt": "Escreva uma consulta SQL que mostre a área média das ocorrências por situação (aberta ou fechada).",
             "type": "short",
             "id": "bd-2026-32",
             "answer": "```sql\nSELECT situacao, round(AVG(area_ha), 2) AS media\nFROM ocorrencias\nGROUP BY situacao;\n```"
           },
           {
             "number": 33,
-            "prompt": "Liste as equipes que atenderam mais de duas ocorrências.",
+            "prompt": "Escreva uma consulta SQL que liste as equipes com mais de duas ocorrências. O esperado é a consulta, não os nomes das equipes.",
             "type": "short",
             "id": "bd-2026-33",
             "answer": "```sql\nSELECT e.nome, COUNT(*) AS qtd\nFROM equipes e\nJOIN ocorrencias o ON o.equipe_id = e.id\nGROUP BY e.nome\nHAVING COUNT(*) > 2;\n```"
           },
           {
             "number": 34,
-            "prompt": "Dentro de uma transação, exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação.",
+            "prompt": "Escreva os comandos de uma transação que exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação com `ROLLBACK`.",
             "type": "short",
             "id": "bd-2026-34",
             "answer": "```sql\nBEGIN;\nDELETE FROM ocorrencias;\nSELECT COUNT(*) FROM ocorrencias;   -- devolve 0\nROLLBACK;\nSELECT COUNT(*) AS apos_rollback FROM ocorrencias;  -- devolve 5\n```"
           },
           {
             "number": 35,
-            "prompt": "Mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.",
+            "prompt": "Escreva uma consulta SQL que mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.",
             "type": "short",
             "id": "bd-2026-35",
             "answer": "```sql\nSELECT nome,\n       round(ST_X(ST_Transform(geom, 4326))::numeric, 4) AS lon,\n       round(ST_Y(ST_Transform(geom, 4326))::numeric, 4) AS lat\nFROM nascentes\nORDER BY id;\n```"
           },
           {
             "number": 36,
-            "prompt": "Liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.",
+            "prompt": "Escreva uma consulta SQL que liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.",
             "type": "short",
             "id": "bd-2026-36",
             "answer": "```sql\nSELECT n.nome AS nascente, f.nome AS fazenda\nFROM nascentes n\nJOIN fazendas f ON ST_Within(n.geom, f.geom);\n```"
           },
           {
             "number": 37,
-            "prompt": "Quantos quilômetros do córrego passam dentro de cada zona?",
+            "prompt": "Escreva uma consulta SQL que calcule quantos quilômetros do córrego passam dentro de cada zona.",
             "type": "short",
             "id": "bd-2026-37",
             "answer": "```sql\nSELECT z.nome,\n       round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km\nFROM zonas z\nJOIN corregos c ON ST_Intersects(c.geom, z.geom)\nORDER BY km DESC;\n```"
           },
           {
             "number": 38,
-            "prompt": "Calcule a área total, em hectares, do território a até 500 m de alguma nascente, sem contar sobreposições.",
+            "prompt": "Escreva uma consulta SQL que calcule a área total, em hectares, a até 500 m de alguma nascente, sem contar sobreposições.",
             "type": "short",
             "id": "bd-2026-38",
             "answer": "```sql\nSELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha\nFROM nascentes;\n```"
           },
           {
             "number": 39,
-            "prompt": "Escreva a consulta que conta nascentes por zona, incluindo as zonas que não têm nenhuma.",
+            "prompt": "Escreva uma consulta SQL que conte nascentes por zona, incluindo as zonas que não têm nenhuma.",
             "type": "short",
             "id": "bd-2026-39",
             "answer": "```sql\nSELECT z.nome AS zona, COUNT(n.id) AS nascentes\nFROM zonas z\nLEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom)\nGROUP BY z.id, z.nome\nORDER BY nascentes DESC, z.nome;\n```"
           },
           {
             "number": 40,
-            "prompt": "Escreva a consulta que encontra a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.",
+            "prompt": "Escreva uma consulta SQL que encontre a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.",
             "type": "short",
             "id": "bd-2026-40",
             "answer": "```sql\nSELECT n.nome AS nascente, v.nome AS fazenda,\n       round(ST_Distance(n.geom, v.geom)::numeric) AS dist_m\nFROM nascentes n\nCROSS JOIN LATERAL (\n  SELECT f.nome, f.geom\n  FROM fazendas f\n  ORDER BY n.geom <-> f.geom\n  LIMIT 1\n) AS v\nORDER BY dist_m DESC, n.nome;\n```"
