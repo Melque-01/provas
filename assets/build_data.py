@@ -89,7 +89,8 @@ def shuffle_mc_answers(sid, questions):
         ]
         question['answer'] = target
 
-def build_subject(path, sid, label, title, subtitle, description):
+def build_subject(path, sid, label, title, subtitle, description, id_prefix=None):
+    prefix = id_prefix or sid
     text = read(path)
     quiz, key = text.split('# Gabarito', 1)
     sec1 = slice_between(quiz, '## Parte I', '## Parte II')
@@ -114,7 +115,7 @@ def build_subject(path, sid, label, title, subtitle, description):
 
     for q in mc:
         q['type'] = 'mc'
-        q['id'] = f'{sid}-{q["number"]}'
+        q['id'] = f'{prefix}-{q["number"]}'
         q['answer'] = key_mc[q['number']]['answer']
         q['explanation'] = key_mc[q['number']]['explanation']
         assert len(q['options']) == 4, (sid, q['number'], q['options'])
@@ -122,16 +123,16 @@ def build_subject(path, sid, label, title, subtitle, description):
     shuffle_mc_answers(sid, mc)
     for q in tf:
         q['type'] = 'tf'
-        q['id'] = f'{sid}-{q["number"]}'
+        q['id'] = f'{prefix}-{q["number"]}'
         q['answer'] = key_tf[q['number']]['answer'] == 'V'
         q['explanation'] = key_tf[q['number']]['explanation']
     for q in short:
         q['type'] = 'short'
-        q['id'] = f'{sid}-{q["number"]}'
+        q['id'] = f'{prefix}-{q["number"]}'
         q['answer'] = key_short[q['number']]
     for q in disc:
         q['type'] = 'disc'
-        q['id'] = f'{sid}-{q["number"]}'
+        q['id'] = f'{prefix}-{q["number"]}'
         q['answer'] = key_disc[q['number']]
 
     assert len(mc) == 20 and len(tf) == 10 and len(short) == 10 and len(disc) == 10, (len(mc), len(tf), len(short), len(disc))
@@ -163,7 +164,8 @@ si_data = build_subject(
 bd_data = build_subject(
     os.path.join(BASE, 'BANCO DE DADOS', 'Questionario_50_Questoes_Banco_de_Dados.md'),
     'bd', 'Banco de Dados', 'PostGIS e Geoprocessamento',
-    'PostgreSQL, PostGIS, índices e análise espacial', 'SQL espacial, PostGIS, índices, raster e projetos.'
+    'PostgreSQL, PostGIS e análise espacial', 'Geoprocessamento, SQL, PostgreSQL/PostGIS, índices espaciais e raster.',
+    id_prefix='bd-2026'
 )
 prog3_data = build_subject(
     os.path.join(BASE, 'PROGRAMACAO III', 'Questionario_50_Questoes_Programacao_III.md'),
@@ -171,7 +173,7 @@ prog3_data = build_subject(
     'Linguagem Técnica de Programação III', 'PHP, orientação a objetos, Adianti Framework e interfaces.'
 )
 
-data = {'os': os_data, 'si': si_data, 'bd': bd_data, 'prog3': prog3_data}
+data = {'bd': bd_data, 'os': os_data, 'si': si_data, 'prog3': prog3_data}
 out = 'const QUIZ_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n'
 os.makedirs(os.path.join(BASE, 'assets'), exist_ok=True)
 io.open(os.path.join(BASE, 'assets', 'data.js'), 'w', encoding='utf-8', newline='\n').write(out)

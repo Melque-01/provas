@@ -1,4 +1,785 @@
 const QUIZ_DATA = {
+  "bd": {
+    "id": "bd",
+    "label": "Banco de Dados",
+    "title": "PostGIS e Geoprocessamento",
+    "subtitle": "PostgreSQL, PostGIS e análise espacial",
+    "description": "Geoprocessamento, SQL, PostgreSQL/PostGIS, índices espaciais e raster.",
+    "sections": [
+      {
+        "id": "mc",
+        "title": "Múltipla escolha",
+        "type": "mc",
+        "range": "1–20",
+        "questions": [
+          {
+            "number": 1,
+            "prompt": "O que caracteriza a componente descritiva de um dado geográfico?",
+            "options": [
+              {
+                "key": "A",
+                "text": "As coordenadas da feição"
+              },
+              {
+                "key": "B",
+                "text": "Os atributos, como nome e data"
+              },
+              {
+                "key": "C",
+                "text": "O sistema de referência"
+              },
+              {
+                "key": "D",
+                "text": "O tipo de geometria"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-1",
+            "answer": "B",
+            "explanation": "A componente descritiva são os atributos; coordenadas são a parte espacial."
+          },
+          {
+            "number": 2,
+            "prompt": "Qual fenômeno é mais adequado ao modelo raster?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Divisas de lotes"
+              },
+              {
+                "key": "B",
+                "text": "Rede de postes"
+              },
+              {
+                "key": "C",
+                "text": "Limites de municípios"
+              },
+              {
+                "key": "D",
+                "text": "Variação da temperatura em uma região"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-2",
+            "answer": "D",
+            "explanation": "Temperatura é contínua; as demais são feições discretas."
+          },
+          {
+            "number": 3,
+            "prompt": "Uma base está em SAD69 e outra em SIRGAS 2000. Antes de cruzá-las, deve-se:",
+            "options": [
+              {
+                "key": "A",
+                "text": "Converter uma delas com `ST_Transform`"
+              },
+              {
+                "key": "B",
+                "text": "Usá-las diretamente, pois são equivalentes"
+              },
+              {
+                "key": "C",
+                "text": "Trocar o SRID de uma com `ST_SetSRID`"
+              },
+              {
+                "key": "D",
+                "text": "Converter as duas para WKT"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-3",
+            "answer": "A",
+            "explanation": "SAD69 e SIRGAS 2000 diferem dezenas de metros; é preciso recalcular as coordenadas."
+          },
+          {
+            "number": 4,
+            "prompt": "Qual fuso UTM contém a longitude -44°?",
+            "options": [
+              {
+                "key": "A",
+                "text": "21"
+              },
+              {
+                "key": "B",
+                "text": "22"
+              },
+              {
+                "key": "C",
+                "text": "23"
+              },
+              {
+                "key": "D",
+                "text": "24"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-4",
+            "answer": "C",
+            "explanation": "(−44 + 180) / 6 = 22,67; parte inteira 22 + 1 = fuso 23."
+          },
+          {
+            "number": 5,
+            "prompt": "Uma coluna foi criada como `placa CHAR(7) NOT NULL UNIQUE`. É correto afirmar que ela:",
+            "options": [
+              {
+                "key": "A",
+                "text": "Aceita valores repetidos, desde que não nulos"
+              },
+              {
+                "key": "B",
+                "text": "Aceita apenas um valor nulo"
+              },
+              {
+                "key": "C",
+                "text": "Não aceita nulos nem repetições"
+              },
+              {
+                "key": "D",
+                "text": "É obrigatoriamente chave estrangeira"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-5",
+            "answer": "C",
+            "explanation": "`NOT NULL` impede nulos e `UNIQUE` impede repetições."
+          },
+          {
+            "number": 6,
+            "prompt": "Qual propriedade ACID garante que os dados confirmados sobrevivam a uma queda de energia?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Durabilidade"
+              },
+              {
+                "key": "B",
+                "text": "Atomicidade"
+              },
+              {
+                "key": "C",
+                "text": "Consistência"
+              },
+              {
+                "key": "D",
+                "text": "Isolamento"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-6",
+            "answer": "A",
+            "explanation": "Durabilidade: o que recebeu `COMMIT` é permanente."
+          },
+          {
+            "number": 7,
+            "prompt": "Para listar todos os clientes, inclusive os que nunca compraram, usa-se:",
+            "options": [
+              {
+                "key": "A",
+                "text": "`clientes JOIN compras`"
+              },
+              {
+                "key": "B",
+                "text": "`clientes LEFT JOIN compras`"
+              },
+              {
+                "key": "C",
+                "text": "`clientes CROSS JOIN compras`"
+              },
+              {
+                "key": "D",
+                "text": "`compras JOIN clientes`"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-7",
+            "answer": "B",
+            "explanation": "O `LEFT JOIN` mantém todas as linhas da tabela da esquerda."
+          },
+          {
+            "number": 8,
+            "prompt": "Qual WKT está escrito corretamente?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`POLYGON(0 0, 1 0, 1 1, 0 0)`"
+              },
+              {
+                "key": "B",
+                "text": "`POLYGON((0 0, 1 0, 1 1))`"
+              },
+              {
+                "key": "C",
+                "text": "`POLYGON((0,0 1,0 1,1 0,0))`"
+              },
+              {
+                "key": "D",
+                "text": "`POLYGON((0 0, 1 0, 1 1, 0 0))`"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-8",
+            "answer": "D",
+            "explanation": "Parênteses duplos, espaço entre X e Y e anel fechado."
+          },
+          {
+            "number": 9,
+            "prompt": "Qual função devolve uma nova geometria?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`ST_Contains`"
+              },
+              {
+                "key": "B",
+                "text": "`ST_Touches`"
+              },
+              {
+                "key": "C",
+                "text": "`ST_DWithin`"
+              },
+              {
+                "key": "D",
+                "text": "`ST_Difference`"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-9",
+            "answer": "D",
+            "explanation": "As outras são predicados e devolvem verdadeiro ou falso."
+          },
+          {
+            "number": 10,
+            "prompt": "Sobre `ST_Within(a, b)`, é correto afirmar que equivale a:",
+            "options": [
+              {
+                "key": "A",
+                "text": "`ST_Contains(a, b)`"
+              },
+              {
+                "key": "B",
+                "text": "`ST_Contains(b, a)`"
+              },
+              {
+                "key": "C",
+                "text": "`ST_Touches(a, b)`"
+              },
+              {
+                "key": "D",
+                "text": "`ST_Disjoint(a, b)`"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-10",
+            "answer": "B",
+            "explanation": "\"A dentro de B\" é o mesmo que \"B contém A\"."
+          },
+          {
+            "number": 11,
+            "prompt": "Na fase de filtro, o índice GiST compara:",
+            "options": [
+              {
+                "key": "A",
+                "text": "Os contornos exatos"
+              },
+              {
+                "key": "B",
+                "text": "Os atributos da tabela"
+              },
+              {
+                "key": "C",
+                "text": "Os retângulos envolventes"
+              },
+              {
+                "key": "D",
+                "text": "Os centroides"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-11",
+            "answer": "C",
+            "explanation": "O contorno exato só é testado no refinamento."
+          },
+          {
+            "number": 12,
+            "prompt": "Um pixel tem NIR = 0,30 e vermelho = 0,30. Seu NDVI é:",
+            "options": [
+              {
+                "key": "A",
+                "text": "0"
+              },
+              {
+                "key": "B",
+                "text": "0,30"
+              },
+              {
+                "key": "C",
+                "text": "0,60"
+              },
+              {
+                "key": "D",
+                "text": "1"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-12",
+            "answer": "A",
+            "explanation": "(0,30 − 0,30) / (0,30 + 0,30) = 0."
+          },
+          {
+            "number": 13,
+            "prompt": "Qual código EPSG corresponde ao SIRGAS 2000 / UTM 23S?",
+            "options": [
+              {
+                "key": "A",
+                "text": "31983"
+              },
+              {
+                "key": "B",
+                "text": "4674"
+              },
+              {
+                "key": "C",
+                "text": "4326"
+              },
+              {
+                "key": "D",
+                "text": "3857"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-13",
+            "answer": "A",
+            "explanation": "31983 é SIRGAS 2000 / UTM 23S; 4674 é geográfico; 4326 é WGS84; 3857 é Web Mercator."
+          },
+          {
+            "number": 14,
+            "prompt": "Qual descrição corresponde ao modelo vetorial?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Divide o espaço em uma grade de células, cada uma com um valor"
+              },
+              {
+                "key": "B",
+                "text": "Representa feições por pontos, linhas e polígonos, com limites definidos"
+              },
+              {
+                "key": "C",
+                "text": "Armazena apenas imagens de satélite e modelos digitais de elevação"
+              },
+              {
+                "key": "D",
+                "text": "Guarda somente atributos textuais, sem geometria"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-14",
+            "answer": "B",
+            "explanation": "Vetorial usa pontos, linhas e polígonos; raster usa células."
+          },
+          {
+            "number": 15,
+            "prompt": "O que `ST_DWithin(a, b, 300)` verifica?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Se a distância entre a e b é maior que 300"
+              },
+              {
+                "key": "B",
+                "text": "Se a e b têm exatamente 300 pontos"
+              },
+              {
+                "key": "C",
+                "text": "Se a área comum entre a e b é de 300 m²"
+              },
+              {
+                "key": "D",
+                "text": "Se a distância entre a e b é de até 300 unidades"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-15",
+            "answer": "D",
+            "explanation": "`ST_DWithin` é verdadeiro quando a distância é menor ou igual a d."
+          },
+          {
+            "number": 16,
+            "prompt": "Para qual cenário o índice BRIN é mais indicado?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tabelas pequenas com muitas escritas"
+              },
+              {
+                "key": "B",
+                "text": "Consultas por chave primária"
+              },
+              {
+                "key": "C",
+                "text": "Tabelas gigantes, estáticas e com registros ordenados no disco"
+              },
+              {
+                "key": "D",
+                "text": "Dados sem qualquer ordem física no disco"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-16",
+            "answer": "C",
+            "explanation": "BRIN resume blocos; só vale a pena em tabelas enormes, quase estáticas e ordenadas fisicamente."
+          },
+          {
+            "number": 17,
+            "prompt": "Qual função do PostGIS raster recorta o raster pelo contorno de uma geometria?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`ST_Value`"
+              },
+              {
+                "key": "B",
+                "text": "`ST_SummaryStats`"
+              },
+              {
+                "key": "C",
+                "text": "`ST_Clip`"
+              },
+              {
+                "key": "D",
+                "text": "`ST_Reclass`"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-17",
+            "answer": "C",
+            "explanation": "`ST_Clip` recorta o raster pela geometria; `ST_Value` lê um pixel e `ST_SummaryStats` resume."
+          },
+          {
+            "number": 18,
+            "prompt": "Em um `LEFT JOIN`, por que usar `COUNT(o.id)` em vez de `COUNT(*)` para contar ocorrências?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Porque `COUNT(*)` conta apenas linhas nulas"
+              },
+              {
+                "key": "B",
+                "text": "Porque `COUNT(o.id)` ignora os nulos e devolve zero para quem não tem ocorrência"
+              },
+              {
+                "key": "C",
+                "text": "Porque `COUNT(o.id)` soma as áreas das ocorrências"
+              },
+              {
+                "key": "D",
+                "text": "Porque `COUNT(*)` apaga as linhas sem par"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-18",
+            "answer": "B",
+            "explanation": "`COUNT(*)` conta a linha nula criada pelo `LEFT JOIN`; `COUNT(o.id)` ignora nulos e devolve zero."
+          },
+          {
+            "number": 19,
+            "prompt": "Qual é a diferença entre `ST_Intersects` e `ST_Intersection`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`ST_Intersects` devolve verdadeiro/falso; `ST_Intersection` devolve a geometria da parte comum"
+              },
+              {
+                "key": "B",
+                "text": "As duas devolvem verdadeiro/falso"
+              },
+              {
+                "key": "C",
+                "text": "As duas devolvem uma geometria"
+              },
+              {
+                "key": "D",
+                "text": "`ST_Intersection` só funciona com raster"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-19",
+            "answer": "A",
+            "explanation": "`ST_Intersects` é predicado; `ST_Intersection` devolve a geometria comum."
+          },
+          {
+            "number": 20,
+            "prompt": "Qual é a unidade do resultado de uma medição feita com o tipo `GEOGRAPHY`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Graus"
+              },
+              {
+                "key": "B",
+                "text": "Hectares"
+              },
+              {
+                "key": "C",
+                "text": "Pixels"
+              },
+              {
+                "key": "D",
+                "text": "Metros"
+              }
+            ],
+            "type": "mc",
+            "id": "bd-2026-20",
+            "answer": "D",
+            "explanation": "`GEOGRAPHY` mede sobre o elipsoide e sempre devolve metros."
+          }
+        ]
+      },
+      {
+        "id": "vf",
+        "title": "Verdadeiro ou falso",
+        "type": "tf",
+        "range": "21–30",
+        "questions": [
+          {
+            "number": 21,
+            "prompt": "No WKT, a latitude (Y) vem antes da longitude (X).",
+            "type": "tf",
+            "id": "bd-2026-21",
+            "answer": false,
+            "explanation": "No WKT, X (longitude) vem antes de Y (latitude)."
+          },
+          {
+            "number": 22,
+            "prompt": "`ST_SetSRID` move as coordenadas para o novo sistema de referência.",
+            "type": "tf",
+            "id": "bd-2026-22",
+            "answer": false,
+            "explanation": "`ST_SetSRID` só troca o rótulo; para mover coordenadas use `ST_Transform`."
+          },
+          {
+            "number": 23,
+            "prompt": "Para medir áreas em uma coluna `GEOMETRY` em 4326, é necessário reprojetar para um SRC métrico ou usar `GEOGRAPHY`.",
+            "type": "tf",
+            "id": "bd-2026-23",
+            "answer": true,
+            "explanation": "Em 4326 a área sai em graus²; reprojete para UTM ou use `::geography`."
+          },
+          {
+            "number": 24,
+            "prompt": "O `LEFT JOIN` mantém todas as linhas da tabela da esquerda, mesmo sem correspondência.",
+            "type": "tf",
+            "id": "bd-2026-24",
+            "answer": true,
+            "explanation": "O `LEFT JOIN` mantém a esquerda e preenche a direita com `NULL`."
+          },
+          {
+            "number": 25,
+            "prompt": "O `WHERE` pode filtrar grupos usando funções de agregação como `SUM`.",
+            "type": "tf",
+            "id": "bd-2026-25",
+            "answer": false,
+            "explanation": "Agregações não podem ir no `WHERE`; use `HAVING` depois do `GROUP BY`."
+          },
+          {
+            "number": 26,
+            "prompt": "Uma view materializada guarda o resultado e precisa ser atualizada com `REFRESH MATERIALIZED VIEW`.",
+            "type": "tf",
+            "id": "bd-2026-26",
+            "answer": true,
+            "explanation": "A view materializada guarda o resultado e precisa de `REFRESH MATERIALIZED VIEW`."
+          },
+          {
+            "number": 27,
+            "prompt": "O índice GiST é criado com `USING GIST` e acelera consultas espaciais usando retângulos envolventes.",
+            "type": "tf",
+            "id": "bd-2026-27",
+            "answer": true,
+            "explanation": "GiST usa retângulos envolventes e acelera buscas espaciais."
+          },
+          {
+            "number": 28,
+            "prompt": "`ST_Distance(a, b) < d` usa o índice espacial melhor que `ST_DWithin(a, b, d)`.",
+            "type": "tf",
+            "id": "bd-2026-28",
+            "answer": false,
+            "explanation": "`ST_DWithin` usa o índice; `ST_Distance(a, b) < d` calcula todos os pares."
+          },
+          {
+            "number": 29,
+            "prompt": "O modelo raster é mais adequado para fenômenos contínuos, como altitude e temperatura.",
+            "type": "tf",
+            "id": "bd-2026-29",
+            "answer": true,
+            "explanation": "Raster é o modelo de fenômenos contínuos como altitude, temperatura e chuva."
+          },
+          {
+            "number": 30,
+            "prompt": "Um polígono WKT não precisa fechar o anel no primeiro ponto.",
+            "type": "tf",
+            "id": "bd-2026-30",
+            "answer": false,
+            "explanation": "O anel do polígono precisa fechar repetindo o primeiro ponto."
+          }
+        ]
+      },
+      {
+        "id": "short",
+        "title": "Resposta curta",
+        "type": "short",
+        "range": "31–40",
+        "questions": [
+          {
+            "number": 31,
+            "prompt": "Liste o tipo e a área das ocorrências abertas, da maior para a menor.",
+            "type": "short",
+            "id": "bd-2026-31",
+            "answer": "```sql\nSELECT tipo, area_ha\nFROM ocorrencias\nWHERE situacao = 'aberta'\nORDER BY area_ha DESC;\n```"
+          },
+          {
+            "number": 32,
+            "prompt": "Mostre a área média das ocorrências por situação (aberta ou fechada).",
+            "type": "short",
+            "id": "bd-2026-32",
+            "answer": "```sql\nSELECT situacao, round(AVG(area_ha), 2) AS media\nFROM ocorrencias\nGROUP BY situacao;\n```"
+          },
+          {
+            "number": 33,
+            "prompt": "Liste as equipes que atenderam mais de duas ocorrências.",
+            "type": "short",
+            "id": "bd-2026-33",
+            "answer": "```sql\nSELECT e.nome, COUNT(*) AS qtd\nFROM equipes e\nJOIN ocorrencias o ON o.equipe_id = e.id\nGROUP BY e.nome\nHAVING COUNT(*) > 2;\n```"
+          },
+          {
+            "number": 34,
+            "prompt": "Dentro de uma transação, exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação.",
+            "type": "short",
+            "id": "bd-2026-34",
+            "answer": "```sql\nBEGIN;\nDELETE FROM ocorrencias;\nSELECT COUNT(*) FROM ocorrencias;   -- devolve 0\nROLLBACK;\nSELECT COUNT(*) AS apos_rollback FROM ocorrencias;  -- devolve 5\n```"
+          },
+          {
+            "number": 35,
+            "prompt": "Mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.",
+            "type": "short",
+            "id": "bd-2026-35",
+            "answer": "```sql\nSELECT nome,\n       round(ST_X(ST_Transform(geom, 4326))::numeric, 4) AS lon,\n       round(ST_Y(ST_Transform(geom, 4326))::numeric, 4) AS lat\nFROM nascentes\nORDER BY id;\n```"
+          },
+          {
+            "number": 36,
+            "prompt": "Liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.",
+            "type": "short",
+            "id": "bd-2026-36",
+            "answer": "```sql\nSELECT n.nome AS nascente, f.nome AS fazenda\nFROM nascentes n\nJOIN fazendas f ON ST_Within(n.geom, f.geom);\n```"
+          },
+          {
+            "number": 37,
+            "prompt": "Quantos quilômetros do córrego passam dentro de cada zona?",
+            "type": "short",
+            "id": "bd-2026-37",
+            "answer": "```sql\nSELECT z.nome,\n       round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km\nFROM zonas z\nJOIN corregos c ON ST_Intersects(c.geom, z.geom)\nORDER BY km DESC;\n```"
+          },
+          {
+            "number": 38,
+            "prompt": "Calcule a área total, em hectares, do território a até 500 m de alguma nascente, sem contar sobreposições.",
+            "type": "short",
+            "id": "bd-2026-38",
+            "answer": "```sql\nSELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha\nFROM nascentes;\n```"
+          },
+          {
+            "number": 39,
+            "prompt": "Escreva a consulta que conta nascentes por zona, incluindo as zonas que não têm nenhuma.",
+            "type": "short",
+            "id": "bd-2026-39",
+            "answer": "```sql\nSELECT z.nome AS zona, COUNT(n.id) AS nascentes\nFROM zonas z\nLEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom)\nGROUP BY z.id, z.nome\nORDER BY nascentes DESC, z.nome;\n```"
+          },
+          {
+            "number": 40,
+            "prompt": "Escreva a consulta que encontra a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.",
+            "type": "short",
+            "id": "bd-2026-40",
+            "answer": "```sql\nSELECT n.nome AS nascente, v.nome AS fazenda,\n       round(ST_Distance(n.geom, v.geom)::numeric) AS dist_m\nFROM nascentes n\nCROSS JOIN LATERAL (\n  SELECT f.nome, f.geom\n  FROM fazendas f\n  ORDER BY n.geom <-> f.geom\n  LIMIT 1\n) AS v\nORDER BY dist_m DESC, n.nome;\n```"
+          }
+        ]
+      },
+      {
+        "id": "disc",
+        "title": "Discursivas",
+        "type": "disc",
+        "range": "41–50",
+        "questions": [
+          {
+            "number": 41,
+            "prompt": "Um colega mediu a área de um sítio com `ST_Area(geom)` e obteve 0,0000123. O que aconteceu e como corrigir?",
+            "type": "disc",
+            "id": "bd-2026-41",
+            "answer": "A geometria está em um SRC geográfico (como 4326 ou 4674), e `ST_Area` devolve graus ao quadrado. Para obter metros quadrados, use `ST_Area(ST_Transform(geom, 31982))` ou `ST_Area(geom::geography)`. Depois, divida por 10.000 para hectares."
+          },
+          {
+            "number": 42,
+            "prompt": "Explique por que trocar `ST_Distance(a, b) < 200` por `ST_DWithin(a, b, 200)` torna a consulta mais rápida.",
+            "type": "disc",
+            "id": "bd-2026-42",
+            "answer": "`ST_Distance` calcula a distância de todos os pares e só depois compara com 200. `ST_DWithin` é um predicado que usa o índice espacial GiST: descarta pelos retângulos envolventes a maior parte dos pares e faz o teste exato apenas nos candidatos."
+          },
+          {
+            "number": 43,
+            "prompt": "Uma empresa de aviação quer calcular distâncias entre aeroportos de vários países. Que tipo do PostGIS você recomendaria, e por quê?",
+            "type": "disc",
+            "id": "bd-2026-43",
+            "answer": "`GEOGRAPHY`. As distâncias são longas, cruzam vários fusos UTM e o cálculo sobre a superfície curva devolve metros. A perda de velocidade é pequena diante do ganho de precisão."
+          },
+          {
+            "number": 44,
+            "prompt": "Explique a diferença entre componente espacial e componente descritiva de um dado geográfico, com um exemplo.",
+            "type": "disc",
+            "id": "bd-2026-44",
+            "answer": "A componente espacial responde \"onde está\" e guarda coordenadas/geometria; a descritiva responde \"o que é\" e guarda atributos comuns (nome, data, vazão). Em uma nascente, o ponto é a parte espacial e o nome/vazão são a descritiva."
+          },
+          {
+            "number": 45,
+            "prompt": "Explique o papel do datum e por que bases em SAD69 e SIRGAS 2000 não devem ser misturadas sem conversão.",
+            "type": "disc",
+            "id": "bd-2026-45",
+            "answer": "O datum posiciona o elipsoide em relação à Terra e define a referência das coordenadas. SAD69 e SIRGAS 2000 usam referências diferentes e podem diferir dezenas de metros. Misturar as bases sem `ST_Transform` desloca os dados no mapa."
+          },
+          {
+            "number": 46,
+            "prompt": "Explique as duas fases do índice espacial (filtro e refinamento) e por que ele acelera as consultas.",
+            "type": "disc",
+            "id": "bd-2026-46",
+            "answer": "Na fase de filtro, o índice compara os retângulos envolventes (bounding boxes) e descarta quase tudo de forma barata. Na fase de refinamento, o teste geométrico exato roda apenas nos poucos candidatos. Isso evita comparar todos os pares."
+          },
+          {
+            "number": 47,
+            "prompt": "Explique a diferença entre `INNER JOIN` e `LEFT JOIN` e dê um caso em que o segundo é necessário.",
+            "type": "disc",
+            "id": "bd-2026-47",
+            "answer": "`INNER JOIN` devolve apenas linhas com par nas duas tabelas. `LEFT JOIN` mantém todas as linhas da esquerda e preenche a direita com `NULL` quando não há par. Use `LEFT JOIN` para listar equipes sem ocorrências ou clientes sem compras."
+          },
+          {
+            "number": 48,
+            "prompt": "Explique o que é uma transação e o papel de `BEGIN`, `COMMIT` e `ROLLBACK`.",
+            "type": "disc",
+            "id": "bd-2026-48",
+            "answer": "Transação é uma unidade indivisível de comandos. `BEGIN` inicia; `COMMIT` confirma tudo permanentemente; `ROLLBACK` desfaz tudo desde o `BEGIN`. Se um comando falha no meio, o PostgreSQL recusa os seguintes até que se execute `ROLLBACK`."
+          },
+          {
+            "number": 49,
+            "prompt": "Explique a diferença entre `GEOMETRY` e `GEOGRAPHY` e indique quando usar cada um.",
+            "type": "disc",
+            "id": "bd-2026-49",
+            "answer": "`GEOMETRY` usa plano cartesiano e a unidade do SRC; é mais rápido, tem todas as funções e é ideal para áreas limitadas em UTM. `GEOGRAPHY` usa o elipsoide, devolve sempre metros, é mais lento e tem menos funções; é ideal para longas distâncias e dados globais."
+          },
+          {
+            "number": 50,
+            "prompt": "Explique o que é o NDVI, sua fórmula e como interpretar valores acima de 0,6, próximos de zero e negativos.",
+            "type": "disc",
+            "id": "bd-2026-50",
+            "answer": "NDVI = (NIR − Vermelho) / (NIR + Vermelho). Acima de 0,6 indica vegetação densa; perto de zero, solo exposto; valores negativos costumam indicar água, nuvem ou sombra. Exemplo: (0,50 − 0,10) / (0,50 + 0,10) = 0,67."
+          }
+        ]
+      }
+    ]
+  },
   "os": {
     "id": "os",
     "label": "Sistemas Operacionais",
@@ -1556,787 +2337,6 @@ const QUIZ_DATA = {
             "type": "disc",
             "id": "si-50",
             "answer": "O NAC verifica a conformidade (postura) do dispositivo, não só a identidade. Se o notebook está autenticado, mas desatualizado, o NAC pode colocá-lo em quarentena ou em uma VLAN de remediação, onde ele só alcança o que precisa para se corrigir (como o servidor de atualizações). Depois de corrigido, o dispositivo é reavaliado e liberado. O antigo NAP da Microsoft tinha a mesma ideia: checar a “saúde” do computador (antivírus, firewall, atualizações) e restringir quem não estivesse em conformidade. Foi descontinuado, mas o conceito continua nos NACs atuais."
-          }
-        ]
-      }
-    ]
-  },
-  "bd": {
-    "id": "bd",
-    "label": "Banco de Dados",
-    "title": "PostGIS e Geoprocessamento",
-    "subtitle": "PostgreSQL, PostGIS, índices e análise espacial",
-    "description": "SQL espacial, PostGIS, índices, raster e projetos.",
-    "sections": [
-      {
-        "id": "mc",
-        "title": "Múltipla escolha",
-        "type": "mc",
-        "range": "1–20",
-        "questions": [
-          {
-            "number": 1,
-            "prompt": "O que faz a consulta `SELECT nome, populacao FROM municipios WHERE uf = 'PA' ORDER BY populacao DESC;`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Lista todos os municípios, ordenados por nome."
-              },
-              {
-                "key": "B",
-                "text": "Lista municípios do PA, do mais populoso ao menos."
-              },
-              {
-                "key": "C",
-                "text": "Soma a população de todos os municípios do PA."
-              },
-              {
-                "key": "D",
-                "text": "Atualiza a população dos municípios do PA."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-1",
-            "answer": "B",
-            "explanation": "`WHERE` filtra PA; `ORDER BY populacao DESC` ordena."
-          },
-          {
-            "number": 2,
-            "prompt": "Por que a consulta `SELECT m.nome, COUNT(e.id) FROM municipios m LEFT JOIN escolas e ON e.municipio_id = m.id GROUP BY m.nome;` usa `LEFT JOIN`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Para apagar municípios que não têm escola."
-              },
-              {
-                "key": "B",
-                "text": "Para somar apenas as escolas com município."
-              },
-              {
-                "key": "C",
-                "text": "Para ordenar os municípios pelo nome em ordem."
-              },
-              {
-                "key": "D",
-                "text": "Para manter municípios sem escola, com contagem zero."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-2",
-            "answer": "D",
-            "explanation": "`LEFT JOIN` mantém a esquerda, com `COUNT(e.id) = 0`."
-          },
-          {
-            "number": 3,
-            "prompt": "Qual cláusula filtra grupos depois de um `GROUP BY`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "`HAVING`, porque filtra grupos após a agregação."
-              },
-              {
-                "key": "B",
-                "text": "`WHERE`, porque filtra as linhas antes da agregação."
-              },
-              {
-                "key": "C",
-                "text": "`ORDER BY`, porque ordena os grupos já calculados."
-              },
-              {
-                "key": "D",
-                "text": "`LIMIT`, porque corta a quantidade de grupos."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-3",
-            "answer": "A",
-            "explanation": "`HAVING` filtra grupos; `WHERE` filtra linhas."
-          },
-          {
-            "number": 4,
-            "prompt": "O que faz `INSERT INTO municipios (nome, uf) VALUES ('Belém', 'PA');`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Atualiza o nome e a UF de um município."
-              },
-              {
-                "key": "B",
-                "text": "Cria a tabela municipios com duas colunas."
-              },
-              {
-                "key": "C",
-                "text": "Insere um município com nome e UF informados."
-              },
-              {
-                "key": "D",
-                "text": "Remove o município chamado Belém do banco."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-4",
-            "answer": "C",
-            "explanation": "`INSERT ... VALUES` insere uma linha."
-          },
-          {
-            "number": 5,
-            "prompt": "Qual é o risco de `UPDATE municipios SET populacao = 270000;` sem `WHERE`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Atualiza apenas o município de id 270000."
-              },
-              {
-                "key": "B",
-                "text": "Apaga todos os registros da tabela municipios."
-              },
-              {
-                "key": "C",
-                "text": "Atualiza todos os registros, pois falta o WHERE."
-              },
-              {
-                "key": "D",
-                "text": "Cria uma nova coluna chamada populacao."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-5",
-            "answer": "C",
-            "explanation": "Sem `WHERE`, o `UPDATE` atinge todos os registros."
-          },
-          {
-            "number": 6,
-            "prompt": "O que faz `DELETE FROM escolas WHERE id = 10;`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Apaga somente a escola cujo id é 10."
-              },
-              {
-                "key": "B",
-                "text": "Apaga todas as escolas da tabela."
-              },
-              {
-                "key": "C",
-                "text": "Atualiza o id 10 para outro valor."
-              },
-              {
-                "key": "D",
-                "text": "Cria uma nova escola com o id 10."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-6",
-            "answer": "A",
-            "explanation": "`DELETE ... WHERE id = 10` apaga só aquela linha."
-          },
-          {
-            "number": 7,
-            "prompt": "Em `CREATE TABLE escolas (id SERIAL PRIMARY KEY, geom GEOMETRY(Point, 4326));`, o que a coluna `geom` define?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Polígono com SRID 31982 e índice GiST."
-              },
-              {
-                "key": "B",
-                "text": "Ponto com SRID 4326 e tipo restrito pelo banco."
-              },
-              {
-                "key": "C",
-                "text": "Texto livre que guarda coordenadas em graus."
-              },
-              {
-                "key": "D",
-                "text": "Raster com resolução de 4326 metros."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-7",
-            "answer": "B",
-            "explanation": "`GEOMETRY(Point, 4326)` restringe tipo e SRID."
-          },
-          {
-            "number": 8,
-            "prompt": "Para que serve `CREATE INDEX idx_escolas_geom ON escolas USING GIST (geom);`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Criar uma chave primária na coluna geom."
-              },
-              {
-                "key": "B",
-                "text": "Converter a coluna geom para o tipo raster."
-              },
-              {
-                "key": "C",
-                "text": "Apagar o índice antigo da coluna geom."
-              },
-              {
-                "key": "D",
-                "text": "Criar índice espacial GiST na coluna geom."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-8",
-            "answer": "D",
-            "explanation": "`USING GIST (geom)` cria o índice espacial."
-          },
-          {
-            "number": 9,
-            "prompt": "O que faz `INSERT INTO escolas (nome, geom) VALUES ('EM X', ST_SetSRID(ST_MakePoint(-49.9, -6.07), 4326));`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Insere escola com polígono em UTM 22S."
-              },
-              {
-                "key": "B",
-                "text": "Atualiza a geometria de uma escola existente."
-              },
-              {
-                "key": "C",
-                "text": "Calcula a distância entre duas escolas."
-              },
-              {
-                "key": "D",
-                "text": "Insere escola com ponto em lon/lat e SRID 4326."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-9",
-            "answer": "D",
-            "explanation": "`ST_MakePoint(lon, lat)` + `ST_SetSRID(..., 4326)`."
-          },
-          {
-            "number": 10,
-            "prompt": "Qual é a diferença entre `ST_SetSRID(geom, 4674)` e `ST_Transform(geom, 4674)`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "SetSRID recalcula; Transform apenas rotula o SRC."
-              },
-              {
-                "key": "B",
-                "text": "SetSRID rotula; Transform recalcula as coordenadas."
-              },
-              {
-                "key": "C",
-                "text": "Ambos recalculam as coordenadas para o novo SRC."
-              },
-              {
-                "key": "D",
-                "text": "Ambos apagam a geometria original do banco."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-10",
-            "answer": "B",
-            "explanation": "SetSRID rotula; Transform recalcula coordenadas."
-          },
-          {
-            "number": 11,
-            "prompt": "Por que medir área com `ST_Area(ST_Transform(geom, 31982))`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Para converter a área diretamente em hectares."
-              },
-              {
-                "key": "B",
-                "text": "Para criar um buffer de 31982 metros."
-              },
-              {
-                "key": "C",
-                "text": "Para medir área em metros, pois 4326 usa graus."
-              },
-              {
-                "key": "D",
-                "text": "Para apagar a geometria original em 4326."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-11",
-            "answer": "C",
-            "explanation": "4326 está em graus; 31982 está em metros."
-          },
-          {
-            "number": 12,
-            "prompt": "Por que preferir `ST_DWithin(a, b, 100)` a `ST_Distance(a, b) < 100`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "DWithin usa índice; Distance compara sem índice."
-              },
-              {
-                "key": "B",
-                "text": "Distance usa o índice; DWithin calcula a área."
-              },
-              {
-                "key": "C",
-                "text": "Ambos usam o índice e retornam a mesma coisa."
-              },
-              {
-                "key": "D",
-                "text": "DWithin só funciona com geometrias em graus."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-12",
-            "answer": "A",
-            "explanation": "`ST_DWithin` usa o índice; `ST_Distance < d` não."
-          },
-          {
-            "number": 13,
-            "prompt": "O que `ST_Contains(b.geom, e.geom)` testa?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Se o bairro contém a geometria da escola."
-              },
-              {
-                "key": "B",
-                "text": "Se a escola contém o bairro inteiro."
-              },
-              {
-                "key": "C",
-                "text": "Se as duas geometrias se tocam na borda."
-              },
-              {
-                "key": "D",
-                "text": "Se a distância entre elas é menor que 100."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-13",
-            "answer": "A",
-            "explanation": "`ST_Contains(A, B)` = A contém B inteiro."
-          },
-          {
-            "number": 14,
-            "prompt": "O que faz `ORDER BY e.geom <-> h.geom LIMIT 1`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Ordena pelo nome e pega o primeiro hospital."
-              },
-              {
-                "key": "B",
-                "text": "Ordena pela distância e pega o vizinho mais próximo."
-              },
-              {
-                "key": "C",
-                "text": "Calcula a área entre a escola e o hospital."
-              },
-              {
-                "key": "D",
-                "text": "Cria um buffer de 1 metro ao redor da escola."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-14",
-            "answer": "B",
-            "explanation": "`<->` é KNN: ordena por distância usando índice."
-          },
-          {
-            "number": 15,
-            "prompt": "O que faz `SELECT uf, ST_Union(geom) FROM municipios GROUP BY uf;`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Separa cada município em uma nova linha."
-              },
-              {
-                "key": "B",
-                "text": "Calcula a área de cada município por UF."
-              },
-              {
-                "key": "C",
-                "text": "Cria um índice GiST para cada UF."
-              },
-              {
-                "key": "D",
-                "text": "Dissolve os municípios de cada UF em uma geometria."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-15",
-            "answer": "D",
-            "explanation": "`ST_Union` como agregação dissolve por grupo."
-          },
-          {
-            "number": 16,
-            "prompt": "O que `ST_Intersection(u.geom, m.geom)` produz quando usado com `ST_Intersects`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "A união de todos os municípios do estado."
-              },
-              {
-                "key": "B",
-                "text": "A distância entre o uso do solo e a cidade."
-              },
-              {
-                "key": "C",
-                "text": "A parte do uso do solo dentro do município."
-              },
-              {
-                "key": "D",
-                "text": "O centroide de cada município analisado."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-16",
-            "answer": "C",
-            "explanation": "`ST_Intersection` recorta a parte que se sobrepõe."
-          },
-          {
-            "number": 17,
-            "prompt": "Para que servem `ST_AsText(geom)`, `ST_X(geom)` e `ST_Y(geom)`?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Criar pontos e definir o SRID da geometria."
-              },
-              {
-                "key": "B",
-                "text": "Calcular área, distância e perímetro do dado."
-              },
-              {
-                "key": "C",
-                "text": "Ler a geometria em texto e obter longitude/latitude."
-              },
-              {
-                "key": "D",
-                "text": "Criar índices espaciais e otimizar consultas."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-17",
-            "answer": "C",
-            "explanation": "`ST_AsText` lê WKT; `ST_X`/`ST_Y` leem lon/lat."
-          },
-          {
-            "number": 18,
-            "prompt": "O que `CREATE EXTENSION postgis;` faz?",
-            "options": [
-              {
-                "key": "A",
-                "text": "Cria uma tabela chamada postgis com geometrias."
-              },
-              {
-                "key": "B",
-                "text": "Ativa os tipos e funções espaciais no banco atual."
-              },
-              {
-                "key": "C",
-                "text": "Instala o PostgreSQL no servidor da aplicação."
-              },
-              {
-                "key": "D",
-                "text": "Cria automaticamente um índice GiST global."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-18",
-            "answer": "B",
-            "explanation": "A extensão adiciona tipos e funções espaciais."
-          },
-          {
-            "number": 19,
-            "prompt": "Por que um JOIN pode dar erro de \"mixed SRID\"?",
-            "options": [
-              {
-                "key": "A",
-                "text": "As geometrias estão em SRCs diferentes sem conversão."
-              },
-              {
-                "key": "B",
-                "text": "As tabelas não possuem chave primária definida."
-              },
-              {
-                "key": "C",
-                "text": "O índice GiST foi criado com a coluna errada."
-              },
-              {
-                "key": "D",
-                "text": "O banco está sem a extensão postgis instalada."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-19",
-            "answer": "A",
-            "explanation": "SRCs diferentes exigem `ST_Transform` antes do JOIN."
-          },
-          {
-            "number": 20,
-            "prompt": "O que significam os códigos EPSG 31982 e 4326?",
-            "options": [
-              {
-                "key": "A",
-                "text": "31982 é graus; 4326 é UTM 22S em metros."
-              },
-              {
-                "key": "B",
-                "text": "Ambos são geográficos e usam latitude/longitude."
-              },
-              {
-                "key": "C",
-                "text": "Ambos são projetados e usam metros lineares."
-              },
-              {
-                "key": "D",
-                "text": "31982 é UTM 22S em metros; 4326 é graus."
-              }
-            ],
-            "type": "mc",
-            "id": "bd-20",
-            "answer": "D",
-            "explanation": "31982 = UTM 22S (metros); 4326 = WGS84 (graus)."
-          }
-        ]
-      },
-      {
-        "id": "vf",
-        "title": "Verdadeiro ou falso",
-        "type": "tf",
-        "range": "21–30",
-        "questions": [
-          {
-            "number": 21,
-            "prompt": "`GEOGRAPHY` retorna as medidas em graus, mesmo com coordenadas em graus.",
-            "type": "tf",
-            "id": "bd-21",
-            "answer": false,
-            "explanation": "`GEOGRAPHY` retorna metros, mesmo com coordenadas em graus."
-          },
-          {
-            "number": 22,
-            "prompt": "No WKT, o `POINT(-49.90 -6.07)` traz primeiro a longitude e depois a latitude.",
-            "type": "tf",
-            "id": "bd-22",
-            "answer": true,
-            "explanation": "Primeiro longitude (X), depois latitude (Y)."
-          },
-          {
-            "number": 23,
-            "prompt": "Polígonos em WKT usam parênteses duplos e fecham no primeiro ponto.",
-            "type": "tf",
-            "id": "bd-23",
-            "answer": true,
-            "explanation": "Parênteses duplos e fechamento no primeiro ponto."
-          },
-          {
-            "number": 24,
-            "prompt": "`GEOMETRY` é mais rápido e tem mais funções que `GEOGRAPHY`.",
-            "type": "tf",
-            "id": "bd-24",
-            "answer": true,
-            "explanation": "`GEOMETRY` é mais rápido e tem mais funções."
-          },
-          {
-            "number": 25,
-            "prompt": "O banco relacional evita redundância com normalização e chaves.",
-            "type": "tf",
-            "id": "bd-25",
-            "answer": true,
-            "explanation": "Normalização + chaves evitam repetição."
-          },
-          {
-            "number": 26,
-            "prompt": "`UPDATE` e `DELETE` podem ser executados sem `WHERE`, sem risco.",
-            "type": "tf",
-            "id": "bd-26",
-            "answer": false,
-            "explanation": "`UPDATE` e `DELETE` exigem `WHERE` cuidadoso."
-          },
-          {
-            "number": 27,
-            "prompt": "O `LEFT JOIN` descarta as linhas da esquerda sem correspondência.",
-            "type": "tf",
-            "id": "bd-27",
-            "answer": false,
-            "explanation": "`LEFT JOIN` mantém as linhas da esquerda (contagem zero)."
-          },
-          {
-            "number": 28,
-            "prompt": "Os índices B-tree são os usados para colunas espaciais.",
-            "type": "tf",
-            "id": "bd-28",
-            "answer": false,
-            "explanation": "Colunas espaciais usam índice GiST."
-          },
-          {
-            "number": 29,
-            "prompt": "O comando `\\dt` do psql lista as tabelas do banco conectado.",
-            "type": "tf",
-            "id": "bd-29",
-            "answer": true,
-            "explanation": "`\\dt` lista tabelas; `\\d` descreve."
-          },
-          {
-            "number": 30,
-            "prompt": "`ST_DWithin` consegue usar o índice espacial; `ST_Distance(a,b) < d` não.",
-            "type": "tf",
-            "id": "bd-30",
-            "answer": true,
-            "explanation": "`ST_DWithin` usa o índice; a comparação com `ST_Distance` não."
-          }
-        ]
-      },
-      {
-        "id": "short",
-        "title": "Resposta curta",
-        "type": "short",
-        "range": "31–40",
-        "questions": [
-          {
-            "number": 31,
-            "prompt": "Escreva uma consulta que liste `nome` e `populacao` dos municípios de `uf = 'PA'`, do mais populoso para o menos.",
-            "type": "short",
-            "id": "bd-31",
-            "answer": "```sql\nSELECT nome, populacao\nFROM municipios\nWHERE uf = 'PA'\nORDER BY populacao DESC;\n```"
-          },
-          {
-            "number": 32,
-            "prompt": "Escreva uma consulta que conte as escolas por município, incluindo municípios sem escola (contagem zero).",
-            "type": "short",
-            "id": "bd-32",
-            "answer": "```sql\nSELECT m.nome, COUNT(e.id) AS qtd_escolas\nFROM municipios m\nLEFT JOIN escolas e ON e.municipio_id = m.id\nGROUP BY m.nome\nORDER BY qtd_escolas DESC;\n```"
-          },
-          {
-            "number": 33,
-            "prompt": "Escreva uma consulta que liste os bairros com mais de 5 escolas.",
-            "type": "short",
-            "id": "bd-33",
-            "answer": "```sql\nSELECT b.nome, COUNT(e.id) AS qtd\nFROM bairros b\nJOIN escolas e ON ST_Contains(b.geom, e.geom)\nGROUP BY b.nome\nHAVING COUNT(e.id) > 5\nORDER BY qtd DESC;\n```"
-          },
-          {
-            "number": 34,
-            "prompt": "Escreva o `INSERT` do município 'Canaã dos Carajás', UF 'PA', população 38000.",
-            "type": "short",
-            "id": "bd-34",
-            "answer": "```sql\nINSERT INTO municipios (nome, uf, populacao)\nVALUES ('Canaã dos Carajás', 'PA', 38000);\n```"
-          },
-          {
-            "number": 35,
-            "prompt": "Escreva o `UPDATE` que muda a população do município de `id = 1` para 270000.",
-            "type": "short",
-            "id": "bd-35",
-            "answer": "```sql\nUPDATE municipios\nSET populacao = 270000\nWHERE id = 1;\n```"
-          },
-          {
-            "number": 36,
-            "prompt": "Escreva o `DELETE` da escola de `id = 10`.",
-            "type": "short",
-            "id": "bd-36",
-            "answer": "```sql\nDELETE FROM escolas WHERE id = 10;\n```"
-          },
-          {
-            "number": 37,
-            "prompt": "Escreva o `CREATE TABLE` da tabela `postos` (id, nome, geom ponto em EPSG 4674) e o índice espacial GiST.",
-            "type": "short",
-            "id": "bd-37",
-            "answer": "```sql\nCREATE TABLE postos (\n  id SERIAL PRIMARY KEY,\n  nome VARCHAR(100) NOT NULL,\n  geom GEOMETRY(Point, 4674)\n);\n\nCREATE INDEX idx_postos_geom ON postos USING GIST (geom);\n```"
-          },
-          {
-            "number": 38,
-            "prompt": "Escreva o `INSERT` do 'Posto Centro' em longitude -49.90 e latitude -6.07, SRID 4674.",
-            "type": "short",
-            "id": "bd-38",
-            "answer": "```sql\nINSERT INTO postos (nome, geom)\nVALUES ('Posto Centro',\n  ST_SetSRID(ST_MakePoint(-49.90, -6.07), 4674));\n```"
-          },
-          {
-            "number": 39,
-            "prompt": "Escreva uma consulta que calcule a distância em metros entre o posto de `id = 1` (EPSG 4674) e a escola de `id = 1` (EPSG 4326).",
-            "type": "short",
-            "id": "bd-39",
-            "answer": "```sql\nSELECT ST_Distance(\n  p.geom::geography,\n  ST_Transform(e.geom, 4674)::geography\n) AS dist_m\nFROM postos p, escolas e\nWHERE p.id = 1 AND e.id = 1;\n```"
-          },
-          {
-            "number": 40,
-            "prompt": "Escreva uma consulta que calcule a área de cada bairro em hectares, sem erro de unidade.",
-            "type": "short",
-            "id": "bd-40",
-            "answer": "```sql\nSELECT nome,\n  ST_Area(ST_Transform(geom, 31982)) / 10000.0 AS area_ha\nFROM bairros;\n```"
-          }
-        ]
-      },
-      {
-        "id": "disc",
-        "title": "Discursivas",
-        "type": "disc",
-        "range": "41–50",
-        "questions": [
-          {
-            "number": 41,
-            "prompt": "Explique a diferença entre `WHERE` e `HAVING`, com um exemplo de consulta para cada.",
-            "type": "disc",
-            "id": "bd-41",
-            "answer": "`WHERE` filtra linhas antes do agrupamento; `HAVING` filtra grupos depois do `GROUP BY`. Exemplo com `WHERE`: `SELECT * FROM escolas WHERE municipio_id = 1;`. Exemplo com `HAVING`: `SELECT municipio_id, COUNT(*) FROM escolas GROUP BY municipio_id HAVING COUNT(*) > 5;`."
-          },
-          {
-            "number": 42,
-            "prompt": "Explique `INNER JOIN` e `LEFT JOIN` na contagem de escolas por município, incluindo municípios com zero.",
-            "type": "disc",
-            "id": "bd-42",
-            "answer": "`INNER JOIN` só mantém municípios que têm pelo menos uma escola; `LEFT JOIN` mantém todos os municípios da esquerda e usa `COUNT(e.id)` para dar zero aos que não têm escola. Exemplo: `SELECT m.nome, COUNT(e.id) FROM municipios m LEFT JOIN escolas e ON e.municipio_id = m.id GROUP BY m.nome;`."
-          },
-          {
-            "number": 43,
-            "prompt": "Explique `ST_SetSRID` e `ST_Transform`, com um exemplo de quando usar cada um.",
-            "type": "disc",
-            "id": "bd-43",
-            "answer": "`ST_SetSRID(geom, srid)` apenas rotula o SRC, sem mover coordenadas; use quando o dado veio sem SRC (`ST_SRID = 0`) e você sabe qual é. `ST_Transform(geom, srid)` recalcula as coordenadas de um SRC para outro; use para reprojetar antes de medir. Exemplo: `ST_Transform(geom, 31982)` para medir em metros."
-          },
-          {
-            "number": 44,
-            "prompt": "Por que medir área ou distância em geometria 4326 dá resultado em graus? Como corrigir?",
-            "type": "disc",
-            "id": "bd-44",
-            "answer": "Em 4326 as coordenadas estão em graus; `ST_Area` e `ST_Distance` retornam graus (ou graus quadrados), o que não tem sentido físico. Corrija reprojetando para um SRC métrico, como 31982/31983/31984, ou usando `::geography` para distância em metros. Exemplo: `ST_Area(ST_Transform(geom, 31982))`."
-          },
-          {
-            "number": 45,
-            "prompt": "Explique `ST_DWithin` e `ST_Distance`, e por que o primeiro usa o índice.",
-            "type": "disc",
-            "id": "bd-45",
-            "answer": "`ST_DWithin(a, b, d)` testa se a distância é menor ou igual a `d` e consegue usar o índice espacial. `ST_Distance(a, b) < d` calcula a distância de cada par e não usa o índice. Por isso, para busca por proximidade, prefira `ST_DWithin`; para exibir a distância exata, use `ST_Distance`."
-          },
-          {
-            "number": 46,
-            "prompt": "Explique `ST_Contains`, `ST_Within`, `ST_Intersects` e `ST_Touches`, com exemplos.",
-            "type": "disc",
-            "id": "bd-46",
-            "answer": "`ST_Contains(A, B)`: A contém B inteiro. `ST_Within(A, B)`: A está dentro de B (inverso). `ST_Intersects`: tocam ou se sobrepõem de qualquer forma. `ST_Touches`: só se tocam na borda, sem sobreposição. Exemplos: ponto dentro do bairro (`ST_Contains(b.geom, p.geom)`), escola dentro do município (`ST_Within(e.geom, m.geom)`), lotes que cruzam o rio (`ST_Intersects`)."
-          },
-          {
-            "number": 47,
-            "prompt": "Explique a consulta de vizinho mais próximo com `ORDER BY geom <-> geom LIMIT 1` e `LATERAL`.",
-            "type": "disc",
-            "id": "bd-47",
-            "answer": "`ORDER BY e.geom <-> h.geom LIMIT 1` ordena os hospitais pela distância à escola usando o operador KNN e pega o mais próximo. O `CROSS JOIN LATERAL` repete essa busca para cada escola, permitindo retornar o vizinho mais próximo de cada uma. Exemplo: `SELECT e.nome, h.nome FROM escolas e CROSS JOIN LATERAL (SELECT h.* FROM hospitais h ORDER BY e.geom <-> h.geom LIMIT 1) h;`."
-          },
-          {
-            "number": 48,
-            "prompt": "Explique as duas etapas do índice espacial e compare GiST com BRIN.",
-            "type": "disc",
-            "id": "bd-48",
-            "answer": "O índice espacial funciona em duas etapas: (1) filtro pelos retângulos envolventes (bounding boxes), descartando quase tudo de forma barata; (2) refinamento com o teste geométrico exato nos poucos candidatos. GiST tem alta precisão por linha, índice grande, construção cara e bom desempenho em escritas; é o uso geral e suporta KNN. BRIN é aproximado por bloco, minúsculo e barato, mas exige ordem espacial no disco; serve para tabelas gigantescas, estáticas e ordenadas."
-          },
-          {
-            "number": 49,
-            "prompt": "Explique `ST_Union`, `ST_Intersection` e `ST_Difference`, com um caso de uso para cada.",
-            "type": "disc",
-            "id": "bd-49",
-            "answer": "`ST_Union` junta geometrias (dissolver municípios por UF: `SELECT uf, ST_Union(geom) FROM municipios GROUP BY uf;`). `ST_Intersection` retorna a parte comum (recortar uso do solo pelo município). `ST_Difference` retorna o que está em A e não está em B (município menos buffer dos rios). Sempre use geometrias no mesmo SRC e, para medir, em SRC métrico."
-          },
-          {
-            "number": 50,
-            "prompt": "Mostre o processo completo para criar uma tabela espacial, inserir um ponto, criar o índice GiST e atualizar as estatísticas.",
-            "type": "disc",
-            "id": "bd-50",
-            "answer": "Processo: `CREATE EXTENSION postgis;`; criar a tabela com `geom GEOMETRY(Point, 4674)`; inserir com `ST_SetSRID(ST_MakePoint(lon, lat), 4674)`; criar índice `CREATE INDEX ... ON postos USING GIST (geom);`; rodar `VACUUM ANALYZE postos;`; conferir com `EXPLAIN ANALYZE` se a consulta usa `Index Scan`."
           }
         ]
       }
