@@ -23,6 +23,19 @@ const GRADE_LABELS = {
   wrong: 'Errei'
 };
 
+const QUESTION_HINTS = {
+  'bd-2026-31': "Tabela `ocorrencias(tipo, area_ha, situacao)`. Filtre `situacao = 'aberta'` e ordene por `area_ha DESC`.",
+  'bd-2026-32': "Agrupe por `situacao`; use `AVG(area_ha)` e `round(..., 2)` para a média.",
+  'bd-2026-33': "Junte `equipes` e `ocorrencias` por `equipe_id`; agrupe por equipe e filtre com `HAVING COUNT(*) > 2`.",
+  'bd-2026-34': "Use `BEGIN;`, `DELETE FROM ocorrencias;`, um `SELECT COUNT(*)` para conferir e `ROLLBACK;` para desfazer.",
+  'bd-2026-35': "Reprojete com `ST_Transform(geom, 4326)` e leia as coordenadas com `ST_X` e `ST_Y`.",
+  'bd-2026-36': "Use `JOIN fazendas f ON ST_Within(n.geom, f.geom)` e mostre `n.nome` e `f.nome`.",
+  'bd-2026-37': "A interseção de linha com polígono é uma linha: `ST_Length(ST_Intersection(c.geom, z.geom))`. Divida por 1000 e agrupe por zona.",
+  'bd-2026-38': "Faça `ST_Buffer(geom, 500)` em cada nascente, `ST_Union` para fundir as faixas e `ST_Area` para medir. Divida por 10000.",
+  'bd-2026-39': "Use `LEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom)` e `COUNT(n.id)` para contar sem perder zonas vazias.",
+  'bd-2026-40': "Use `CROSS JOIN LATERAL` com `ORDER BY n.geom <-> f.geom LIMIT 1` e calcule a distância com `ST_Distance`."
+};
+
 const state = {
   active: 'bd',
   mode: 'quiz',
@@ -601,15 +614,18 @@ function renderWritten(question) {
   const answer = state.answers[question.id];
   const text = answer && typeof answer.text === 'string' ? answer.text : '';
   const revealed = Boolean(answer && answer.revealed);
+  const hint = QUESTION_HINTS[question.id];
 
   return `
     <div class="written-answer">
       <label class="written-label" for="answer-${question.id}">Sua resposta</label>
       <textarea class="written-input" id="answer-${question.id}" data-answer-text="${question.id}" rows="4" placeholder="Escreva com suas próprias palavras...">${escapeHtml(text)}</textarea>
       <div class="written-actions">
+        ${hint ? `<button class="button button-small button-ghost" type="button" data-written-hint="${question.id}" aria-expanded="false">Ver dica</button>` : ''}
         <button class="button button-small button-ghost" type="button" data-reveal="${question.id}">${revealed ? 'Ocultar critérios' : 'Conferir critérios'}</button>
         <span class="written-hint">${text.trim() ? 'Salvo automaticamente' : 'A correção é uma autoavaliação'}</span>
       </div>
+      ${hint ? `<div class="exercise-hint question-hint" id="hint-${question.id}" hidden>${formatInline(hint)}</div>` : ''}
       <div class="criteria-container">${revealed ? renderCriteria(question, answer) : ''}</div>
     </div>
   `;
@@ -1195,6 +1211,17 @@ document.addEventListener('click', (event) => {
   if (option) {
     const question = QUESTION_MAP[option.dataset.answer];
     if (question) handleChoice(question, option.dataset.value);
+    return;
+  }
+
+  const writtenHint = event.target.closest('[data-written-hint]');
+  if (writtenHint) {
+    const panel = document.getElementById(`hint-${writtenHint.dataset.writtenHint}`);
+    if (panel) {
+      panel.hidden = !panel.hidden;
+      writtenHint.setAttribute('aria-expanded', String(!panel.hidden));
+      writtenHint.textContent = panel.hidden ? 'Ver dica' : 'Ocultar dica';
+    }
     return;
   }
 
