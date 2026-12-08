@@ -624,157 +624,537 @@ const QUIZ_DATA = {
       },
       {
         "id": "short",
-        "title": "Resposta curta",
-        "type": "short",
+        "title": "Aplicação: SQL e PostGIS",
+        "type": "mc",
         "range": "31–40",
         "questions": [
           {
             "number": 31,
-            "prompt": "Escreva uma consulta SQL que liste o tipo e a área das ocorrências abertas, da maior para a menor.",
-            "type": "short",
+            "prompt": "Qual consulta lista o tipo e a área das ocorrências abertas, da maior para a menor?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT tipo, area_ha FROM ocorrencias ORDER BY area_ha DESC;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT tipo, SUM(area_ha) FROM ocorrencias WHERE situacao = 'aberta';`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT tipo, area_ha FROM ocorrencias WHERE situacao = 'aberta' ORDER BY area_ha DESC;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT tipo, area_ha FROM ocorrencias WHERE area_ha > 0 ORDER BY tipo;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-31",
-            "answer": "```sql\nSELECT tipo, area_ha\nFROM ocorrencias\nWHERE situacao = 'aberta'\nORDER BY area_ha DESC;\n```"
+            "answer": "C",
+            "explanation": "`WHERE` filtra abertas; `ORDER BY area_ha DESC` ordena."
           },
           {
             "number": 32,
-            "prompt": "Escreva uma consulta SQL que mostre a área média das ocorrências por situação (aberta ou fechada).",
-            "type": "short",
+            "prompt": "Qual consulta mostra a área média das ocorrências por situação?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT situacao, round(AVG(area_ha), 2) AS media FROM ocorrencias GROUP BY situacao;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT AVG(area_ha) FROM ocorrencias WHERE situacao IS NOT NULL;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT situacao, SUM(area_ha) FROM ocorrencias GROUP BY situacao;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT situacao, COUNT(*) FROM ocorrencias ORDER BY situacao;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-32",
-            "answer": "```sql\nSELECT situacao, round(AVG(area_ha), 2) AS media\nFROM ocorrencias\nGROUP BY situacao;\n```"
+            "answer": "A",
+            "explanation": "`AVG` por grupo, com `GROUP BY situacao`."
           },
           {
             "number": 33,
-            "prompt": "Escreva uma consulta SQL que liste as equipes com mais de duas ocorrências. O esperado é a consulta, não os nomes das equipes.",
-            "type": "short",
+            "prompt": "Qual consulta lista as equipes com mais de duas ocorrências?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT e.nome FROM equipes e WHERE e.id > 2;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT COUNT(*) FROM ocorrencias WHERE equipe_id > 2;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT e.nome, COUNT(*) FROM equipes e LEFT JOIN ocorrencias o ON o.equipe_id = e.id GROUP BY e.nome WHERE COUNT(*) > 2;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT e.nome, COUNT(*) AS qtd FROM equipes e JOIN ocorrencias o ON o.equipe_id = e.id GROUP BY e.nome HAVING COUNT(*) > 2;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-33",
-            "answer": "```sql\nSELECT e.nome, COUNT(*) AS qtd\nFROM equipes e\nJOIN ocorrencias o ON o.equipe_id = e.id\nGROUP BY e.nome\nHAVING COUNT(*) > 2;\n```"
+            "answer": "D",
+            "explanation": "`HAVING` filtra grupos; `WHERE COUNT(*) > 2` é inválido."
           },
           {
             "number": 34,
-            "prompt": "Escreva os comandos de uma transação que exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação com `ROLLBACK`.",
-            "type": "short",
+            "prompt": "Qual sequência exclui todas as ocorrências dentro de uma transação, confere com `SELECT` e desfaz a operação?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`BEGIN; DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; COMMIT;`"
+              },
+              {
+                "key": "B",
+                "text": "`BEGIN; DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; ROLLBACK;`"
+              },
+              {
+                "key": "C",
+                "text": "`DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; ROLLBACK;`"
+              },
+              {
+                "key": "D",
+                "text": "`BEGIN; SELECT COUNT(*) FROM ocorrencias; DELETE FROM ocorrencias; COMMIT;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-34",
-            "answer": "```sql\nBEGIN;\nDELETE FROM ocorrencias;\nSELECT COUNT(*) FROM ocorrencias;   -- devolve 0\nROLLBACK;\nSELECT COUNT(*) AS apos_rollback FROM ocorrencias;  -- devolve 5\n```"
+            "answer": "B",
+            "explanation": "`BEGIN` → `DELETE` → `SELECT` → `ROLLBACK` desfaz tudo."
           },
           {
             "number": 35,
-            "prompt": "Escreva uma consulta SQL que mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.",
-            "type": "short",
+            "prompt": "Qual consulta mostra o nome e as coordenadas (longitude e latitude, EPSG 4326) de cada nascente?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT nome, ST_X(geom), ST_Y(geom) FROM nascentes;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT nome, ST_Transform(geom, 4326) FROM nascentes;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT nome, ST_X(ST_Transform(geom, 4326)) AS lon, ST_Y(ST_Transform(geom, 4326)) AS lat FROM nascentes;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT nome, ST_SetSRID(geom, 4326) FROM nascentes;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-35",
-            "answer": "```sql\nSELECT nome,\n       round(ST_X(ST_Transform(geom, 4326))::numeric, 4) AS lon,\n       round(ST_Y(ST_Transform(geom, 4326))::numeric, 4) AS lat\nFROM nascentes\nORDER BY id;\n```"
+            "answer": "C",
+            "explanation": "Reprojetar para 4326 antes de ler X e Y."
           },
           {
             "number": 36,
-            "prompt": "Escreva uma consulta SQL que liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.",
-            "type": "short",
+            "prompt": "Qual consulta lista as nascentes que estão dentro de alguma fazenda, com o nome da fazenda?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Within(n.geom, f.geom);`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Contains(n.geom, f.geom);`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n CROSS JOIN fazendas f;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n, fazendas f WHERE ST_Distance(n.geom, f.geom) > 0;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-36",
-            "answer": "```sql\nSELECT n.nome AS nascente, f.nome AS fazenda\nFROM nascentes n\nJOIN fazendas f ON ST_Within(n.geom, f.geom);\n```"
+            "answer": "A",
+            "explanation": "`ST_Within(nascente, fazenda)` é o predicado correto."
           },
           {
             "number": 37,
-            "prompt": "Escreva uma consulta SQL que calcule quantos quilômetros do córrego passam dentro de cada zona.",
-            "type": "short",
+            "prompt": "Qual consulta calcula quantos quilômetros do córrego passam dentro de cada zona?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT z.nome, ST_Length(c.geom) FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom) ORDER BY z.nome;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT SUM(ST_Length(c.geom)) FROM corregos c;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT z.nome, ST_Area(ST_Intersection(c.geom, z.geom)) FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom);`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT z.nome, round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom) ORDER BY km DESC;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-37",
-            "answer": "```sql\nSELECT z.nome,\n       round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km\nFROM zonas z\nJOIN corregos c ON ST_Intersects(c.geom, z.geom)\nORDER BY km DESC;\n```"
+            "answer": "D",
+            "explanation": "`ST_Intersection` da linha com a zona, medida com `ST_Length`."
           },
           {
             "number": 38,
-            "prompt": "Escreva uma consulta SQL que calcule a área total, em hectares, a até 500 m de alguma nascente, sem contar sobreposições.",
-            "type": "short",
+            "prompt": "Qual consulta calcula a área total em hectares a até 500 m de alguma nascente, sem contar sobreposições?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT SUM((ST_Area(ST_Buffer(geom, 500)) / 10000)::numeric) AS ha FROM nascentes;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha FROM nascentes;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT round((ST_Area(ST_Buffer(geom, 500)) / 10000)::numeric, 1) AS ha FROM nascentes;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT round(ST_Area(ST_Union(geom))::numeric, 1) AS ha FROM nascentes;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-38",
-            "answer": "```sql\nSELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha\nFROM nascentes;\n```"
+            "answer": "B",
+            "explanation": "`ST_Union` elimina as sobreposições dos buffers."
           },
           {
             "number": 39,
-            "prompt": "Escreva uma consulta SQL que conte nascentes por zona, incluindo as zonas que não têm nenhuma.",
-            "type": "short",
+            "prompt": "Qual consulta conta nascentes por zona, incluindo as zonas que não têm nenhuma?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT z.nome AS zona, COUNT(n.id) AS nascentes FROM zonas z LEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.id, z.nome ORDER BY nascentes DESC, z.nome;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT z.nome, COUNT(*) FROM zonas z JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.nome;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT z.nome, COUNT(n.id) FROM zonas z RIGHT JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.nome;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT COUNT(*) FROM zonas;`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-39",
-            "answer": "```sql\nSELECT z.nome AS zona, COUNT(n.id) AS nascentes\nFROM zonas z\nLEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom)\nGROUP BY z.id, z.nome\nORDER BY nascentes DESC, z.nome;\n```"
+            "answer": "A",
+            "explanation": "`LEFT JOIN` mantém zonas vazias e `COUNT(n.id)` devolve zero."
           },
           {
             "number": 40,
-            "prompt": "Escreva uma consulta SQL que encontre a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.",
-            "type": "short",
+            "prompt": "Qual consulta encontra a fazenda mais próxima de cada nascente usando KNN e `LATERAL`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n, fazendas f ORDER BY ST_Distance(n.geom, f.geom) LIMIT 1;`"
+              },
+              {
+                "key": "B",
+                "text": "`SELECT n.nome, ST_Union(f.geom) FROM nascentes n JOIN fazendas f ON ST_Intersects(n.geom, f.geom) GROUP BY n.nome;`"
+              },
+              {
+                "key": "C",
+                "text": "`SELECT n.nome, v.nome FROM nascentes n CROSS JOIN LATERAL (SELECT f.nome FROM fazendas f ORDER BY n.geom <-> f.geom LIMIT 1) AS v;`"
+              },
+              {
+                "key": "D",
+                "text": "`SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Distance(n.geom, f.geom) = (SELECT MIN(ST_Distance(n.geom, f.geom)) FROM fazendas f);`"
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-40",
-            "answer": "```sql\nSELECT n.nome AS nascente, v.nome AS fazenda,\n       round(ST_Distance(n.geom, v.geom)::numeric) AS dist_m\nFROM nascentes n\nCROSS JOIN LATERAL (\n  SELECT f.nome, f.geom\n  FROM fazendas f\n  ORDER BY n.geom <-> f.geom\n  LIMIT 1\n) AS v\nORDER BY dist_m DESC, n.nome;\n```"
+            "answer": "C",
+            "explanation": "`<->` ordena por distância com índice; `LATERAL` repete por nascente."
           }
         ]
       },
       {
         "id": "disc",
-        "title": "Discursivas",
-        "type": "disc",
+        "title": "Análise e projeto",
+        "type": "mc",
         "range": "41–50",
         "questions": [
           {
             "number": 41,
             "prompt": "Um colega mediu a área de um sítio com `ST_Area(geom)` e obteve 0,0000123. O que aconteceu e como corrigir?",
-            "type": "disc",
+            "options": [
+              {
+                "key": "A",
+                "text": "O banco está sem PostGIS; instalar a extensão resolve."
+              },
+              {
+                "key": "B",
+                "text": "Falta índice GiST; criar o índice devolve a área correta."
+              },
+              {
+                "key": "C",
+                "text": "O valor já está em hectares; basta multiplicar por 10000."
+              },
+              {
+                "key": "D",
+                "text": "A geometria está em SRC geográfico (graus), então a área saiu em graus². Corrija com `ST_Transform(geom, 31982)` antes do `ST_Area` ou use `geom::geography`."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-41",
-            "answer": "A geometria está em um SRC geográfico (como 4326 ou 4674), e `ST_Area` devolve graus ao quadrado. Para obter metros quadrados, use `ST_Area(ST_Transform(geom, 31982))` ou `ST_Area(geom::geography)`. Depois, divida por 10.000 para hectares."
+            "answer": "D",
+            "explanation": "Área em graus²: reprojetar para métrico ou usar `::geography`."
           },
           {
             "number": 42,
-            "prompt": "Explique por que trocar `ST_Distance(a, b) < 200` por `ST_DWithin(a, b, 200)` torna a consulta mais rápida.",
-            "type": "disc",
+            "prompt": "Por que trocar `ST_Distance(a, b) < 200` por `ST_DWithin(a, b, 200)` torna a consulta mais rápida?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Porque `ST_DWithin` calcula a área em vez da distância."
+              },
+              {
+                "key": "B",
+                "text": "Porque `ST_DWithin` usa o índice espacial: descarta pelos retângulos envolventes e faz o teste exato só nos candidatos."
+              },
+              {
+                "key": "C",
+                "text": "Porque `ST_Distance` não aceita geometrias em 4326."
+              },
+              {
+                "key": "D",
+                "text": "Porque `ST_DWithin` ignora o SRID das geometrias."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-42",
-            "answer": "`ST_Distance` calcula a distância de todos os pares e só depois compara com 200. `ST_DWithin` é um predicado que usa o índice espacial GiST: descarta pelos retângulos envolventes a maior parte dos pares e faz o teste exato apenas nos candidatos."
+            "answer": "B",
+            "explanation": "`ST_DWithin` é predicado indexável; `ST_Distance < d` calcula todos os pares."
           },
           {
             "number": 43,
-            "prompt": "Uma empresa de aviação quer calcular distâncias entre aeroportos de vários países. Que tipo do PostGIS você recomendaria, e por quê?",
-            "type": "disc",
+            "prompt": "Uma empresa de aviação quer calcular distâncias entre aeroportos de vários países. Que tipo do PostGIS você recomendaria?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`GEOGRAPHY`, porque mede sobre a superfície curva e devolve metros mesmo em longas distâncias entre países."
+              },
+              {
+                "key": "B",
+                "text": "`GEOMETRY` em 4326, porque graus sempre dão distâncias exatas."
+              },
+              {
+                "key": "C",
+                "text": "raster, porque aeroportos são células de uma grade."
+              },
+              {
+                "key": "D",
+                "text": "`GEOMETRY` em 3857, porque é a projeção dos mapas da web."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-43",
-            "answer": "`GEOGRAPHY`. As distâncias são longas, cruzam vários fusos UTM e o cálculo sobre a superfície curva devolve metros. A perda de velocidade é pequena diante do ganho de precisão."
+            "answer": "A",
+            "explanation": "`GEOGRAPHY` mede no elipsoide e devolve metros em longas distâncias."
           },
           {
             "number": 44,
-            "prompt": "Explique a diferença entre componente espacial e componente descritiva de um dado geográfico, com um exemplo.",
-            "type": "disc",
+            "prompt": "Qual alternativa diferencia componente espacial e descritiva de um dado geográfico?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Espacial = atributos (nome, data); descritiva = coordenadas."
+              },
+              {
+                "key": "B",
+                "text": "Espacial = só raster; descritiva = só vetorial."
+              },
+              {
+                "key": "C",
+                "text": "Espacial = onde está (coordenadas/geometria); descritiva = o que é (atributos). Em uma nascente, o ponto é espacial e o nome/vazão são descritivos."
+              },
+              {
+                "key": "D",
+                "text": "As duas expressões são sinônimos de SRC."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-44",
-            "answer": "A componente espacial responde \"onde está\" e guarda coordenadas/geometria; a descritiva responde \"o que é\" e guarda atributos comuns (nome, data, vazão). Em uma nascente, o ponto é a parte espacial e o nome/vazão são a descritiva."
+            "answer": "C",
+            "explanation": "Espacial = onde; descritiva = o quê (atributos)."
           },
           {
             "number": 45,
-            "prompt": "Explique o papel do datum e por que bases em SAD69 e SIRGAS 2000 não devem ser misturadas sem conversão.",
-            "type": "disc",
+            "prompt": "Por que bases em SAD69 e SIRGAS 2000 não devem ser misturadas sem conversão?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Datum é o tamanho do pixel; misturar bases só muda as cores do mapa."
+              },
+              {
+                "key": "B",
+                "text": "SAD69 e SIRGAS 2000 são equivalentes, então não precisa converter."
+              },
+              {
+                "key": "C",
+                "text": "Basta trocar o rótulo com `ST_SetSRID` para alinhar as bases."
+              },
+              {
+                "key": "D",
+                "text": "Datum posiciona o elipsoide em relação à Terra. SAD69 e SIRGAS 2000 podem diferir dezenas de metros; é preciso `ST_Transform`."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-45",
-            "answer": "O datum posiciona o elipsoide em relação à Terra e define a referência das coordenadas. SAD69 e SIRGAS 2000 usam referências diferentes e podem diferir dezenas de metros. Misturar as bases sem `ST_Transform` desloca os dados no mapa."
+            "answer": "D",
+            "explanation": "SAD69 e SIRGAS 2000 diferem de dezenas de metros; `ST_Transform`, não `ST_SetSRID`."
           },
           {
             "number": 46,
-            "prompt": "Explique as duas fases do índice espacial (filtro e refinamento) e por que ele acelera as consultas.",
-            "type": "disc",
+            "prompt": "Como o índice espacial acelera uma consulta?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Filtro pelos retângulos envolventes e refinamento com o teste geométrico exato só nos candidatos."
+              },
+              {
+                "key": "B",
+                "text": "Compactação e descompactação da geometria."
+              },
+              {
+                "key": "C",
+                "text": "Autenticação e autorização do usuário."
+              },
+              {
+                "key": "D",
+                "text": "Buffer e união das geometrias."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-46",
-            "answer": "Na fase de filtro, o índice compara os retângulos envolventes (bounding boxes) e descarta quase tudo de forma barata. Na fase de refinamento, o teste geométrico exato roda apenas nos poucos candidatos. Isso evita comparar todos os pares."
+            "answer": "A",
+            "explanation": "Filtro por bounding boxes e refinamento exato nos candidatos."
           },
           {
             "number": 47,
-            "prompt": "Explique a diferença entre `INNER JOIN` e `LEFT JOIN` e dê um caso em que o segundo é necessário.",
-            "type": "disc",
+            "prompt": "Qual alternativa diferencia `INNER JOIN` e `LEFT JOIN`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`INNER JOIN` mantém todas as linhas da esquerda; `LEFT JOIN` só os pares."
+              },
+              {
+                "key": "B",
+                "text": "`LEFT JOIN` mantém todas as linhas da esquerda, com `NULL` à direita quando não há par; é o certo para listar equipes sem ocorrências."
+              },
+              {
+                "key": "C",
+                "text": "Os dois devolvem sempre o mesmo resultado."
+              },
+              {
+                "key": "D",
+                "text": "`LEFT JOIN` só funciona com colunas PostGIS."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-47",
-            "answer": "`INNER JOIN` devolve apenas linhas com par nas duas tabelas. `LEFT JOIN` mantém todas as linhas da esquerda e preenche a direita com `NULL` quando não há par. Use `LEFT JOIN` para listar equipes sem ocorrências ou clientes sem compras."
+            "answer": "B",
+            "explanation": "`LEFT JOIN` mantém a esquerda com `NULL` quando não há par."
           },
           {
             "number": 48,
-            "prompt": "Explique o que é uma transação e o papel de `BEGIN`, `COMMIT` e `ROLLBACK`.",
-            "type": "disc",
+            "prompt": "O que é uma transação e qual o papel de `BEGIN`, `COMMIT` e `ROLLBACK`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`BEGIN` confirma; `COMMIT` inicia; `ROLLBACK` apaga a tabela."
+              },
+              {
+                "key": "B",
+                "text": "Transação só existe em planilhas eletrônicas."
+              },
+              {
+                "key": "C",
+                "text": "`ROLLBACK` confirma parcialmente as alterações."
+              },
+              {
+                "key": "D",
+                "text": "Transação é uma unidade indivisível: `BEGIN` inicia, `COMMIT` confirma, `ROLLBACK` desfaz."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-48",
-            "answer": "Transação é uma unidade indivisível de comandos. `BEGIN` inicia; `COMMIT` confirma tudo permanentemente; `ROLLBACK` desfaz tudo desde o `BEGIN`. Se um comando falha no meio, o PostgreSQL recusa os seguintes até que se execute `ROLLBACK`."
+            "answer": "D",
+            "explanation": "`BEGIN` inicia, `COMMIT` confirma, `ROLLBACK` desfaz."
           },
           {
             "number": 49,
-            "prompt": "Explique a diferença entre `GEOMETRY` e `GEOGRAPHY` e indique quando usar cada um.",
-            "type": "disc",
+            "prompt": "Qual alternativa diferencia `GEOMETRY` e `GEOGRAPHY`?",
+            "options": [
+              {
+                "key": "A",
+                "text": "`GEOMETRY` usa o elipsoide; `GEOGRAPHY` o plano cartesiano."
+              },
+              {
+                "key": "B",
+                "text": "As duas são iguais em precisão, funções e velocidade."
+              },
+              {
+                "key": "C",
+                "text": "`GEOMETRY`: plano, unidade do SRC, mais rápido e completo; `GEOGRAPHY`: elipsoide, sempre metros, mais lento. Use `GEOGRAPHY` para longas distâncias."
+              },
+              {
+                "key": "D",
+                "text": "`GEOGRAPHY` só aceita raster."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-49",
-            "answer": "`GEOMETRY` usa plano cartesiano e a unidade do SRC; é mais rápido, tem todas as funções e é ideal para áreas limitadas em UTM. `GEOGRAPHY` usa o elipsoide, devolve sempre metros, é mais lento e tem menos funções; é ideal para longas distâncias e dados globais."
+            "answer": "C",
+            "explanation": "`GEOMETRY` plano/SRC; `GEOGRAPHY` elipsoide/metros."
           },
           {
             "number": 50,
-            "prompt": "Explique o que é o NDVI, sua fórmula e como interpretar valores acima de 0,6, próximos de zero e negativos.",
-            "type": "disc",
+            "prompt": "Qual alternativa define o NDVI e sua leitura?",
+            "options": [
+              {
+                "key": "A",
+                "text": "NDVI = (NIR − Vermelho) / (NIR + Vermelho): acima de 0,6 é vegetação densa; perto de zero, solo exposto; negativo costuma ser água, nuvem ou sombra."
+              },
+              {
+                "key": "B",
+                "text": "NDVI = (NIR + Vermelho) / 2; o resultado é sempre positivo."
+              },
+              {
+                "key": "C",
+                "text": "NDVI = área / perímetro; mede densidade populacional."
+              },
+              {
+                "key": "D",
+                "text": "NDVI = Vermelho − NIR; serve para calcular relevo."
+              }
+            ],
+            "type": "mc",
             "id": "bd-2026-50",
-            "answer": "NDVI = (NIR − Vermelho) / (NIR + Vermelho). Acima de 0,6 indica vegetação densa; perto de zero, solo exposto; valores negativos costumam indicar água, nuvem ou sombra. Exemplo: (0,50 − 0,10) / (0,50 + 0,10) = 0,67."
+            "answer": "A",
+            "explanation": "NDVI = (NIR − Vermelho) / (NIR + Vermelho)."
           }
         ]
       }

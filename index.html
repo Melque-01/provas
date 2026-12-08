@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=13">
+  <link rel="stylesheet" href="assets/styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -61,7 +61,7 @@
         <div class="score-ring" id="scoreRing" style="--pct:0" role="img" aria-label="Nota 0 de 50">
           <div class="score-ring-inner">
             <strong id="scoreValue">0</strong>
-            <span>/50</span>
+            <span id="scoreTotal">/50</span>
           </div>
         </div>
         <div class="score-copy">
@@ -113,11 +113,11 @@
           </div>
         </div>
         <dl class="cover-stats">
-          <div><dt>Questões</dt><dd>50</dd></div>
+          <div><dt>Questões</dt><dd id="coverQuestionCount">50</dd></div>
           <div><dt>Tempo</dt><dd>90<small>min</small></dd></div>
           <div><dt>Correção</dt><dd>Na hora</dd></div>
         </dl>
-        <p class="cover-rule"><span>20</span> objetivas <b>·</b> <span>10</span> V/F <b>·</b> <span>10</span> curtas <b>·</b> <span>10</span> discursivas</p>
+        <p class="cover-rule" id="coverRule"><span>20</span> objetivas <b>·</b> <span>10</span> V/F <b>·</b> <span>10</span> curtas <b>·</b> <span>10</span> discursivas</p>
       </section>
 
       <div id="quizSections"></div>
@@ -156,8 +156,8 @@
     <p class="noscript">Este questionário precisa de JavaScript para corrigir as respostas na hora.</p>
   </noscript>
 
-  <script src="assets/data.js?v=13"></script>
-  <script src="assets/study.js?v=13"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/data.js?v=14"></script>
+  <script src="assets/study.js?v=14"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

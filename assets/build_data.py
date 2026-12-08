@@ -89,8 +89,12 @@ def shuffle_mc_answers(sid, questions):
         ]
         question['answer'] = target
 
-def build_subject(path, sid, label, title, subtitle, description, id_prefix=None):
+def has_options(section):
+    return re.search(r'^- \*\*[A-D]\)\*\* ', section, flags=re.M) is not None
+
+def build_subject(path, sid, label, title, subtitle, description, id_prefix=None, section_titles=None):
     prefix = id_prefix or sid
+    titles = section_titles or {}
     text = read(path)
     quiz, key = text.split('# Gabarito', 1)
     sec1 = slice_between(quiz, '## Parte I', '## Parte II')
@@ -100,8 +104,10 @@ def build_subject(path, sid, label, title, subtitle, description, id_prefix=None
 
     mc = parse_mc(sec1)
     tf = parse_tf(sec2)
-    short = parse_open(sec3)
-    disc = parse_open(sec4)
+    short_is_mc = has_options(sec3)
+    disc_is_mc = has_options(sec4)
+    short = parse_mc(sec3) if short_is_mc else parse_open(sec3)
+    disc = parse_mc(sec4) if disc_is_mc else parse_open(sec4)
 
     key_mc_sec = slice_between(key, '## Parte I', '## Parte II')
     key_tf_sec = slice_between(key, '## Parte II', '## Parte III')
@@ -110,8 +116,8 @@ def build_subject(path, sid, label, title, subtitle, description, id_prefix=None
 
     key_mc = parse_key_table(key_mc_sec, '[A-D]')
     key_tf = parse_key_table(key_tf_sec, '[VF]')
-    key_short = parse_key_open(key_short_sec)
-    key_disc = parse_key_open(key_disc_sec)
+    key_short = parse_key_table(key_short_sec, '[A-D]') if short_is_mc else parse_key_open(key_short_sec)
+    key_disc = parse_key_table(key_disc_sec, '[A-D]') if disc_is_mc else parse_key_open(key_disc_sec)
 
     for q in mc:
         q['type'] = 'mc'
@@ -127,13 +133,23 @@ def build_subject(path, sid, label, title, subtitle, description, id_prefix=None
         q['answer'] = key_tf[q['number']]['answer'] == 'V'
         q['explanation'] = key_tf[q['number']]['explanation']
     for q in short:
-        q['type'] = 'short'
+        q['type'] = 'mc' if short_is_mc else 'short'
         q['id'] = f'{prefix}-{q["number"]}'
-        q['answer'] = key_short[q['number']]
+        if short_is_mc:
+            q['answer'] = key_short[q['number']]['answer']
+            q['explanation'] = key_short[q['number']]['explanation']
+            assert len(q['options']) == 4, (sid, q['number'], q['options'])
+        else:
+            q['answer'] = key_short[q['number']]
     for q in disc:
-        q['type'] = 'disc'
+        q['type'] = 'mc' if disc_is_mc else 'disc'
         q['id'] = f'{prefix}-{q["number"]}'
-        q['answer'] = key_disc[q['number']]
+        if disc_is_mc:
+            q['answer'] = key_disc[q['number']]['answer']
+            q['explanation'] = key_disc[q['number']]['explanation']
+            assert len(q['options']) == 4, (sid, q['number'], q['options'])
+        else:
+            q['answer'] = key_disc[q['number']]
 
     assert len(mc) == 20 and len(tf) == 10 and len(short) == 10 and len(disc) == 10, (len(mc), len(tf), len(short), len(disc))
 
@@ -144,10 +160,10 @@ def build_subject(path, sid, label, title, subtitle, description, id_prefix=None
         'subtitle': subtitle,
         'description': description,
         'sections': [
-            {'id': 'mc', 'title': 'Múltipla escolha', 'type': 'mc', 'range': '1–20', 'questions': mc},
-            {'id': 'vf', 'title': 'Verdadeiro ou falso', 'type': 'tf', 'range': '21–30', 'questions': tf},
-            {'id': 'short', 'title': 'Resposta curta', 'type': 'short', 'range': '31–40', 'questions': short},
-            {'id': 'disc', 'title': 'Discursivas', 'type': 'disc', 'range': '41–50', 'questions': disc},
+            {'id': 'mc', 'title': titles.get('mc', 'Múltipla escolha'), 'type': 'mc', 'range': '1–20', 'questions': mc},
+            {'id': 'vf', 'title': titles.get('vf', 'Verdadeiro ou falso'), 'type': 'tf', 'range': '21–30', 'questions': tf},
+            {'id': 'short', 'title': titles.get('short', 'Resposta curta'), 'type': 'mc' if short_is_mc else 'short', 'range': '31–40', 'questions': short},
+            {'id': 'disc', 'title': titles.get('disc', 'Discursivas'), 'type': 'mc' if disc_is_mc else 'disc', 'range': '41–50', 'questions': disc},
         ]
     }
 
@@ -165,7 +181,8 @@ bd_data = build_subject(
     os.path.join(BASE, 'BANCO DE DADOS', 'Questionario_50_Questoes_Banco_de_Dados.md'),
     'bd', 'Banco de Dados', 'PostGIS e Geoprocessamento',
     'PostgreSQL, PostGIS e análise espacial', 'Geoprocessamento, SQL, PostgreSQL/PostGIS, índices espaciais e raster.',
-    id_prefix='bd-2026'
+    id_prefix='bd-2026',
+    section_titles={'short': 'Aplicação: SQL e PostGIS', 'disc': 'Análise e projeto'}
 )
 prog3_data = build_subject(
     os.path.join(BASE, 'PROGRAMACAO III', 'Questionario_50_Questoes_Programacao_III.md'),

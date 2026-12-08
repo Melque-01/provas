@@ -82,6 +82,7 @@ const els = {
   railSubtitle: document.getElementById('railSubtitle'),
   scoreRing: document.getElementById('scoreRing'),
   scoreValue: document.getElementById('scoreValue'),
+  scoreTotal: document.getElementById('scoreTotal'),
   scoreLabel: document.getElementById('scoreLabel'),
   scoreDetail: document.getElementById('scoreDetail'),
   scorePanel: document.getElementById('scorePanel'),
@@ -97,6 +98,8 @@ const els = {
   coverEyebrow: document.getElementById('coverEyebrow'),
   coverTitle: document.getElementById('coverTitle'),
   coverDescription: document.getElementById('coverDescription'),
+  coverQuestionCount: document.getElementById('coverQuestionCount'),
+  coverRule: document.getElementById('coverRule'),
   coverLeadLabel: document.getElementById('coverLeadLabel'),
   quizSections: document.getElementById('quizSections'),
   gabarito: document.getElementById('gabarito'),
@@ -265,6 +268,16 @@ function getSectionAnsweredCount(section) {
   return section.questions.filter(isAnswered).length;
 }
 
+function isObjectiveQuestion(question) {
+  return question.type === 'mc' || question.type === 'tf';
+}
+
+function getQuestionTotals(subject = getSubject()) {
+  const questions = getQuestions(subject);
+  const objective = questions.filter(isObjectiveQuestion).length;
+  return { total: questions.length, objective, written: questions.length - objective };
+}
+
 /* Rendering */
 
 function syncAnswerSheetOpen() {
@@ -310,6 +323,7 @@ function renderSubject() {
   const study = STUDY_DATA[subject.id];
   const subjectIndex = Object.keys(QUIZ_DATA).indexOf(subject.id) + 1;
   const isStudy = state.mode === 'study';
+  const totals = getQuestionTotals(subject);
 
   document.title = `${subject.label} — Prova Aberta`;
 
@@ -322,6 +336,12 @@ function renderSubject() {
   els.coverDescription.textContent = isStudy
     ? study.intro
     : `${subject.description} Responda, receba o carimbo e confira os critérios.`;
+
+  els.scoreTotal.textContent = `/${totals.total}`;
+  els.coverQuestionCount.textContent = totals.total;
+  els.coverRule.innerHTML = subject.sections
+    .map((section) => `<span>${section.questions.length}</span> ${escapeHtml(section.title.toLowerCase())}`)
+    .join(' <b>·</b> ');
 
   els.startBtn.textContent = isStudy ? 'Começar a estudar' : 'Começar pelo começo';
   els.startBtn.href = isStudy
@@ -737,15 +757,13 @@ function renderAnswerSheet(subject) {
 }
 
 function renderKey(subject) {
-  const objectiveQuestions = [
-    ...subject.sections[0].questions,
-    ...subject.sections[1].questions
-  ];
-
-  const writtenQuestions = [
-    ...subject.sections[2].questions,
-    ...subject.sections[3].questions
-  ];
+  const allQuestions = getQuestions(subject);
+  const objectiveQuestions = allQuestions.filter(isObjectiveQuestion);
+  const writtenQuestions = allQuestions.filter((question) => !isObjectiveQuestion(question));
+  const mcCount = allQuestions.filter((question) => question.type === 'mc').length;
+  const tfCount = allQuestions.filter((question) => question.type === 'tf').length;
+  const shortCount = allQuestions.filter((question) => question.type === 'short').length;
+  const discCount = allQuestions.filter((question) => question.type === 'disc').length;
 
   const objectiveRows = objectiveQuestions
     .map((question) => {
@@ -779,9 +797,9 @@ function renderKey(subject) {
 
   els.keyContent.innerHTML = `
     <div class="key-overview">
-      <div><span>Objetivas</span><strong>30</strong></div>
-      <div><span>Escritas</span><strong>20</strong></div>
-      <div><span>Total</span><strong>50</strong></div>
+      <div><span>Objetivas</span><strong>${objectiveQuestions.length}</strong></div>
+      <div><span>Escritas</span><strong>${writtenQuestions.length}</strong></div>
+      <div><span>Total</span><strong>${allQuestions.length}</strong></div>
     </div>
     <div class="key-toolbar">
       <button class="text-button" type="button" data-toggle-key="open">Abrir tudo</button>
@@ -790,7 +808,7 @@ function renderKey(subject) {
     <details class="key-details" id="key-objective">
       <summary>
         <span>Respostas objetivas</span>
-        <span class="summary-meta">20 múltipla escolha + 10 V/F</span>
+        <span class="summary-meta">${mcCount} múltipla escolha + ${tfCount} V/F</span>
       </summary>
       <div class="key-table-wrap">
         <table class="key-table">
@@ -801,13 +819,15 @@ function renderKey(subject) {
         </table>
       </div>
     </details>
-    <details class="key-details" id="key-written">
-      <summary>
-        <span>Critérios das escritas</span>
-        <span class="summary-meta">10 curtas + 10 discursivas</span>
-      </summary>
-      <div class="key-written">${writtenItems}</div>
-    </details>
+    ${writtenQuestions.length ? `
+      <details class="key-details" id="key-written">
+        <summary>
+          <span>Critérios das escritas</span>
+          <span class="summary-meta">${shortCount} curtas + ${discCount} discursivas</span>
+        </summary>
+        <div class="key-written">${writtenItems}</div>
+      </details>
+    ` : ''}
   `;
 }
 
@@ -826,7 +846,7 @@ function updateProgress() {
   questions.forEach((question) => {
     const answer = state.answers[question.id];
 
-    if (question.type === 'mc' || question.type === 'tf') {
+    if (isObjectiveQuestion(question)) {
       if (answer) {
         objectiveAnswered += 1;
         if (answer.correct) objectiveCorrect += 1;
@@ -847,17 +867,18 @@ function updateProgress() {
 
   const answered = objectiveAnswered + writtenAnswered;
   const totalScore = objectiveCorrect + writtenScore;
-  const percentage = Math.min(100, (totalScore / 50) * 100);
+  const totals = getQuestionTotals(subject);
+  const percentage = Math.min(100, (totalScore / totals.total) * 100);
 
   els.scoreValue.textContent = formatScore(totalScore);
   els.scoreRing.style.setProperty('--pct', percentage);
-  els.scoreRing.setAttribute('aria-label', `Nota ${formatScore(totalScore)} de 50`);
+  els.scoreRing.setAttribute('aria-label', `Nota ${formatScore(totalScore)} de ${totals.total}`);
 
-  els.progressText.textContent = `${answered}/50`;
-  els.progressBar.style.width = `${(answered / 50) * 100}%`;
-  els.sheetCount.textContent = `${answered}/50`;
+  els.progressText.textContent = `${answered}/${totals.total}`;
+  els.progressBar.style.width = `${(answered / totals.total) * 100}%`;
+  els.sheetCount.textContent = `${answered}/${totals.total}`;
 
-  if (objectiveAnswered === 30 && writtenGraded === 20) {
+  if (objectiveAnswered === totals.objective && writtenGraded === totals.written) {
     els.scoreLabel.textContent = 'Resultado final';
   } else if (totalScore > 0) {
     els.scoreLabel.textContent = 'Nota parcial';
@@ -865,9 +886,13 @@ function updateProgress() {
     els.scoreLabel.textContent = 'Comece por aqui';
   }
 
-  els.scoreDetail.textContent = writtenGraded > 0
-    ? `Objetivas ${objectiveCorrect}/30 · Escritas ${formatScore(writtenScore)}/20`
-    : `Objetivas ${objectiveCorrect}/30 · Escritas aguardando autoavaliação`;
+  if (totals.written === 0) {
+    els.scoreDetail.textContent = `Objetivas ${objectiveCorrect}/${totals.objective}`;
+  } else if (writtenGraded > 0) {
+    els.scoreDetail.textContent = `Objetivas ${objectiveCorrect}/${totals.objective} · Escritas ${formatScore(writtenScore)}/${totals.written}`;
+  } else {
+    els.scoreDetail.textContent = `Objetivas ${objectiveCorrect}/${totals.objective} · Escritas aguardando autoavaliação`;
+  }
 
   subject.sections.forEach((section) => {
     const count = getSectionAnsweredCount(section);

@@ -9,7 +9,7 @@
 
 1. Responda sem consultar a apostila.
 2. Marque as alternativas e o V/F diretamente no documento.
-3. Nas questões de código, escreva a consulta SQL de memória; só depois confira a solução.
+3. Nas questões de código, compare as alternativas com calma; só depois confira o gabarito.
 4. Só depois de terminar, confira o **Gabarito e critérios de correção** no final.
 5. Se errar, volte ao capítulo correspondente da apostila e refaça a questão.
 
@@ -197,91 +197,153 @@
 
 ---
 
-## Parte III — Resposta curta com código (questões 31 a 40)
+## Parte III — Aplicação: SQL e PostGIS (questões 31 a 40)
 
-**31.** Escreva uma consulta SQL que liste o tipo e a área das ocorrências abertas, da maior para a menor.
+> Escolha a consulta que resolve cada problema. Base: `equipes(id, nome, base)`, `ocorrencias(id, equipe_id, tipo, area_ha, situacao)`, `zonas(id, nome, moradores, geom)`, `nascentes(id, nome, vazao, geom)`, `fazendas(id, nome, geom)`, `corregos(id, nome, geom)`.
 
-Resposta: ______________________________________________________________________
+**31.** Qual consulta lista o tipo e a área das ocorrências abertas, da maior para a menor?
 
-**32.** Escreva uma consulta SQL que mostre a área média das ocorrências por situação (aberta ou fechada).
+- **A)** `SELECT tipo, area_ha FROM ocorrencias ORDER BY area_ha DESC;`
+- **B)** `SELECT tipo, SUM(area_ha) FROM ocorrencias WHERE situacao = 'aberta';`
+- **C)** `SELECT tipo, area_ha FROM ocorrencias WHERE situacao = 'aberta' ORDER BY area_ha DESC;`
+- **D)** `SELECT tipo, area_ha FROM ocorrencias WHERE area_ha > 0 ORDER BY tipo;`
 
-Resposta: ______________________________________________________________________
+**32.** Qual consulta mostra a área média das ocorrências por situação?
 
-**33.** Escreva uma consulta SQL que liste as equipes com mais de duas ocorrências. O esperado é a consulta, não os nomes das equipes.
+- **A)** `SELECT situacao, round(AVG(area_ha), 2) AS media FROM ocorrencias GROUP BY situacao;`
+- **B)** `SELECT AVG(area_ha) FROM ocorrencias WHERE situacao IS NOT NULL;`
+- **C)** `SELECT situacao, SUM(area_ha) FROM ocorrencias GROUP BY situacao;`
+- **D)** `SELECT situacao, COUNT(*) FROM ocorrencias ORDER BY situacao;`
 
-Resposta: ______________________________________________________________________
+**33.** Qual consulta lista as equipes com mais de duas ocorrências?
 
-**34.** Escreva os comandos de uma transação que exclua todas as ocorrências, confira com um `SELECT` e desfaça a operação com `ROLLBACK`.
+- **A)** `SELECT e.nome FROM equipes e WHERE e.id > 2;`
+- **B)** `SELECT COUNT(*) FROM ocorrencias WHERE equipe_id > 2;`
+- **C)** `SELECT e.nome, COUNT(*) FROM equipes e LEFT JOIN ocorrencias o ON o.equipe_id = e.id GROUP BY e.nome WHERE COUNT(*) > 2;`
+- **D)** `SELECT e.nome, COUNT(*) AS qtd FROM equipes e JOIN ocorrencias o ON o.equipe_id = e.id GROUP BY e.nome HAVING COUNT(*) > 2;`
 
-Resposta: ______________________________________________________________________
+**34.** Qual sequência exclui todas as ocorrências dentro de uma transação, confere com `SELECT` e desfaz a operação?
 
-**35.** Escreva uma consulta SQL que mostre o nome e as coordenadas (longitude e latitude, em EPSG 4326) de cada nascente.
+- **A)** `BEGIN; DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; COMMIT;`
+- **B)** `BEGIN; DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; ROLLBACK;`
+- **C)** `DELETE FROM ocorrencias; SELECT COUNT(*) FROM ocorrencias; ROLLBACK;`
+- **D)** `BEGIN; SELECT COUNT(*) FROM ocorrencias; DELETE FROM ocorrencias; COMMIT;`
 
-Resposta: ______________________________________________________________________
+**35.** Qual consulta mostra o nome e as coordenadas (longitude e latitude, EPSG 4326) de cada nascente?
 
-**36.** Escreva uma consulta SQL que liste as nascentes que estão dentro de alguma fazenda, com o nome da fazenda.
+- **A)** `SELECT nome, ST_X(geom), ST_Y(geom) FROM nascentes;`
+- **B)** `SELECT nome, ST_Transform(geom, 4326) FROM nascentes;`
+- **C)** `SELECT nome, ST_X(ST_Transform(geom, 4326)) AS lon, ST_Y(ST_Transform(geom, 4326)) AS lat FROM nascentes;`
+- **D)** `SELECT nome, ST_SetSRID(geom, 4326) FROM nascentes;`
 
-Resposta: ______________________________________________________________________
+**36.** Qual consulta lista as nascentes que estão dentro de alguma fazenda, com o nome da fazenda?
 
-**37.** Escreva uma consulta SQL que calcule quantos quilômetros do córrego passam dentro de cada zona.
+- **A)** `SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Within(n.geom, f.geom);`
+- **B)** `SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Contains(n.geom, f.geom);`
+- **C)** `SELECT n.nome, f.nome FROM nascentes n CROSS JOIN fazendas f;`
+- **D)** `SELECT n.nome, f.nome FROM nascentes n, fazendas f WHERE ST_Distance(n.geom, f.geom) > 0;`
 
-Resposta: ______________________________________________________________________
+**37.** Qual consulta calcula quantos quilômetros do córrego passam dentro de cada zona?
 
-**38.** Escreva uma consulta SQL que calcule a área total, em hectares, a até 500 m de alguma nascente, sem contar sobreposições.
+- **A)** `SELECT z.nome, ST_Length(c.geom) FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom) ORDER BY z.nome;`
+- **B)** `SELECT SUM(ST_Length(c.geom)) FROM corregos c;`
+- **C)** `SELECT z.nome, ST_Area(ST_Intersection(c.geom, z.geom)) FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom);`
+- **D)** `SELECT z.nome, round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km FROM zonas z JOIN corregos c ON ST_Intersects(c.geom, z.geom) ORDER BY km DESC;`
 
-Resposta: ______________________________________________________________________
+**38.** Qual consulta calcula a área total em hectares a até 500 m de alguma nascente, sem contar sobreposições?
 
-**39.** Escreva uma consulta SQL que conte nascentes por zona, incluindo as zonas que não têm nenhuma.
+- **A)** `SELECT SUM((ST_Area(ST_Buffer(geom, 500)) / 10000)::numeric) AS ha FROM nascentes;`
+- **B)** `SELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha FROM nascentes;`
+- **C)** `SELECT round((ST_Area(ST_Buffer(geom, 500)) / 10000)::numeric, 1) AS ha FROM nascentes;`
+- **D)** `SELECT round(ST_Area(ST_Union(geom))::numeric, 1) AS ha FROM nascentes;`
 
-Resposta: ______________________________________________________________________
+**39.** Qual consulta conta nascentes por zona, incluindo as zonas que não têm nenhuma?
 
-**40.** Escreva uma consulta SQL que encontre a fazenda mais próxima de cada nascente usando KNN e `LATERAL`.
+- **A)** `SELECT z.nome AS zona, COUNT(n.id) AS nascentes FROM zonas z LEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.id, z.nome ORDER BY nascentes DESC, z.nome;`
+- **B)** `SELECT z.nome, COUNT(*) FROM zonas z JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.nome;`
+- **C)** `SELECT z.nome, COUNT(n.id) FROM zonas z RIGHT JOIN nascentes n ON ST_Contains(z.geom, n.geom) GROUP BY z.nome;`
+- **D)** `SELECT COUNT(*) FROM zonas;`
 
-Resposta: ______________________________________________________________________
+**40.** Qual consulta encontra a fazenda mais próxima de cada nascente usando KNN e `LATERAL`?
+
+- **A)** `SELECT n.nome, f.nome FROM nascentes n, fazendas f ORDER BY ST_Distance(n.geom, f.geom) LIMIT 1;`
+- **B)** `SELECT n.nome, ST_Union(f.geom) FROM nascentes n JOIN fazendas f ON ST_Intersects(n.geom, f.geom) GROUP BY n.nome;`
+- **C)** `SELECT n.nome, v.nome FROM nascentes n CROSS JOIN LATERAL (SELECT f.nome FROM fazendas f ORDER BY n.geom <-> f.geom LIMIT 1) AS v;`
+- **D)** `SELECT n.nome, f.nome FROM nascentes n JOIN fazendas f ON ST_Distance(n.geom, f.geom) = (SELECT MIN(ST_Distance(n.geom, f.geom)) FROM fazendas f);`
 
 ---
 
-## Parte IV — Questões discursivas (questões 41 a 50)
+## Parte IV — Análise e projeto (questões 41 a 50)
 
 **41.** Um colega mediu a área de um sítio com `ST_Area(geom)` e obteve 0,0000123. O que aconteceu e como corrigir?
 
-Resposta: ______________________________________________________________________
+- **A)** O banco está sem PostGIS; instalar a extensão resolve.
+- **B)** Falta índice GiST; criar o índice devolve a área correta.
+- **C)** O valor já está em hectares; basta multiplicar por 10000.
+- **D)** A geometria está em SRC geográfico (graus), então a área saiu em graus². Corrija com `ST_Transform(geom, 31982)` antes do `ST_Area` ou use `geom::geography`.
 
-**42.** Explique por que trocar `ST_Distance(a, b) < 200` por `ST_DWithin(a, b, 200)` torna a consulta mais rápida.
+**42.** Por que trocar `ST_Distance(a, b) < 200` por `ST_DWithin(a, b, 200)` torna a consulta mais rápida?
 
-Resposta: ______________________________________________________________________
+- **A)** Porque `ST_DWithin` calcula a área em vez da distância.
+- **B)** Porque `ST_DWithin` usa o índice espacial: descarta pelos retângulos envolventes e faz o teste exato só nos candidatos.
+- **C)** Porque `ST_Distance` não aceita geometrias em 4326.
+- **D)** Porque `ST_DWithin` ignora o SRID das geometrias.
 
-**43.** Uma empresa de aviação quer calcular distâncias entre aeroportos de vários países. Que tipo do PostGIS você recomendaria, e por quê?
+**43.** Uma empresa de aviação quer calcular distâncias entre aeroportos de vários países. Que tipo do PostGIS você recomendaria?
 
-Resposta: ______________________________________________________________________
+- **A)** `GEOGRAPHY`, porque mede sobre a superfície curva e devolve metros mesmo em longas distâncias entre países.
+- **B)** `GEOMETRY` em 4326, porque graus sempre dão distâncias exatas.
+- **C)** raster, porque aeroportos são células de uma grade.
+- **D)** `GEOMETRY` em 3857, porque é a projeção dos mapas da web.
 
-**44.** Explique a diferença entre componente espacial e componente descritiva de um dado geográfico, com um exemplo.
+**44.** Qual alternativa diferencia componente espacial e descritiva de um dado geográfico?
 
-Resposta: ______________________________________________________________________
+- **A)** Espacial = atributos (nome, data); descritiva = coordenadas.
+- **B)** Espacial = só raster; descritiva = só vetorial.
+- **C)** Espacial = onde está (coordenadas/geometria); descritiva = o que é (atributos). Em uma nascente, o ponto é espacial e o nome/vazão são descritivos.
+- **D)** As duas expressões são sinônimos de SRC.
 
-**45.** Explique o papel do datum e por que bases em SAD69 e SIRGAS 2000 não devem ser misturadas sem conversão.
+**45.** Por que bases em SAD69 e SIRGAS 2000 não devem ser misturadas sem conversão?
 
-Resposta: ______________________________________________________________________
+- **A)** Datum é o tamanho do pixel; misturar bases só muda as cores do mapa.
+- **B)** SAD69 e SIRGAS 2000 são equivalentes, então não precisa converter.
+- **C)** Basta trocar o rótulo com `ST_SetSRID` para alinhar as bases.
+- **D)** Datum posiciona o elipsoide em relação à Terra. SAD69 e SIRGAS 2000 podem diferir dezenas de metros; é preciso `ST_Transform`.
 
-**46.** Explique as duas fases do índice espacial (filtro e refinamento) e por que ele acelera as consultas.
+**46.** Como o índice espacial acelera uma consulta?
 
-Resposta: ______________________________________________________________________
+- **A)** Filtro pelos retângulos envolventes e refinamento com o teste geométrico exato só nos candidatos.
+- **B)** Compactação e descompactação da geometria.
+- **C)** Autenticação e autorização do usuário.
+- **D)** Buffer e união das geometrias.
 
-**47.** Explique a diferença entre `INNER JOIN` e `LEFT JOIN` e dê um caso em que o segundo é necessário.
+**47.** Qual alternativa diferencia `INNER JOIN` e `LEFT JOIN`?
 
-Resposta: ______________________________________________________________________
+- **A)** `INNER JOIN` mantém todas as linhas da esquerda; `LEFT JOIN` só os pares.
+- **B)** `LEFT JOIN` mantém todas as linhas da esquerda, com `NULL` à direita quando não há par; é o certo para listar equipes sem ocorrências.
+- **C)** Os dois devolvem sempre o mesmo resultado.
+- **D)** `LEFT JOIN` só funciona com colunas PostGIS.
 
-**48.** Explique o que é uma transação e o papel de `BEGIN`, `COMMIT` e `ROLLBACK`.
+**48.** O que é uma transação e qual o papel de `BEGIN`, `COMMIT` e `ROLLBACK`?
 
-Resposta: ______________________________________________________________________
+- **A)** `BEGIN` confirma; `COMMIT` inicia; `ROLLBACK` apaga a tabela.
+- **B)** Transação só existe em planilhas eletrônicas.
+- **C)** `ROLLBACK` confirma parcialmente as alterações.
+- **D)** Transação é uma unidade indivisível: `BEGIN` inicia, `COMMIT` confirma, `ROLLBACK` desfaz.
 
-**49.** Explique a diferença entre `GEOMETRY` e `GEOGRAPHY` e indique quando usar cada um.
+**49.** Qual alternativa diferencia `GEOMETRY` e `GEOGRAPHY`?
 
-Resposta: ______________________________________________________________________
+- **A)** `GEOMETRY` usa o elipsoide; `GEOGRAPHY` o plano cartesiano.
+- **B)** As duas são iguais em precisão, funções e velocidade.
+- **C)** `GEOMETRY`: plano, unidade do SRC, mais rápido e completo; `GEOGRAPHY`: elipsoide, sempre metros, mais lento. Use `GEOGRAPHY` para longas distâncias.
+- **D)** `GEOGRAPHY` só aceita raster.
 
-**50.** Explique o que é o NDVI, sua fórmula e como interpretar valores acima de 0,6, próximos de zero e negativos.
+**50.** Qual alternativa define o NDVI e sua leitura?
 
-Resposta: ______________________________________________________________________
+- **A)** NDVI = (NIR − Vermelho) / (NIR + Vermelho): acima de 0,6 é vegetação densa; perto de zero, solo exposto; negativo costuma ser água, nuvem ou sombra.
+- **B)** NDVI = (NIR + Vermelho) / 2; o resultado é sempre positivo.
+- **C)** NDVI = área / perímetro; mede densidade populacional.
+- **D)** NDVI = Vermelho − NIR; serve para calcular relevo.
 
 ---
 
@@ -329,123 +391,32 @@ Resposta: ______________________________________________________________________
 | 29 | **V** | Raster é o modelo de fenômenos contínuos como altitude, temperatura e chuva. |
 | 30 | **F** | O anel do polígono precisa fechar repetindo o primeiro ponto. |
 
-## Parte III — Resposta curta com código
+## Parte III — Aplicação: SQL e PostGIS
 
-**31.**
-```sql
-SELECT tipo, area_ha
-FROM ocorrencias
-WHERE situacao = 'aberta'
-ORDER BY area_ha DESC;
-```
+| Questão | Resposta | Comentário curto |
+|---|---|---|
+| 31 | **C** | `WHERE` filtra abertas; `ORDER BY area_ha DESC` ordena. |
+| 32 | **A** | `AVG` por grupo, com `GROUP BY situacao`. |
+| 33 | **D** | `HAVING` filtra grupos; `WHERE COUNT(*) > 2` é inválido. |
+| 34 | **B** | `BEGIN` → `DELETE` → `SELECT` → `ROLLBACK` desfaz tudo. |
+| 35 | **C** | Reprojetar para 4326 antes de ler X e Y. |
+| 36 | **A** | `ST_Within(nascente, fazenda)` é o predicado correto. |
+| 37 | **D** | `ST_Intersection` da linha com a zona, medida com `ST_Length`. |
+| 38 | **B** | `ST_Union` elimina as sobreposições dos buffers. |
+| 39 | **A** | `LEFT JOIN` mantém zonas vazias e `COUNT(n.id)` devolve zero. |
+| 40 | **C** | `<->` ordena por distância com índice; `LATERAL` repete por nascente. |
 
-**32.**
-```sql
-SELECT situacao, round(AVG(area_ha), 2) AS media
-FROM ocorrencias
-GROUP BY situacao;
-```
+## Parte IV — Análise e projeto
 
-**33.**
-```sql
-SELECT e.nome, COUNT(*) AS qtd
-FROM equipes e
-JOIN ocorrencias o ON o.equipe_id = e.id
-GROUP BY e.nome
-HAVING COUNT(*) > 2;
-```
-
-**34.**
-```sql
-BEGIN;
-DELETE FROM ocorrencias;
-SELECT COUNT(*) FROM ocorrencias;   -- devolve 0
-ROLLBACK;
-SELECT COUNT(*) AS apos_rollback FROM ocorrencias;  -- devolve 5
-```
-
-**35.**
-```sql
-SELECT nome,
-       round(ST_X(ST_Transform(geom, 4326))::numeric, 4) AS lon,
-       round(ST_Y(ST_Transform(geom, 4326))::numeric, 4) AS lat
-FROM nascentes
-ORDER BY id;
-```
-
-**36.**
-```sql
-SELECT n.nome AS nascente, f.nome AS fazenda
-FROM nascentes n
-JOIN fazendas f ON ST_Within(n.geom, f.geom);
-```
-
-**37.**
-```sql
-SELECT z.nome,
-       round((ST_Length(ST_Intersection(c.geom, z.geom)) / 1000)::numeric, 2) AS km
-FROM zonas z
-JOIN corregos c ON ST_Intersects(c.geom, z.geom)
-ORDER BY km DESC;
-```
-
-**38.**
-```sql
-SELECT round((ST_Area(ST_Union(ST_Buffer(geom, 500))) / 10000)::numeric, 1) AS ha
-FROM nascentes;
-```
-
-**39.**
-```sql
-SELECT z.nome AS zona, COUNT(n.id) AS nascentes
-FROM zonas z
-LEFT JOIN nascentes n ON ST_Contains(z.geom, n.geom)
-GROUP BY z.id, z.nome
-ORDER BY nascentes DESC, z.nome;
-```
-
-**40.**
-```sql
-SELECT n.nome AS nascente, v.nome AS fazenda,
-       round(ST_Distance(n.geom, v.geom)::numeric) AS dist_m
-FROM nascentes n
-CROSS JOIN LATERAL (
-  SELECT f.nome, f.geom
-  FROM fazendas f
-  ORDER BY n.geom <-> f.geom
-  LIMIT 1
-) AS v
-ORDER BY dist_m DESC, n.nome;
-```
-
-## Parte IV — Questões discursivas
-
-**41.**
-A geometria está em um SRC geográfico (como 4326 ou 4674), e `ST_Area` devolve graus ao quadrado. Para obter metros quadrados, use `ST_Area(ST_Transform(geom, 31982))` ou `ST_Area(geom::geography)`. Depois, divida por 10.000 para hectares.
-
-**42.**
-`ST_Distance` calcula a distância de todos os pares e só depois compara com 200. `ST_DWithin` é um predicado que usa o índice espacial GiST: descarta pelos retângulos envolventes a maior parte dos pares e faz o teste exato apenas nos candidatos.
-
-**43.**
-`GEOGRAPHY`. As distâncias são longas, cruzam vários fusos UTM e o cálculo sobre a superfície curva devolve metros. A perda de velocidade é pequena diante do ganho de precisão.
-
-**44.**
-A componente espacial responde "onde está" e guarda coordenadas/geometria; a descritiva responde "o que é" e guarda atributos comuns (nome, data, vazão). Em uma nascente, o ponto é a parte espacial e o nome/vazão são a descritiva.
-
-**45.**
-O datum posiciona o elipsoide em relação à Terra e define a referência das coordenadas. SAD69 e SIRGAS 2000 usam referências diferentes e podem diferir dezenas de metros. Misturar as bases sem `ST_Transform` desloca os dados no mapa.
-
-**46.**
-Na fase de filtro, o índice compara os retângulos envolventes (bounding boxes) e descarta quase tudo de forma barata. Na fase de refinamento, o teste geométrico exato roda apenas nos poucos candidatos. Isso evita comparar todos os pares.
-
-**47.**
-`INNER JOIN` devolve apenas linhas com par nas duas tabelas. `LEFT JOIN` mantém todas as linhas da esquerda e preenche a direita com `NULL` quando não há par. Use `LEFT JOIN` para listar equipes sem ocorrências ou clientes sem compras.
-
-**48.**
-Transação é uma unidade indivisível de comandos. `BEGIN` inicia; `COMMIT` confirma tudo permanentemente; `ROLLBACK` desfaz tudo desde o `BEGIN`. Se um comando falha no meio, o PostgreSQL recusa os seguintes até que se execute `ROLLBACK`.
-
-**49.**
-`GEOMETRY` usa plano cartesiano e a unidade do SRC; é mais rápido, tem todas as funções e é ideal para áreas limitadas em UTM. `GEOGRAPHY` usa o elipsoide, devolve sempre metros, é mais lento e tem menos funções; é ideal para longas distâncias e dados globais.
-
-**50.**
-NDVI = (NIR − Vermelho) / (NIR + Vermelho). Acima de 0,6 indica vegetação densa; perto de zero, solo exposto; valores negativos costumam indicar água, nuvem ou sombra. Exemplo: (0,50 − 0,10) / (0,50 + 0,10) = 0,67.
+| Questão | Resposta | Comentário curto |
+|---|---|---|
+| 41 | **D** | Área em graus²: reprojetar para métrico ou usar `::geography`. |
+| 42 | **B** | `ST_DWithin` é predicado indexável; `ST_Distance < d` calcula todos os pares. |
+| 43 | **A** | `GEOGRAPHY` mede no elipsoide e devolve metros em longas distâncias. |
+| 44 | **C** | Espacial = onde; descritiva = o quê (atributos). |
+| 45 | **D** | SAD69 e SIRGAS 2000 diferem de dezenas de metros; `ST_Transform`, não `ST_SetSRID`. |
+| 46 | **A** | Filtro por bounding boxes e refinamento exato nos candidatos. |
+| 47 | **B** | `LEFT JOIN` mantém a esquerda com `NULL` quando não há par. |
+| 48 | **D** | `BEGIN` inicia, `COMMIT` confirma, `ROLLBACK` desfaz. |
+| 49 | **C** | `GEOMETRY` plano/SRC; `GEOGRAPHY` elipsoide/metros. |
+| 50 | **A** | NDVI = (NIR − Vermelho) / (NIR + Vermelho). |
