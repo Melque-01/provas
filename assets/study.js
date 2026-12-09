@@ -9,7 +9,8 @@ const STUDY_DATA = {
           { p: "Um processo só guarda informação no próprio espaço de endereçamento, o que gera três problemas: capacidade limitada, perda da informação quando o processo termina e acesso por um único processo." },
           { ul: ["Capacidade: armazenar uma quantidade muito grande de informação.", "Persistência: a informação deve sobreviver ao término do processo.", "Compartilhamento: múltiplos processos devem acessá-la ao mesmo tempo."] },
           { p: "O disco é visto como uma sequência linear de blocos de tamanho fixo, com só duas operações: ler o bloco `k` e escrever no bloco `k`. O arquivo é a abstração que esconde isso — assim como o processo abstrai o processador e o espaço de endereçamento abstrai a memória." },
-          { ul: ["Processo: programa em execução; cria e usa arquivos.", "Arquivo: unidade lógica de informação, persistente, compartilhável.", "Sistema de arquivos: a parte do SO que estrutura, nomeia, acessa, protege, implementa e gerencia os arquivos."] }
+          { ul: ["Processo: programa em execução; cria e usa arquivos.", "Arquivo: unidade lógica de informação, persistente, compartilhável.", "Sistema de arquivos: a parte do SO que estrutura, nomeia, acessa, protege, implementa e gerencia os arquivos."] },
+          { p: "Analogia: o espaço de endereçamento é a mesa de trabalho do processo; o sistema de arquivos é o armário. A mesa é rápida, mas pequena e some no fim do expediente; o armário é grande, persiste e vários funcionários podem abrir." }
         ]
       },
       {
@@ -39,7 +40,8 @@ const STUDY_DATA = {
           { p: "Executável UNIX tem 5 seções:" },
           { ul: ["Cabeçalho: número mágico, tamanhos das partes, ponto de entrada e flags.", "Texto (o código).", "Dados.", "Bits de realocação: usados ao carregar o programa na memória.", "Tabela de símbolos: para correção de erros (depuração)."] },
           { p: "O número mágico identifica o arquivo como executável e evita executar por acidente algo fora do formato. Todo SO deve reconhecer ao menos o próprio executável." },
-          { p: "Arquivos fortemente tipificados (TOPS-20): extensões obrigatórias e recompilação automática se o fonte fosse mais novo. Ajudam novatos, mas atrapalham usuários experientes quando o fluxo não foi previsto pelos projetistas." }
+          { p: "Arquivos fortemente tipificados (TOPS-20): extensões obrigatórias e recompilação automática se o fonte fosse mais novo. Ajudam novatos, mas atrapalham usuários experientes quando o fluxo não foi previsto pelos projetistas." },
+          { p: "Analogia: a extensão é o rótulo do pote, não o conteúdo — um pote escrito açúcar pode guardar sal. Por isso o número mágico confere o executável antes de rodá-lo." }
         ]
       },
       {
@@ -47,7 +49,8 @@ const STUDY_DATA = {
         title: "Acesso aos arquivos",
         blocks: [
           { ul: ["Sequencial: lê todos os bytes/registros em ordem, do começo; não pula; pode rebobinar. Conveniente para fita magnética.", "Aleatório: lê em qualquer ordem ou acessa registros pela chave; surgiu com os discos; usa `seek`."] },
-          { p: "Exemplo: banco de dados de reserva de voo acessa o registro desejado sem ler os registros de milhares de outros voos." }
+          { p: "Exemplo: banco de dados de reserva de voo acessa o registro desejado sem ler os registros de milhares de outros voos." },
+          { p: "Analogia: acesso sequencial é ler um livro página por página; aleatório é abrir direto na página desejada. A fita é o livro; o disco permite o salto." }
         ]
       },
       {
@@ -61,7 +64,8 @@ const STUDY_DATA = {
           { p: "Índices podem usar árvores B: as chaves orientam o caminho até a referência. No SQLite, o índice fica gravado no arquivo `.db`. No plano de consulta, `SCAN` indica varredura e `SEARCH ... USING INDEX` indica uso do índice." },
           { p: "`seek(600)` define a posição; `read(20)` lê 20 bytes a partir dela. `seek` não pesquisa matrícula nem CPF: recebe uma posição. Interfaces modernas podem oferecer `read_at(posição, quantidade)`." },
           { code: ["with open('dados.txt', 'rb') as arquivo:", "    arquivo.seek(100)", "    dados = arquivo.read(20)", "    print(dados)"] },
-          { note: "Acesso aleatório não é sempre mais rápido para ler o arquivo inteiro; para varrer tudo, o sequencial costuma ser melhor." }
+          { note: "Acesso aleatório não é sempre mais rápido para ler o arquivo inteiro; para varrer tudo, o sequencial costuma ser melhor." },
+          { p: "Analogia: o índice é o índice remissivo do livro: você acha a chave e vai direto à página. Sem ele, é folhear até encontrar." }
         ]
       },
       {
@@ -71,7 +75,8 @@ const STUDY_DATA = {
           { p: "Atributos são metadados: informações extras associadas ao arquivo, além do nome e dos dados. Eles identificam, protegem e administram o arquivo; não fazem parte do conteúdo." },
           { dl: [["Nome", "identifica o arquivo."], ["Proprietário", "indica quem é responsável."], ["Permissões", "controlam leitura, escrita e execução."], ["Oculto", "controla a exibição em listagens comuns; não é proteção nem criptografia."], ["Archive", "sinaliza alterações para rotinas de backup."], ["Temporário", "identifica arquivos de uso temporário."], ["Tamanho do registro", "informa o tamanho de registros estruturados."], ["Posição da chave", "indica onde a chave começa dentro do registro."], ["Tamanho da chave", "informa quantos bytes a chave ocupa."], ["Datas", "criação, último acesso e última modificação."], ["Tamanho atual / máximo", "tamanho lógico e limite, quando o sistema usa."]] },
           { ul: ["Flag de arquivamento: o programa de backup zera o bit; o SO o recoloca sempre que o arquivo é modificado — assim o backup sabe o que salvar.", "Flag temporário: apaga o arquivo automaticamente quando o processo criador termina.", "Datas de criação, último acesso e última alteração: o `make` usa para decidir o que recompilar.", "Tamanho máximo: mainframes antigos exigiam informá-lo na criação, para reservar espaço."] },
-          { note: "Oculto não é sinônimo de protegido. A flag só influencia a exibição; permissões continuam controlando o acesso." }
+          { note: "Oculto não é sinônimo de protegido. A flag só influencia a exibição; permissões continuam controlando o acesso." },
+          { p: "Analogia: atributos são a etiqueta da bagagem (dono, destino, peso, data); não são a roupa dentro da mala. Oculto esconde a etiqueta, não tranca a mala." }
         ]
       },
       {
@@ -82,7 +87,8 @@ const STUDY_DATA = {
           { p: "Cada operação tem um contrato próprio. Create cria a entrada; Delete remove a referência e libera espaço, mas não sobrescreve os bytes; Open verifica permissões e prepara o acesso (não lê tudo); Close libera recursos e esvazia buffers da aplicação, mas não garante persistência física." },
           { ul: ["`Read` copia bytes para um buffer e pode devolver menos que o pedido no fim do arquivo.", "`Write` grava na posição atual e sobrescreve; no meio do arquivo não insere espaço para novos bytes.", "`Append` só acrescenta no fim; é uma escrita orientada ao final, muitas vezes implementada por modo de abertura.", "`Seek` altera o indicador de posição; não pesquisa chaves nem lê sozinho.", "`Get Attributes` consulta metadados; `Set Attributes` altera os permitidos (flags, permissões).", "`Rename` altera nome/caminho e, no mesmo sistema de arquivos, normalmente não copia o conteúdo."] },
           { code: ["open('alunos.txt', 'x').close()       # create", "os.remove('relatorio.pdf')             # delete", "arquivo = open('alunos.txt', 'r')      # open", "dados = arquivo.read(10)                # read", "arquivo.seek(1); arquivo.write(b'X')   # write", "with open('eventos.log', 'a') as f:     # append", "    f.write('Novo evento')", "info = os.stat('codigo.c')             # get attributes", "os.rename('a.txt', 'b.txt')            # rename"] },
-          { note: "Excluir não é o mesmo que sobrescrever os dados. Depois do Close, alterações ainda podem estar no cache do SO; para durabilidade, use sincronizações como fsync." }
+          { note: "Excluir não é o mesmo que sobrescrever os dados. Depois do Close, alterações ainda podem estar no cache do SO; para durabilidade, use sincronizações como fsync." },
+          { p: "Analogia: open é pegar a chave do armário; read e write são usar o conteúdo; close é devolver a chave. O cache é o rascunho na mesa: só chega ao armário de verdade com fsync." }
         ]
       },
       {
@@ -106,7 +112,8 @@ const STUDY_DATA = {
         title: "Diretórios de nível único",
         blocks: [
           { p: "Diretórios (pastas) controlam os arquivos e são, eles mesmos, arquivos. No diretório de nível único, um único diretório (às vezes chamado de raiz) contém todos os arquivos." },
-          { p: "Vantagens: simplicidade e localizar rápido (só há um lugar para procurar). Era comum nos primeiros PCs de um usuário; o CDC 6600, primeiro supercomputador do mundo, também tinha um único diretório, mesmo com muitos usuários, para manter o software simples." }
+          { p: "Vantagens: simplicidade e localizar rápido (só há um lugar para procurar). Era comum nos primeiros PCs de um usuário; o CDC 6600, primeiro supercomputador do mundo, também tinha um único diretório, mesmo com muitos usuários, para manter o software simples." },
+          { p: "Analogia: diretório único é uma pasta com todos os documentos soltos; a árvore de diretórios é um arquivo de aço com pastas e subpastas." }
         ]
       },
       {
@@ -136,7 +143,8 @@ const STUDY_DATA = {
           { p: "Um filtro colocado entre duas redes (normalmente a internet e a rede interna) que decide, por regras, o que passa e o que é barrado. Regra típica: se o tráfego vem de [origem], vai para [destino], usa [porta/protocolo], então [permitir/negar/registrar]." },
           { ul: ["As regras são lidas de cima para baixo; a primeira que combina vale.", "Boa prática: negar tudo por padrão e liberar só o necessário (menor privilégio).", "Também importa o sentido: entrada (de fora para dentro) e saída (de dentro para fora)."] },
           { dl: [["Stateless", "decide pelo cabeçalho de cada pacote (IP, porta, protocolo), sem memória; rápido, mas esquece o contexto."], ["Stateful", "analisa cabeçalho e estado da conexão; só deixa entrar resposta de algo que alguém de dentro pediu."], ["Proxy/aplicação", "olha o conteúdo no nível da aplicação; mais profundo, porém mais lento."]] },
-          { p: "Erro comum: achar que o firewall protege de tudo. Ele controla por onde o tráfego passa; não garante que o conteúdo é inofensivo." }
+          { p: "Erro comum: achar que o firewall protege de tudo. Ele controla por onde o tráfego passa; não garante que o conteúdo é inofensivo." },
+          { p: "Analogia: o firewall é o porteiro com uma lista: confere origem, destino e porta antes de deixar passar. Stateful é o porteiro que anota quem entrou para só liberar a volta de quem foi anunciado." }
         ]
       },
       {
@@ -145,7 +153,8 @@ const STUDY_DATA = {
         blocks: [
           { p: "Um intermediário: em vez de o computador falar direto com o site, ele pede ao proxy, e o proxy faz o pedido em nome dele." },
           { ul: ["Esconde os endereços internos (o site vê só o proxy).", "Filtra sites e conteúdos (bloquear categorias, verificar vírus).", "Registra quem acessou o quê (auditoria).", "Cache: guarda páginas já baixadas para acelerar."] },
-          { ul: ["HTTPS é criptografado: sem interceptação de TLS, o proxy não vê o conteúdo.", "Pode virar gargalo ou ponto único de falha.", "Quem não usa o proxy (aplicação fora da configuração) pode escapar do controle."] }
+          { ul: ["HTTPS é criptografado: sem interceptação de TLS, o proxy não vê o conteúdo.", "Pode virar gargalo ou ponto único de falha.", "Quem não usa o proxy (aplicação fora da configuração) pode escapar do controle."] },
+          { p: "Analogia: o proxy é o concierge: você não fala direto com o entregador; ele recebe, confere e entrega em seu nome. Só que, se o pacote vier lacrado (HTTPS), ele não vê o conteúdo." }
         ]
       },
       {
@@ -157,7 +166,8 @@ const STUDY_DATA = {
           { p: "Regra mental para a prova: pergunta com servidor público + dados privados → Screened Subnet; o público vai na DMZ, o privado fica dentro." },
           { p: "Regras típicas de uma DMZ: internet → web na DMZ (HTTPS) permitir; internet → banco interno bloquear; web na DMZ → API interna autorizada permitir; web na DMZ → outros PCs da secretaria bloquear. Portas, origens, destinos e identidades precisam ser especificados." },
           { p: "Se um servidor da DMZ for comprometido, o atacante ainda encontra o firewall interno e as regras restritivas até o banco de dados privado. DMZ reduz a exposição, mas não elimina ataques nem substitui políticas, atualizações e monitoramento." },
-          { p: "Acesso remoto de funcionários em home office: a VPN cria um túnel criptografado até a rede; o serviço pode ser publicado na DMZ ou no firewall. Ela não substitui a DMZ nem as regras internas. O cenário clássico de prova combina dois firewalls delimitando a DMZ, servidor web nela e VPN para os remotos." }
+          { p: "Acesso remoto de funcionários em home office: a VPN cria um túnel criptografado até a rede; o serviço pode ser publicado na DMZ ou no firewall. Ela não substitui a DMZ nem as regras internas. O cenário clássico de prova combina dois firewalls delimitando a DMZ, servidor web nela e VPN para os remotos." },
+          { p: "Analogia: Dual Homed Host é uma portaria única; Screened Host é porteiro na rua mais recepção fortificada; Screened Subnet/DMZ é a sala de espera entre dois portões — o visitante circula ali, mas não entra na área restrita." }
         ]
       },
       {
@@ -166,7 +176,8 @@ const STUDY_DATA = {
         blocks: [
           { p: "Segmentar é dividir a rede em partes que não se enxergam livremente, para limitar o estrago de um incidente e aplicar regras diferentes a cada grupo." },
           { ul: ["Sub-redes diferentes (faixas de IP separadas).", "VLANs: redes lógicas dentro dos mesmos switches.", "Firewall com várias interfaces (zonas) e regras entre zonas."] },
-          { p: "Ter um só provedor de internet não impede separar setores: a separação acontece dentro da rede da empresa; todos podem compartilhar o mesmo link. Exemplo: visitantes → só internet; administrativo → recursos internos e internet; servidores públicos → DMZ." }
+          { p: "Ter um só provedor de internet não impede separar setores: a separação acontece dentro da rede da empresa; todos podem compartilhar o mesmo link. Exemplo: visitantes → só internet; administrativo → recursos internos e internet; servidores públicos → DMZ." },
+          { p: "Analogia: segmentar é dividir o prédio em andares com cartões diferentes: um crachá perdido abre um andar, não o prédio inteiro." }
         ]
       },
       {
@@ -176,7 +187,8 @@ const STUDY_DATA = {
           { ul: ["IDS (Detecção): vê e avisa. Costuma ser passivo: recebe uma cópia do tráfego.", "IPS (Prevenção): vê e age; fica em linha (inline) e consegue descartar pacotes, encerrar conexões e bloquear origens. Contrapartida: falso positivo bloqueia tráfego legítimo e pode atrasar."] },
           { ul: ["Falso positivo: alarme para algo que não era ataque.", "Falso negativo: ataque real que passou sem ser detectado (o mais perigoso)."] },
           { dl: [["Assinaturas", "\"isto se parece com um ataque que já conheço?\" — preciso para ataques conhecidos, mas não pega zero-day."], ["Anomalias", "\"isto foge do comportamento normal?\" — pode pegar ataques inéditos, mas gera mais falsos positivos."], ["Diretivas", "\"isto viola uma regra da empresa?\" — reflete a política; só detecta o que está escrito."]] },
-          { ul: ["HIDS/HIPS (host): enxergam arquivos, processos, logs e integridade do sistema.", "NIDS/NIPS (rede): enxergam os pacotes que passam. Ação local (pendrive, acesso físico, processo interno) não gera tráfego, então só o HIDS percebe; tráfego criptografado esconde o conteúdo da rede."] }
+          { ul: ["HIDS/HIPS (host): enxergam arquivos, processos, logs e integridade do sistema.", "NIDS/NIPS (rede): enxergam os pacotes que passam. Ação local (pendrive, acesso físico, processo interno) não gera tráfego, então só o HIDS percebe; tráfego criptografado esconde o conteúdo da rede."] },
+          { p: "Analogia: IDS é o alarme de incêndio, que só apita; IPS é o extintor automático, que apaga sozinho. O alarme não estraga nada, mas só avisa; o extintor age, porém pode disparar onde não havia fogo (falso positivo)." }
         ]
       },
       {
@@ -184,7 +196,8 @@ const STUDY_DATA = {
         title: "Honeypot e Honeynet",
         blocks: [
           { p: "Honeypot é um sistema-isca, sem valor real, isolado e monitorado. Como ninguém legítimo precisa usá-lo, qualquer acesso é suspeito." },
-          { ul: ["Para quê: observar técnicas, ferramentas e origem dos atacantes; detectar cedo; distrair dos sistemas reais; gerar informação para melhorar defesas.", "Risco: mal isolado, vira trampolim para o atacante.", "Baixa interatividade: simula alguns serviços; mais seguro, mostra menos. Alta interatividade: sistema real completo; mostra mais, é mais arriscado.", "Honeynet: rede inteira de honeypots; mostra movimentação lateral, varreduras e a cadeia completa do ataque."] }
+          { ul: ["Para quê: observar técnicas, ferramentas e origem dos atacantes; detectar cedo; distrair dos sistemas reais; gerar informação para melhorar defesas.", "Risco: mal isolado, vira trampolim para o atacante.", "Baixa interatividade: simula alguns serviços; mais seguro, mostra menos. Alta interatividade: sistema real completo; mostra mais, é mais arriscado.", "Honeynet: rede inteira de honeypots; mostra movimentação lateral, varreduras e a cadeia completa do ataque."] },
+          { p: "Analogia: honeypot é um cofre falso num corredor isolado: quem se interessa por ele não tinha motivo legítimo, então tudo o que fizer ali é observado." }
         ]
       },
       {
@@ -194,7 +207,8 @@ const STUDY_DATA = {
           { p: "Problema do firewall básico: hoje quase tudo usa a porta 443 (HTTPS) — sites, videochamada, nuvem e malware. Para ele, tudo parece igual." },
           { ul: ["NGFW: entende qual aplicação e qual usuário estão por trás do tráfego (mesmo na mesma porta), tem IPS integrado e usa DPI.", "DPI (Deep Packet Inspection): analisa o conteúdo (payload) do pacote, além do cabeçalho; permite reconhecer aplicações, malware e vazamento de dados.", "HTTPS: conteúdo criptografado por TLS; para inspecionar, é preciso descriptografar (inspeção TLS com certificado da empresa). Custa processamento, tem implicações de privacidade e falha com certificate pinning.", "IPS integrado bloqueia mesmo com a porta liberada: porta aberta não significa conteúdo seguro.", "UTM: equipamento que junta várias funções (firewall, antivírus, antispam, filtro web, VPN, IPS) para simplificar a gestão; comum em empresas menores."] },
           { p: "NGFW e UTM não são opostos: UTM é a ideia de consolidar funções; NGFW, de firewall mais inteligente. São eixos diferentes; a diferença é, em boa parte, comercial." },
-          { ul: ["Cinco pilares do NGFW: inspeção avançada, prevenção de intrusões, controle de aplicações, visibilidade e escalabilidade.", "Visibilidade: registra uso, eventos e conexões. DPI, IPS e inspeção TLS reduzem o throughput efetivo em relação ao firewall puro.", "Instalação típica: internet → ONT/modem → NGFW → switch com VLANs → LAN + DMZ. Um único provedor pode atender várias redes internas.", "Controle de aplicações por zona/usuário: bloquear jogos no laboratório e manter o portal acadêmico, com políticas por rede, setor ou usuário identificado.", "Equipamentos reais: FortiGate, Palo Alto, Sophos, Cisco e Check Point; comparar portas, sessões, throughput e licenças dos serviços de segurança."] }
+          { ul: ["Cinco pilares do NGFW: inspeção avançada, prevenção de intrusões, controle de aplicações, visibilidade e escalabilidade.", "Visibilidade: registra uso, eventos e conexões. DPI, IPS e inspeção TLS reduzem o throughput efetivo em relação ao firewall puro.", "Instalação típica: internet → ONT/modem → NGFW → switch com VLANs → LAN + DMZ. Um único provedor pode atender várias redes internas.", "Controle de aplicações por zona/usuário: bloquear jogos no laboratório e manter o portal acadêmico, com políticas por rede, setor ou usuário identificado.", "Equipamentos reais: FortiGate, Palo Alto, Sophos, Cisco e Check Point; comparar portas, sessões, throughput e licenças dos serviços de segurança."] },
+          { p: "Analogia: o firewall básico é o porteiro que só olha o crachá (porta 443); o NGFW reconhece a pessoa, a aplicação e o que ela carrega; o DPI é abrir a mala para ver o conteúdo." }
         ]
       },
       {
@@ -206,7 +220,8 @@ const STUDY_DATA = {
           { dl: [["Servidor de políticas", "guarda as regras e decide o que fazer com cada conexão."], ["Servidor de autenticação", "RADIUS ligado ao AD/LDAP; confirma a identidade."], ["Switches / pontos de acesso", "aplicam a decisão: liberam, bloqueiam ou isolam."]] },
           { p: "802.1X define três papéis: suplicante (dispositivo do usuário), autenticador (AP ou switch) e servidor de autenticação (RADIUS). No Wi-Fi corporativo: o AP só aceita tráfego de autenticação, repassa as credenciais ao RADIUS, que valida (por exemplo, no Active Directory) e responde; o AP libera ou mantém bloqueado." },
           { p: "Dispositivo não conforme vai para quarentena ou VLAN de remediação, onde só alcança o que precisa para se corrigir; depois de corrigido, é reavaliado e liberado. O NAP (Network Access Protection), tecnologia da Microsoft com a mesma ideia, foi marcado como obsoleto no Server 2012 R2 e removido no Server 2016; o conceito de postura continua nos NACs atuais." },
-          { p: "Autenticado não significa automaticamente autorizado: o NAC pode liberar, restringir ou negar conforme a política, e deve reavaliar o dispositivo durante o acesso." }
+          { p: "Autenticado não significa automaticamente autorizado: o NAC pode liberar, restringir ou negar conforme a política, e deve reavaliar o dispositivo durante o acesso." },
+          { p: "Analogia: NAC é o porteiro da balada: confere a identidade (autenticação) e também o traje (postura do dispositivo). Identidade válida com tênis sujo não entra na área VIP: vai para a quarentena trocar de sapato." }
         ]
       },
       {
